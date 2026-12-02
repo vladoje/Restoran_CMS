@@ -10,6 +10,7 @@ import RestaurantHeader from '@/app/_components/User/Homepage/RestaurantHeader';
 import HomepageReservationList from '@/app/_components/User/Homepage/HomepageReservationList';
 import { getNewAndOldAndSiteAndRestoranAndSalaAndTables } from "@/app/_lib/getRestoranSalaTablesMix";
 import { Rezervacija } from "@/app/_lib/Interfaces";
+import { connection } from "next/server";
 async function Homepage({
   slug,
   preset,
@@ -19,6 +20,7 @@ async function Homepage({
   isEditing?: boolean;
   preset?:string;
 }) {
+  await connection()
   const session = await getServerSession(options);
   if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
 

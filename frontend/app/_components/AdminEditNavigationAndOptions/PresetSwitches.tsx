@@ -70,7 +70,7 @@ export default function PresetSwitches({ pageSlug }: Props) {
 
     updatePreset(nextPreset);
   }
-
+if (pageSlug === "reservations") {
   return (
     <div className="mb-5 w-full max-w-3xl rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
       <p className="mb-4 text-sm font-semibold text-gray-800">
@@ -92,7 +92,7 @@ export default function PresetSwitches({ pageSlug }: Props) {
       </div>
     </div>
   );
-}
+}}
 
 function Switch({
                   label,

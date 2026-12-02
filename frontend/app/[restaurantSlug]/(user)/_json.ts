@@ -3,9 +3,9 @@ import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 
 /*
 *
-*login i register imaju presete ne trebaju im
 *
-* HOMEPAGE RESERVATION LIST BUTTONS NEMAJU FUNKCIJU
+*
+* HOMEPAGE RESERVATION LIST BUTTONS NEMAJU FUNKCIJU   otkazi ima
 * RESERVATIONS RESERVATION LIST BUTTONS NEMAJU FUNKCIJU
 *
 * POCETI KORISTITI EDITING CONTEXT I OMOGUCITI MJENJANJE CSS-A U BAZI
@@ -464,7 +464,102 @@ export function _json(
   cursor: 'pointer',
   transition: 'color 0.2s ease',
 },
+
     },
+    'homepage-rezervacije-modal': {
+  css: {
+    width: 'min(100% - 2rem, 26rem)',
+    padding: '2rem',
+    backgroundColor: '#ffffff',
+    borderRadius: '1rem',
+    boxShadow: '0 20px 60px rgba(0, 0, 0, 0.18)',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    textAlign: 'center',
+    gap: '1rem',
+    boxSizing: 'border-box',
+  },
+},
+
+'homepage-rezervacije-modal-icon': {
+  css: {
+    width: '3.5rem',
+    height: '3.5rem',
+    borderRadius: '50%',
+    backgroundColor: '#fef2f2',
+    color: '#dc2626',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: '1.75rem',
+    fontWeight: '700',
+    flexShrink: '0',
+  },
+},
+
+'homepage-rezervacije-modal-naslov': {
+  text: 'Otkazivanje rezervacije',
+  css: {
+    margin: '0',
+    fontSize: '1.375rem',
+    lineHeight: '1.8rem',
+    fontWeight: '700',
+    color: '#111827',
+  },
+},
+
+'homepage-rezervacije-modal-opis': {
+  text: 'Da li ste sigurni da želite otkazati ovu rezervaciju? Ova radnja se ne može poništiti.',
+  css: {
+    margin: '0',
+    fontSize: '0.95rem',
+    lineHeight: '1.5rem',
+    color: '#6b7280',
+    maxWidth: '22rem',
+  },
+},
+
+'homepage-rezervacije-modal-dugmici': {
+  css: {
+    display: 'flex',
+    width: '100%',
+    gap: '0.75rem',
+    marginTop: '0.5rem',
+  },
+},
+
+'homepage-rezervacije-modal-nazad': {
+  text: 'Nazad',
+  css: {
+    flex: '1',
+    padding: '0.75rem 1rem',
+    border: '1px solid #d1d5db',
+    borderRadius: '0.625rem',
+    backgroundColor: '#ffffff',
+    color: '#374151',
+    fontSize: '0.9rem',
+    fontWeight: '600',
+    cursor: 'pointer',
+    transition: 'background-color 0.2s ease',
+  },
+},
+
+'homepage-rezervacije-modal-potvrdi': {
+  text: 'Da, otkaži',
+  css: {
+    flex: '1',
+    padding: '0.75rem 1rem',
+    border: '1px solid #dc2626',
+    borderRadius: '0.625rem',
+    backgroundColor: '#dc2626',
+    color: '#ffffff',
+    fontSize: '0.9rem',
+    fontWeight: '600',
+    cursor: 'pointer',
+    transition: 'background-color 0.2s ease',
+  },
+},
     'reservations-nema': {
       text: 'Nema rezervacija',
       css: {

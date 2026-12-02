@@ -29,10 +29,10 @@ const closeButtonJSON = {
 
 export function CloseButton({
   clientJSON,
-  isEditing,
+  isEditing=false,
 }: {
-  clientJSON: Record<string, MojJSON>;
-  isEditing: boolean;
+  clientJSON?: Record<string, MojJSON>;
+  isEditing?: boolean;
 }) {
   const { close } = useModal();
   const json = clientJSON?.['close-button'] ? clientJSON : closeButtonJSON;

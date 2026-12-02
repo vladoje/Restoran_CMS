@@ -3,11 +3,16 @@ import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
 import { getAllSpecialDates, getOpeningHours } from "./getWorkingHours";
 import { OpeningHour, SlobodanDan } from "./Interfaces";
+import { revalidateTag } from "next/cache";
+import { getServerSession } from "next-auth";
+import { options } from "../api/auth/[...nextauth]/options";
 
 export async function createRezervacija(formData: FormData) {
   const restoranId = Number(formData.get("restoranId"));
-  const userId = Number(formData.get("userId"));
-  const tableId = Number(formData.get("tableId"));
+  const session = await getServerSession(options);
+    if (!session?.user) throw new Error('Korisnik nije ulogovan');
+const userId=session.user.id
+    const tableId = Number(formData.get("tableId"));
   const date = formData.get("date");
   const time = formData.get("time");
   const buffer = Number(formData.get("buffer"));
@@ -148,7 +153,11 @@ export async function createRezervacija(formData: FormData) {
     console.error(error);
     throw new Error("Greška pri kreiranju rezervacije");
   }
-
+  revalidateTag(`restaurant-${userId}-newAndOld`, { expire: 0 });
+  revalidateTag(`restaurant-${userId}-reservations-site-sala-tables-new-old`, { expire: 0 });
+  revalidateTag(`restaurant-${userId}-everything`, { expire: 0 });
+  revalidateTag(`restaurant-${userId}-everything-but-site`, { expire: 0 });
+  revalidateTag(`restaurant-${session.user.slug}-everything-admin`, { expire: 0 });
   return data;
 }
 export async function changeReservationStatus(
@@ -158,7 +167,9 @@ export async function changeReservationStatus(
   if (status !== "Cancelled" && status !== "Confirmed") {
     throw new Error("Pogrešan status");
   }
-
+ const session = await getServerSession(options);
+    if (!session?.user) throw new Error('Korisnik nije ulogovan');
+const userId=session.user.id
   const supabase = createClient(await cookies());
 
   const { data, error } = await supabase
@@ -174,6 +185,11 @@ export async function changeReservationStatus(
   if (!data || data.length === 0) {
     throw new Error("Rezervacija ne postoji");
   }
+    revalidateTag(`restaurant-${userId}-newAndOld`, { expire: 0 });
+  revalidateTag(`restaurant-${userId}-reservations-site-sala-tables-new-old`, { expire: 0 });
+  revalidateTag(`restaurant-${userId}-everything`, { expire: 0 });
+  revalidateTag(`restaurant-${userId}-everything-but-site`, { expire: 0 });
+  revalidateTag(`restaurant-${session.user.slug}-everything-admin`, { expire: 0 });
   return data;
 }
 

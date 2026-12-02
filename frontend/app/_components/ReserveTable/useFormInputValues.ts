@@ -20,16 +20,17 @@ export function useFormInputValues(isAdmin:boolean,restoran:Restoran) {
     try {
       await createRezervacija(formData);
       toast.success('Uspjesno rezervisan termin');
-      if (!isAdmin) {
-        router.push(`/${restoran.slug}`);
-      } else {
-        router.refresh();
-        setDate(null);
+      setDate(null);
         setTime(null);
         setTable(null);
         setTableId(null);
         setCapacity(null);
         setNote('');
+      if (!isAdmin) {
+        router.push(`/${restoran.slug}`);
+      } else {
+        
+        router.refresh();
       }
     } catch (e) {
       if (e instanceof Error) {

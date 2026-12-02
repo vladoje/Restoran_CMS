@@ -1,0 +1,42 @@
+
+
+
+\app\[restaurantSlug]\admin\page.tsx restoran++rezervacije++sala++tables++radnoVrijeme++rezervacijeZaDanas+rezervacijeZaOvuSedmicu+RezervacijeuToku
+\app\[restaurantSlug]\admin\rezervisi\page.tsx restoran+user++sala++tables++rezervacije++specialDates++openingHours
+\app\_components\User\Reservation\Reservation.tsx restoran+user++sala++tables++rezervacije++specialDates++openingHours++site
+\app\_components\User\Homepage\Homepage.tsx restoran+user++activeReservations+site+sala++tables
+\app\_components\User\UserReservations\UserReservations.tsx restoran+user++active+pastReservations+site+sala+tables
+\app\[restaurantSlug]\admin\layout\page.tsx restoran+user++sala++tables
+\app\_components\AdminEditNavigationAndOptions\AdminEditNavigation.tsx restoran++site++links
+\app\[restaurantSlug]\admin\settings\page.tsx restoran+user
+\app\_components\Footer.tsx restoran+session++site++footer+links
+\app\_components\Header.tsx session++restoran++site++header+links
+\app\_components\User\PrivacyPolicy\PrivacyPolicy.tsx restoran++site
+\app\[restaurantSlug]\(user)\profile\page.tsx restoran++site
+\app\[restaurantSlug]\admin\edit\[pageSlug]\page.tsx restoran++site
+\app\[restaurantSlug]\login\page.tsx restoran++site
+\app\[restaurantSlug]\register\page.tsx restoran++site
+\app\_components\AdminFooter.tsx site
+\app\_components\AdminHeader.tsx site
+
+
+
++ paralel
+++jedan pa drugi
+
+
+kombo
+restoran+user
+
+restoran++site jos uvijek tu
+restoran++site++links
+restoran+user++sala++tables
+
+restoran+user++sala++tables++rezervacije++specialDates++openingHours++site (sa sajtom)
+restoran++rezervacije++sala++tables++radnoVrijeme++rezervacijeZaDanas+rezervacijeZaOvuSedmicu+RezervacijeuToku (ista kao donja)
+restoran+user++sala++tables++rezervacije++specialDates++openingHours
+restoran+user++reservations+site+sala++tables
+reservations++restoran++site
+
+restoran+session++site++footer+links
+session++restoran++site++header+links
