@@ -1,20 +1,16 @@
-/*
-convert css server ne radi client netestiran
-*/
 
+export const instant = false;
 /*
 KASNIJE IMLEMENTIRATI DA LINKOVI MOGU BITI IKONICE SA SLICICAMA, KADA BUDEM RADIO SA UPLOADOM SLIKA PREKO BUCKETA...
 KASNIJE IMPLEMENTIRATI LIGHT I DARK MODE
 
 */
 
-// import { FaMoon } from "react-icons/fa6";
 import Link from "next/link";
-import { getRestoranWithSlug } from "../_lib/getRestoran";
-import { getSite } from "../_lib/getSite";
-import { getHeader, getLinkWithHeaderId } from "../_lib/getLinks";
+
+
 import Image from "next/image";
-import { Headerr, Linkk, MojJSON, Sajt } from "../_lib/Interfaces";
+import { MojJSON, Sajt } from "../_lib/Interfaces";
 import { getServerSession } from "next-auth";
 import { options } from "../api/auth/[...nextauth]/options";
 import {
@@ -25,17 +21,19 @@ import {
   getDefaultGlobalStyles,
 } from "../[restaurantSlug]/(user)/_json";
 import createGlobalStylesObject from "../_lib/CMS/createGlobalStylesObject";
+import { getUserHeader } from "../_lib/getUserHeaderFooter";
 
 
 
 export default async function Header({ slug,isEditing=false }: { slug: string,isEditing?:boolean }) {
-  const session = await getServerSession(options);
-  const restoran = await getRestoranWithSlug(slug);
-  const site: Sajt = await getSite(restoran.siteId);
-  const [header, links]: [Headerr, Linkk[]] = await Promise.all([
-    getHeader(site.headerId),
-    getLinkWithHeaderId(site.headerId),
-  ] as const);
+
+
+  const [{restoran,site,header,links},session] = await Promise.all([
+    getUserHeader(slug),
+     getServerSession(options)
+  ]);
+  
+
 
   const globalStyles =
     createGlobalStylesObject(site) || getDefaultGlobalStyles();

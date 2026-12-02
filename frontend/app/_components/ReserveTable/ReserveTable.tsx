@@ -14,7 +14,7 @@ import {
 import { useCanvasSize } from './useCanvasSize';
 import { useDisableTime, useOpeningHour } from './useDisableTime';
 import ReservationDetails from './ReservationDetails';
-import { MojJSON } from '@/app/_components/AdminReservations/ReservationList';
+import { MojJSON } from '@/app/_components/User/UserReservations/ReservationList';
 import { useFormInputValues } from '@/app/_components/ReserveTable/useFormInputValues';
 
 function ReserveTable({
@@ -61,12 +61,14 @@ function ReserveTable({
   const selectedTable = preset ? allTables.at(0) : allTables.find((t) => t.tableId === tableId);
 
   useEffect(() => {
+if( preset==="admin"||preset==="user")return
+    
     if (preset) {
       setTable?.(selectedTable?.tableNumber ?? null);
       setTableId?.(selectedTable?.tableId ?? null);
       setCapacity?.(selectedTable?.capacity ?? null);
       setTime?.(null);
-    } else {
+    }  else {
       setTable?.(null);
       setTableId?.(null);
       setCapacity?.(null);

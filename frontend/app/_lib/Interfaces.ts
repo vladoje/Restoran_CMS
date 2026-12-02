@@ -65,6 +65,7 @@ export interface MojJSON {
   icon?: string;
 }
 export interface Sajt {
+  header: any;
   siteId: number;
   headerId: number;
   footerId: number;

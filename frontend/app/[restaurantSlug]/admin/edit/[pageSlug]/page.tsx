@@ -1,3 +1,4 @@
+export const instant = false;
 import AdminEditNavigation from '@/app/_components/AdminEditNavigationAndOptions/AdminEditNavigation';
 import { _json, convertJSON, getDefaultGlobalStyles } from '@/app/[restaurantSlug]/(user)/_json';
 import { Sidebar } from '@/app/_components/AdminEditPages/Sidebar';
@@ -8,12 +9,13 @@ import PrivacyPolicy from '@/app/_components/User/PrivacyPolicy/PrivacyPolicy';
 import Profile from '@/app/_components/User/Profile/Profile';
 import Reservation from '@/app/_components/User/Reservation/Reservation';
 import createGlobalStylesObject from '@/app/_lib/CMS/createGlobalStylesObject';
-import { getRestoranWithSlug } from '@/app/_lib/getRestoran';
-import { getSite } from '@/app/_lib/getSite';
+import {  getSiteAndRestoran } from '@/app/_lib/getRestoran';
+
 import UserReservations from '@/app/_components/User/UserReservations/UserReservations';
 import ClientLogin from '@/app/_components/User/UserLogin/ClientLogin';
 import ClientRegister from '@/app/_components/User/UserRegister/ClientRegister';
 import PresetSwitches from "@/app/_components/AdminEditNavigationAndOptions/PresetSwitches";
+import { connection } from 'next/server';
 
 
 export interface CMSEditProps {
@@ -26,8 +28,12 @@ export interface CMSEditProps {
   }>;
 }
 export default async function Page({ params, searchParams }: CMSEditProps) {
-  const { restaurantSlug: slug, pageSlug } = await params;
-  const { preset } = await searchParams;
+    // await connection();
+  // const { restaurantSlug: slug, pageSlug } = await params;
+  // const { preset } = await searchParams;
+const [{ restaurantSlug: slug, pageSlug },{ preset }] = await Promise.all([
+   params,searchParams
+]);
 
   return (
     <div className="flex h-[calc(100vh-64px)] overflow-hidden">
@@ -37,8 +43,9 @@ export default async function Page({ params, searchParams }: CMSEditProps) {
   );
 }
 export async function Main({ slug, pageSlug, preset }: { slug: string; pageSlug?: string; preset?: string }) {
-  const restoran = await getRestoranWithSlug(slug);
-  const site = await getSite(restoran.siteId);
+ await connection();
+  const {restoran,site} =await getSiteAndRestoran(slug);
+
 
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
 

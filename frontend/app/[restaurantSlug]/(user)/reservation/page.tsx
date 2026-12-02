@@ -10,6 +10,6 @@ export default async function Page({
 
 
   return (
-   <Reservation slug={slug}/>
+   <Reservation preset="user" slug={slug}/>
   );
 }

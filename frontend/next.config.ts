@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   images: {
     domains: ["picsum.photos"],
   },
+  cacheComponents: true,
+  experimental: {
+    instantInsights: {
+      validationLevel: "manual-warning",
+    },
+  },
 };
 
 export default nextConfig;

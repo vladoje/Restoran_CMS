@@ -1,15 +1,8 @@
+export const instant=false;
 import TwoButtons from "@/app/_components/AdminAddReservation/TwoButtons";
 import AdminSveRezervacije from "@/app/_components/AdminSveRezervacije";
-import { getRestoranWithSlug } from "@/app/_lib/getRestoran";
-import {
-  get30dayReservationsForRestoran,
-  get7dayReservationsForRestoran,
-  getReservationsInProgressForRestoran,
-  getTodayReservationsForRestoran,
-} from "@/app/_lib/getRezervacije";
-import { getAllTablesFromSala, getSala } from "@/app/_lib/getTables";
-import { getOpeningHours } from "@/app/_lib/getWorkingHours";
-import { OpeningHour, Restoran } from "@/app/_lib/Interfaces";
+import { getEverythingButSiteAdmin } from "@/app/_lib/getRestoranSalaTablesMix";
+import { RezervacijaPopunjena } from "@/app/_lib/getRezervacije";
 
 async function Page({
   params,
@@ -17,30 +10,23 @@ async function Page({
   params: Promise<{ restaurantSlug: string }>;
 }) {
   const { restaurantSlug } = await params;
-  const restoran: Restoran = await getRestoranWithSlug(restaurantSlug);
-  const rezervacije = await get30dayReservationsForRestoran(
-    restoran.restoranId,
-  );
-  const sala = await getSala(restoran.restoranId);
-  const stolovi = await getAllTablesFromSala(sala.salaId);
-  const radnoVrijemee: OpeningHour[] = await getOpeningHours(
-    restoran.restoranId,
-  );
-  const radnoVrijeme = [...radnoVrijemee].sort(
-    (a, b) => a.dayOfWeek - b.dayOfWeek,
-  );
-  const [rezervacijeZaDanas, rezervacijeZaOvuSedmicu, rezervacijeUToku] =
-    await Promise.all([
-      getTodayReservationsForRestoran(restoran.restoranId),
-      get7dayReservationsForRestoran(restoran.restoranId),
-      getReservationsInProgressForRestoran(
-        restoran.restoranId,
-        restoran.trajanjeRezervacije,
-      ),
-    ]);
+
+  const {
+  rezervacije,
+  rezervacijeZaOvuSedmicu,
+  rezervacijeZaDanas,
+  rezervacijeUToku,
+    restoran,
+    sala,
+    tables:stolovi,
+    radnoVrijeme,
+    // slobodniDani
+  } = await getEverythingButSiteAdmin(restaurantSlug);
+  
+
 
   const zauzetiStolovi: number[] = [];
-  rezervacijeUToku?.map((rez) => {
+  rezervacijeUToku?.map((rez:RezervacijaPopunjena) => {
     if (!zauzetiStolovi.includes(rez.tableId)) zauzetiStolovi.push(rez.tableId);
   });
   return (

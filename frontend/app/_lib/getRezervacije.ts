@@ -2,6 +2,8 @@ import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { Sto, User } from "./Interfaces";
+import { cacheLife, cacheTag } from "next/cache";
+import { createAnonClient } from "@/utils/supabase/annon";
 
 export interface DBRezervacija {
   reservationId: number;
@@ -29,7 +31,7 @@ export interface RezervacijaPopunjena {
   user?: User;
   table?: Sto;
 }
-function mapRezervacija(data: DBRezervacija): RezervacijaPopunjena {
+export function mapRezervacija(data: DBRezervacija): RezervacijaPopunjena {
   return {
     ...data,
     dateTime: new Date(data.dateTime),
@@ -80,6 +82,97 @@ export async function getOldUserReservations(userId: number) {
 
   return data?.map(mapRezervacija) ?? [];
 }
+
+// export async function getNewAndOldAndSiteAndRestoran(userId: number) {
+//   const now = new Date().toISOString();
+
+//   const { data, error } = await createClient(await cookies())
+//     .from("Rezervacije")
+//     .select(`
+//       *,
+//       restoran:Restorani!restoranId(
+//         *,
+//         site:Sajtovi!siteId(*)
+//       )
+//     `)
+//     .eq("userId", userId);
+
+//   if (error) {
+//     console.error(error);
+//     notFound();
+//   }
+
+//   const activeReservations = data.filter(
+//     (res) => res.dateTime > now
+//   );
+
+//   const pastReservations = data.filter(
+//     (res) => res.dateTime < now
+//   );
+
+//   const restoran = data[0]?.restoran ?? null;
+//   const site = restoran?.site ?? null;
+
+//   return {
+//     activeReservations,
+//     pastReservations,
+//     restoran,
+//     site,
+//   };
+// }
+
+async function getCachedNewAndOldAndSiteAndRestoran(userId: number) {
+  "use cache";
+  const now = new Date().toISOString();
+  cacheLife("hours");
+  cacheTag(`restaurant-${userId}-newAndOld`);
+
+  const supabase = createAnonClient();
+
+  const { data, error } = await supabase
+    .from("Rezervacije")
+    .select(`
+      *,
+      restoran:Restorani!restoranId(
+        *,
+        site:Sajtovi!siteId(*)
+      )
+    `)
+    .eq("userId", userId);
+
+  if (error) throw error;
+
+  const activeReservations = data.filter(
+    (res) => res.dateTime > now
+  );
+
+  const pastReservations = data.filter(
+    (res) => res.dateTime < now
+  );
+
+  const restoran = data[0]?.restoran ?? null;
+  const site = restoran?.site ?? null;
+
+
+
+     return {
+    activeReservations,
+    pastReservations,
+    restoran,
+    site,
+  };
+}
+
+export async function getNewAndOldAndSiteAndRestoran(userId: number) {
+  try {
+    return await getCachedNewAndOldAndSiteAndRestoran(userId);
+  } catch (error) {
+    console.error(error);
+    notFound();
+  }
+}
+
+
 
 export async function get30dayReservationsForTables(tableIds: number[]) {
   const start = new Date();

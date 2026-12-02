@@ -1,27 +1,18 @@
+export const instant = false;
 import Link from 'next/link';
 import Image from 'next/image';
 
-import { getRestoranWithSlug } from '../_lib/getRestoran';
-import { getSite } from '../_lib/getSite';
-import { getFooter, getLinkWithFooterId } from '../_lib/getLinks';
-import { Foooter, Linkk } from '../_lib/Interfaces';
 import { getServerSession } from 'next-auth';
 import { options } from '../api/auth/[...nextauth]/options';
 import { _json, convertJSON, getDefaultGlobalStyles } from '../[restaurantSlug]/(user)/_json';
 import createGlobalStylesObject from '../_lib/CMS/createGlobalStylesObject';
+import { getUserFooter } from '../_lib/getUserHeaderFooter';
 
 async function Footer({ slug, isEditing = false }: { slug: string; isEditing?: boolean }) {
-  const [restoran, session] = await Promise.all([
-    getRestoranWithSlug(slug),
-    getServerSession(options),
+  const [{restoran,site,footer,links},session] = await Promise.all([
+    getUserFooter(slug),
+     getServerSession(options)
   ]);
-
-  const site = await getSite(restoran.siteId);
-
-  const [footer, links]: [Foooter, Linkk[]] = await Promise.all([
-    getFooter(site.footerId),
-    getLinkWithFooterId(site.footerId),
-  ] as const);
 
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);

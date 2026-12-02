@@ -1,7 +1,10 @@
+export const instant=false;
+import NewUserDashboard from "@/app/_components/NewUserDashboard";
 import SettingsInputs from "@/app/_components/SettingsInputs";
 import { getRestoranWithSlug } from "@/app/_lib/getRestoran";
-import { getUser } from "@/app/_lib/getUser";
-import { Restoran, User } from "@/app/_lib/Interfaces";
+import { Restoran } from "@/app/_lib/Interfaces";
+import { options } from "@/app/api/auth/[...nextauth]/options";
+import { getServerSession, Session } from "next-auth";
 
 async function Page({
   params,
@@ -9,10 +12,11 @@ async function Page({
   params: Promise<{ restaurantSlug: string }>;
 }) {
   const { restaurantSlug } = await params;
-  const [restoran, user]: [Restoran, User] = await Promise.all([
+  const [restoran,session]: [Restoran,Session | null ] = await Promise.all([
     getRestoranWithSlug(restaurantSlug),
-    getUser(2),
+    getServerSession(options)
   ]);
+  if (!session?.user) return <NewUserDashboard restaurantSlug={restaurantSlug} />;
   return (
     <div className="mt-8">
       <h1 className="text-3xl font-bold m-6">

@@ -2,7 +2,7 @@
 
 import { CSSProperties, Dispatch, SetStateAction } from 'react';
 import { Sala, Sto } from '../../_lib/Interfaces';
-import { MojJSON } from '@/app/_components/AdminReservations/ReservationList';
+import { MojJSON } from '@/app/_components/User/UserReservations/ReservationList';
 import StoNaSali from '@/app/_components/PrezentacijaSale/StoNaSali';
 
 export function renderTemplate(
@@ -59,7 +59,7 @@ function PrezentacijaSale({
   setCapacity,
   setTime,
   isEditing = false,
-  preset,
+  // preset,
 }: {
   stolovi: Sto[];
   x?: number;
@@ -98,9 +98,9 @@ function PrezentacijaSale({
           tId={tId}
           sala={sala}
           key={`${table.tableId}-${i}-${k}`}
-          i={i}
+          // i={i}
           newJSON={newJSON}
-          k={k}
+          // k={k}
           isEditing={isEditing}
           setTable={setTable}
           setTableId={setTableId}

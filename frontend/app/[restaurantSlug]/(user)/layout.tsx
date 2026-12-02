@@ -1,9 +1,10 @@
+export const instant=false;
 import createGlobalStylesObject from "@/app/_lib/CMS/createGlobalStylesObject";
 import Footer from "../../_components/Footer";
 import Header from "../../_components/Header";
 import { getDefaultGlobalStyles } from "./_json";
-import { getRestoranWithSlug } from "@/app/_lib/getRestoran";
-import { getSite } from "@/app/_lib/getSite";
+import {   getSiteWithSlug } from "@/app/_lib/getRestoran";
+
 
 export default async function Layout({
   children,
@@ -14,8 +15,8 @@ export default async function Layout({
 }) {
   // console.log(await params);
   const { restaurantSlug } = await params;
-  const restoran = await getRestoranWithSlug(restaurantSlug);
-  const site = await getSite(restoran.siteId);
+  const {site} = await getSiteWithSlug(restaurantSlug);
+
 
   const globalStyles =
     createGlobalStylesObject(site) || getDefaultGlobalStyles();

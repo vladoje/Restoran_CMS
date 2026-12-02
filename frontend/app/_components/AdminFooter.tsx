@@ -1,15 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { getRestoranWithSlug } from "../_lib/getRestoran";
-import { getSite } from "../_lib/getSite";
 
-import { Sajt } from "../_lib/Interfaces";
+
 import { links } from "./AdminHeader";
+import { getSiteWithSlug } from "../_lib/getRestoran";
 
 async function Footer({ slug }: { slug: string }) {
-  const restoran = await getRestoranWithSlug(slug);
-  const site: Sajt = await getSite(restoran.siteId);
+  const {site} =await getSiteWithSlug(slug);
+
   const footer = {
     text: "TEST-RESTORAN",
 

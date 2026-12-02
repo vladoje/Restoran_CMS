@@ -1,21 +1,15 @@
+export const instant = false;
 import { twj } from "tw-to-css";
-
 import { getServerSession } from "next-auth";
 import NewUserDashboard from "@/app/_components/NewUserDashboard";
-
-import { getSite } from "@/app/_lib/getSite";
 import createGlobalStylesObject from "@/app/_lib/CMS/createGlobalStylesObject";
 import { options } from "@/app/api/auth/[...nextauth]/options";
-import { Restoran, Rezervacija, Sajt, Sala, User } from '@/app/_lib/Interfaces';
-import { getRestoranWithSlug } from "@/app/_lib/getRestoran";
-import { getUser } from "@/app/_lib/getUser";
-import { getUserReservations } from "@/app/_lib/getRezervacije";
-import { getAllTablesFromSala, getSala } from "@/app/_lib/getTables";
 import { _json, convertJSON, getDefaultGlobalStyles } from "@/app/[restaurantSlug]/(user)/_json";
-
 import BrzeAkcije from '@/app/_components/User/Homepage/BrzeAkcije';
 import RestaurantHeader from '@/app/_components/User/Homepage/RestaurantHeader';
 import HomepageReservationList from '@/app/_components/User/Homepage/HomepageReservationList';
+import { getNewAndOldAndSiteAndRestoranAndSalaAndTables } from "@/app/_lib/getRestoranSalaTablesMix";
+import { Rezervacija } from "@/app/_lib/Interfaces";
 async function Homepage({
   slug,
   preset,
@@ -27,26 +21,17 @@ async function Homepage({
 }) {
   const session = await getServerSession(options);
   if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
-  const [restoran, user]: [Restoran, User] = await Promise.all([
-    getRestoranWithSlug(slug),
-    getUser(session.user.id),
-  ]);
 
-  const [activeReservations, site, sala]: [Rezervacija[], Sajt, Sala] = await Promise.all([
-    getUserReservations(user.userId),
-    getSite(restoran.siteId),
-    getSala(restoran.restoranId),
-  ]);
+const {restoran,site,tables:allTables,activeReservations} = await getNewAndOldAndSiteAndRestoranAndSalaAndTables(session.user.id);
 
-  const allTables = await getAllTablesFromSala(sala.salaId);
 
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
-  console.log((preset));
+
   return (
     <div
       style={twj(
-        `bg-${globalStyles.bg} text-${globalStyles.text} max-w-6xl mx-auto px-4 py-8` || '',
+        `bg-${globalStyles.bg} text-${globalStyles.text} max-w-6xl mx-auto px-4 py-8`
       )}
     >
       <RestaurantHeader json={json} />

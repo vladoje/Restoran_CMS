@@ -1,3 +1,5 @@
+export const instant = false;
+
 // import AdminFooter from "../../_components/AdminFooter";
 import AdminHeader from "../../_components/AdminHeader";
 

@@ -1,18 +1,9 @@
+export const instant=false;
+import NewUserDashboard from "@/app/_components/NewUserDashboard";
 import ReserveTable from "@/app/_components/ReserveTable/ReserveTable";
-import { getRestoranWithSlug } from "@/app/_lib/getRestoran";
-import { get30dayReservationsForTables } from "@/app/_lib/getRezervacije";
-import { getAllTablesFromSala, getSala } from "@/app/_lib/getTables";
-import { getUser } from "@/app/_lib/getUser";
-import {
-  getAllSpecialDates,
-  getOpeningHours,
-} from "@/app/_lib/getWorkingHours";
-import {
-  OpeningHour,
-  Restoran,
-  SlobodanDan,
-  User,
-} from "@/app/_lib/Interfaces";
+import { getEverythingButSite } from "@/app/_lib/getRestoranSalaTablesMix";
+import { options } from "@/app/api/auth/[...nextauth]/options";
+import { getServerSession } from "next-auth";
 
 export default async function Page({
   params,
@@ -20,23 +11,16 @@ export default async function Page({
   params: { restaurantSlug: string };
 }) {
   const slug = (await params).restaurantSlug;
-
-  const [restoran, user]: [Restoran, User] = await Promise.all([
-    getRestoranWithSlug(slug),
-    getUser(2),
-  ]);
-  const sala = await getSala(restoran.restoranId);
-  const allTables = await getAllTablesFromSala(sala.salaId);
-
-  const tableIds = allTables.map((t) => t.tableId);
-
-  const rezervacije = await get30dayReservationsForTables(tableIds);
-  const specialDates: SlobodanDan[] = await getAllSpecialDates(
-    restoran.restoranId,
-  );
-  const openingHours: OpeningHour[] = await getOpeningHours(
-    restoran.restoranId,
-  );
+    const session = await getServerSession(options);
+    if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
+ const  {
+   rezervacije,
+    restoran,
+    sala,
+    tables:allTables,
+    openingHours,
+    slobodniDani:specialDates
+  }=await getEverythingButSite(session.user.id)
 
   return (
     <div>
@@ -46,11 +30,12 @@ export default async function Page({
         openingHours={openingHours}
         isEditing={false}
         isAdmin={true}
-        user={user}
+        user={{...session.user,userId:session.user.id}}
         restoran={restoran}
         sala={sala}
         rezervacije={rezervacije}
         allTables={allTables}
+        preset="admin"
       />
     </div>
   );

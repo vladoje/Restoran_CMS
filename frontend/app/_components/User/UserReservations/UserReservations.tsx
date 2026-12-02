@@ -1,15 +1,13 @@
-import ReservationList from '@/app/_components/AdminReservations/ReservationList';
-import {  Restoran, Rezervacija, Sajt,  User } from '@/app/_lib/Interfaces';
+export const instant=false;
+import ReservationList from '@/app/_components/User/UserReservations/ReservationList';
+import {  Rezervacija } from '@/app/_lib/Interfaces';
 import { getServerSession } from 'next-auth';
 import { options } from '@/app/api/auth/[...nextauth]/options';
-import NewUserDashboard from '@/app/_components/NewUserDashboard';
-import { getRestoranWithSlug } from '@/app/_lib/getRestoran';
-import { getUser } from '@/app/_lib/getUser';
-import { getOldUserReservations, getUserReservations } from '@/app/_lib/getRezervacije';
-import { getSite } from '@/app/_lib/getSite';
-import createGlobalStylesObject from '@/app/_lib/CMS/createGlobalStylesObject';
+import NewUserDashboard from '@/app/_components/NewUserDashboard';import createGlobalStylesObject from '@/app/_lib/CMS/createGlobalStylesObject';
 import { _json, convertJSON, getDefaultGlobalStyles } from '@/app/[restaurantSlug]/(user)/_json';
-import { getAllTablesFromSala, getSala } from '@/app/_lib/getTables';
+import { getNewAndOldAndSiteAndRestoranAndSalaAndTables } from '@/app/_lib/getRestoranSalaTablesMix';
+import { connection } from 'next/server';
+
 
 export default async function UserReservations({
  slug,
@@ -20,24 +18,14 @@ export default async function UserReservations({
  preset?: string;
  isEditing?: boolean;
 }) {
-  const session = await getServerSession(options);
-  if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
-  const [restoran, user]: [Restoran, User] = await Promise.all([
-    getRestoranWithSlug(slug),
-    getUser(session.user.id),
-  ]);
+  await connection();
+      const session = await getServerSession(options);
+    if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
+const {restoran,site,activeReservations, pastReservations,sala,tables:allTables}=await getNewAndOldAndSiteAndRestoranAndSalaAndTables(session.user.id)
 
-  const [activeReservations, pastReservations, site]: [Rezervacija[], Rezervacija[], Sajt] =
-    await Promise.all([
-      getUserReservations(user.userId),
-      getOldUserReservations(user.userId),
-      getSite(restoran.siteId),
-    ]);
-
-  const restoranId = activeReservations.at(0)?.restoranId ?? pastReservations.at(0)?.restoranId;
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
-  if (!restoranId) {
+  if (!restoran.restoranId) {
     // nema ništa → render empty state
     return (
       <div className="space-y-4 ">
@@ -45,9 +33,7 @@ export default async function UserReservations({
       </div>
     );
   }
-  const sala = await getSala(restoranId);
 
-  const allTables = await getAllTablesFromSala(sala.salaId);
   let activeReservationsBasedOnPreset = [...activeReservations];
   let inactiveReservationsBasedOnPreset = [...pastReservations];
 
@@ -57,11 +43,11 @@ export default async function UserReservations({
     ? Number(preset) === 0
       ? presetZeroActiveReservations
       : Number(preset) === 1
-        ? presetOneActiveReservations
+        ? getPresetOneActiveReservations()
         : Number(preset) === 2
           ? presetTwoActiveReservations
           : Number(preset) === 3
-            ? presetThreeActiveReservations
+            ? getPresetThreeActiveReservations()
             : activeReservations
     : activeReservations;
     inactiveReservationsBasedOnPreset = preset
@@ -70,9 +56,9 @@ export default async function UserReservations({
         : Number(preset) === 1
           ? presetOneInactiveReservations
           : Number(preset) === 2
-            ? presetTwoInactiveReservations
+            ? getPresetTwoInactiveReservations()
             : Number(preset) === 3
-              ? presetThreeInactiveReservations
+              ? presetThreeInactiveReservations()
               : pastReservations
       : pastReservations;
 
@@ -121,7 +107,7 @@ export default async function UserReservations({
 const presetZeroActiveReservations = [] as Rezervacija[];
 const presetZeroInactiveReservations = [] as Rezervacija[];
 
-const presetOneActiveReservations = [
+function getPresetOneActiveReservations(): Rezervacija[] {return [
   {
     reservationId: 1,
     restoranId: 1,
@@ -166,11 +152,11 @@ const presetOneActiveReservations = [
     note: 'Otroški stol.',
     status: 'Potrjena',
   },
-] as Rezervacija[];
+] }
 const presetOneInactiveReservations = [] as Rezervacija[];
 
 const presetTwoActiveReservations = [] as Rezervacija[];
-const presetTwoInactiveReservations = [
+function getPresetTwoInactiveReservations(){return [
   {
     reservationId: 5,
     restoranId: 1,
@@ -215,9 +201,9 @@ const presetTwoInactiveReservations = [
     note: 'Večerja s prijatelji.',
     status: 'Zaključena',
   },
-] as Rezervacija[];
+]}
 
-const presetThreeActiveReservations = [
+function getPresetThreeActiveReservations(){return [
   {
     reservationId: 9,
     restoranId: 1,
@@ -262,8 +248,8 @@ const presetThreeActiveReservations = [
     note: 'Brez posebnih želja.',
     status: 'Potrjena',
   },
-] as Rezervacija[];
-const presetThreeInactiveReservations = [
+] }
+function presetThreeInactiveReservations(){return [
   {
     reservationId: 13,
     restoranId: 1,
@@ -308,4 +294,4 @@ const presetThreeInactiveReservations = [
     note: 'Večerja s prijatelji.',
     status: 'Zaključena',
   },
-] as Rezervacija[];
+] }

@@ -1,3 +1,4 @@
+export const instant=false;
 import Homepage from "@/app/_components/User/Homepage/Homepage";
 
 async function Page({ params }: { params: { restaurantSlug: string } }) {

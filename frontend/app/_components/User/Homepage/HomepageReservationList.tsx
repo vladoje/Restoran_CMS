@@ -1,6 +1,8 @@
+'use client';
 import { MojJSON, Rezervacija, Sto } from '@/app/_lib/Interfaces';
+import { useState } from 'react';
 
-export  default function HomepageReservationList({
+export default function HomepageReservationList({
   json,
   activeReservations,
   allTables,
@@ -9,7 +11,7 @@ export  default function HomepageReservationList({
   activeReservations: Rezervacija[];
   allTables: Sto[];
 }) {
-
+  const [numToShow, setNumToShow] = useState<number>(3);
   return (
     <div id="homepage-rezervacije" style={json['homepage-rezervacije'].css || {}}>
       <h2 id="homepage-rezervacije-naslov" style={json['homepage-rezervacije-naslov'].css || {}}>
@@ -20,17 +22,47 @@ export  default function HomepageReservationList({
         <NemaRezervacija json={json} />
       ) : (
         activeReservations.map((res: Rezervacija, i) => {
-          const datum = `${res.dateTime.getDate()}.${res.dateTime.getMonth() + 1}.${res.dateTime.getFullYear()}.`;
-          const sati =
-            res.dateTime.getHours() < 10 ? `0${res.dateTime.getHours()}` : res.dateTime.getHours();
-          const minuta =
-            res.dateTime.getMinutes() < 10
-              ? `0${res.dateTime.getMinutes()}`
-              : res.dateTime.getMinutes();
-          const start = `${sati}:${minuta}`;
+          while (i < numToShow) {
+            const datum = `${res.dateTime.getDate()}.${res.dateTime.getMonth() + 1}.${res.dateTime.getFullYear()}.`;
+            const sati =
+              res.dateTime.getHours() < 10
+                ? `0${res.dateTime.getHours()}`
+                : res.dateTime.getHours();
+            const minuta =
+              res.dateTime.getMinutes() < 10
+                ? `0${res.dateTime.getMinutes()}`
+                : res.dateTime.getMinutes();
+            const start = `${sati}:${minuta}`;
 
-          return <ReservationCard key={i} json={ json} i={i} datum={datum} start={start} res={res} allTables={allTables} />
+            return (
+              <ReservationCard
+                key={i}
+                json={json}
+                i={i}
+                datum={datum}
+                start={start}
+                res={res}
+                allTables={allTables}
+              />
+            );
+          }
         })
+      )}
+      {activeReservations.length > 3 && (
+        <button
+          onClick={() => {
+            setNumToShow((n) =>
+              n === activeReservations.length
+                ? Math.max(n - 3, 3)
+                : Math.min(n + 3, activeReservations.length),
+            );
+          }}
+          style={json['homepage-rezervacije-show-more'].css || {}}
+        >
+          {numToShow === activeReservations.length
+            ? json['homepage-rezervacije-show-less'].text
+            : json['homepage-rezervacije-show-more'].text}
+        </button>
       )}
     </div>
   );
@@ -40,14 +72,15 @@ function ReservationCard({
   i,
   datum,
   start,
-  res,allTables,
+  res,
+  allTables,
 }: {
   json: Record<string, MojJSON>;
   i: number;
   datum: string;
   start: string;
-  res:Rezervacija,
-  allTables: Sto[],
+  res: Rezervacija;
+  allTables: Sto[];
 }) {
   return (
     <div
@@ -112,7 +145,7 @@ function ReservationCard({
     </div>
   );
 }
-function NemaRezervacija({ json }: {json:Record<string, MojJSON>}) {
+function NemaRezervacija({ json }: { json: Record<string, MojJSON> }) {
   return (
     <div id="homepage-rezervacije-nema" style={json['homepage-rezervacije-nema'].css || {}}>
       {json['homepage-rezervacije-nema'].text}

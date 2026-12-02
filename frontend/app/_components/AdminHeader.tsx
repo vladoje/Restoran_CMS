@@ -40,15 +40,15 @@ export const links =(slug:string)=> [
 ];
 
 import Link from "next/link";
-import { getRestoranWithSlug } from "../_lib/getRestoran";
-import { getSite } from "../_lib/getSite";
+import {  getSiteWithSlug } from "../_lib/getRestoran";
+
 
 import Image from "next/image";
-import { Sajt } from "../_lib/Interfaces";
+
 
 async function Header({ slug }: { slug: string }) {
-  const restoran = await getRestoranWithSlug(slug);
-  const site: Sajt = await getSite(restoran.siteId);
+  const {site} =await getSiteWithSlug(slug);
+
   const header = {
     classname:
       "bg-white text-black shadow-md p-4 h-16 flex items-center justify-between",

@@ -18,8 +18,8 @@ interface StoNaSaliProps {
   setCapacity?: Dispatch<SetStateAction<number | null>>;
   setTime?: Dispatch<SetStateAction<string | null>>;
   tId: number | null;
-  i: number;
-  k: number;
+  // i: number;
+  // k: number;
 }
 export default function StoNaSali({
   table,
@@ -33,8 +33,8 @@ export default function StoNaSali({
   setTable,
   setTableId,
   tId,
-  i,
-  k,
+  // i,
+  // k,
 }: StoNaSaliProps) {
   const isReserved = table.tableId === tId;
   const padding = 0.5;
@@ -60,6 +60,8 @@ export default function StoNaSali({
     <div
       // key={`${table.tableId}-${i}-${k}`}
       onClick={() => {
+  
+        
         if (isEditing) return;
         setTable?.(table.tableNumber);
         setTableId?.(table.tableId);

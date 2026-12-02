@@ -1,13 +1,14 @@
-import { getRestoranWithSlug } from '@/app/_lib/getRestoran';
-import { Linkk, Sajt } from '@/app/_lib/Interfaces';
-import { getSite } from '@/app/_lib/getSite';
-import { getLinkWithHeaderId } from '@/app/_lib/getLinks';
+
+import { getUserNavigation } from '@/app/_lib/getLinks';
 import Link from 'next/link';
 
 export default async function AdminEditNavigation({ slug }: { slug: string }) {
-  const restoran = await getRestoranWithSlug(slug);
-  const site: Sajt = await getSite(restoran.siteId);
-  const links: Linkk[] = await getLinkWithHeaderId(site.headerId);
+
+  const {links} =await getUserNavigation(slug);
+  
+  // const restoran = await getRestoranWithSlug(slug);
+  // const site: Sajt = await getSite(restoran.siteId);
+  // const links: Linkk[] = await getLinkWithHeaderId(site.headerId);
 const linksWithAuthRoutes = [
   ...links,
   { text: 'Rezervisi', url: `/${slug}/reservation`, linkId: 'rezervisi' },

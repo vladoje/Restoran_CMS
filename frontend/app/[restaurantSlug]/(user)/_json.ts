@@ -3,19 +3,14 @@ import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 
 /*
 *
-*
-* zavisno od stranice prikazane na telefonu staviti van okira telefona input-e i selectove vezane za podatke koji ce biti slani stranici
-*
-*   homepage ima rezervacija/nema rezervacija 2
-* rezervisi izabran sto 2
-* rezervacije ima/nema rezervacija show less show more 2
-*
-*
+*login i register imaju presete ne trebaju im
 *
 * HOMEPAGE RESERVATION LIST BUTTONS NEMAJU FUNKCIJU
 * RESERVATIONS RESERVATION LIST BUTTONS NEMAJU FUNKCIJU
 *
 * POCETI KORISTITI EDITING CONTEXT I OMOGUCITI MJENJANJE CSS-A U BAZI
+* 
+* newUserDashboard i admin verzija istog, trenutna je ocajna
 * */
 
 
@@ -30,18 +25,23 @@ export function getDefaultGlobalStyles() {
     text: 'gray-600',
   };
 }
-export function convertCSS(globalStyles: Record<string, string>, css?: Record<string, string>) {
+export function convertCSS(
+  globalStyles: Record<string, string>,
+  css?: Record<string, string>
+) {
   if (!css) return;
 
-  Object.values(css).forEach((style) => {
-    style
-      .replace(/\{([a-zA-Z0-9_-]+)\}/g, (_, key) => {
-        return globalStyles[key] || '';
-      })
-      .replace(/\s+/g, ' ')
-      .trim();
-  });
-  return css;
+  return Object.fromEntries(
+    Object.entries(css).map(([key, style]) => [
+      key,
+      style
+        .replace(/\{([a-zA-Z0-9_-]+)\}/g, (_, key) => {
+          return globalStyles[key] || '';
+        })
+        .replace(/\s+/g, ' ')
+        .trim(),
+    ])
+  );
 }
 export function convertJSON(json: Record<string, MojJSON>, globalStyles: Record<string, string>) {
   const newJSON: Record<string, MojJSON> = {};
@@ -219,7 +219,7 @@ export function _json(
       },
     },
     'footer-reserved': {
-      text: `© ${new Date().getFullYear()} ${footer?.text || ''}. Sva prava zadržana.`,
+      text: `© 2026 ${footer?.text || ''}. Sva prava zadržana.`,
       css: {
         borderTopWidth: '1px',
         paddingTop: '1rem',
@@ -447,7 +447,24 @@ export function _json(
         backgroundColor: '#fef2f2',
       },
     },
-
+    "homepage-rezervacije-show-less": {
+      text: 'Prikazi manje',
+    },
+"homepage-rezervacije-show-more": {
+      text: 'Prikazi vise',
+     css: {
+  padding: '0.5rem 0.75rem',
+  marginTop: '0.5rem',
+  border: 'none',
+  borderRadius: '0.375rem',
+  fontSize: '0.875rem',
+  fontWeight: '600',
+  color: '#2563eb',
+  backgroundColor: 'transparent',
+  cursor: 'pointer',
+  transition: 'color 0.2s ease',
+},
+    },
     'reservations-nema': {
       text: 'Nema rezervacija',
       css: {
@@ -1201,7 +1218,7 @@ export function _json(
       css: {},
     },
     'privacy-info-div-paragraf-span': {
-      text: `${new Date().getFullYear()}.`,
+      text: `2026.`,
       css: {
         fontWeight: '500',
         color: 'rgb(30,41,59)',
