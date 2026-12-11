@@ -67,10 +67,12 @@ export async function getUserReservations(userId: number) {
   return data?.map(mapRezervacija) ?? [];
 }
 export async function getReservation(reservationId: number) {
-
   const { data, error } = await createClient(await cookies())
     .from("Rezervacije")
-    .select("*")
+    .select(`
+      *,
+      table:Stolovi(*)
+    `)
     .eq("reservationId", reservationId)
     .single();
 
@@ -81,7 +83,6 @@ export async function getReservation(reservationId: number) {
 
   return mapRezervacija(data);
 }
-
 export async function getOldUserReservations(userId: number) {
   const now = new Date().toISOString();
 

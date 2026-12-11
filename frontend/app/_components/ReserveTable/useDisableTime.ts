@@ -1,8 +1,10 @@
+import { RezervacijaPopunjena } from "@/app/_lib/getRezervacije";
 import {
   OpeningHour,
   Restoran,
   Rezervacija,
   SlobodanDan,
+  
 } from "@/app/_lib/Interfaces";
 import { getTimeRange } from "@mantine/dates";
 import { useMemo } from "react";
@@ -12,14 +14,16 @@ export function useDisableTime(
   restoran: Restoran,
   date: string | null,
   tableId: number | null,
+  editData?:RezervacijaPopunjena
 ) {
   return useMemo(() => {
     return rezervacije
-      .filter((rez) => rez.tableId === tableId)
+    .filter((rez) =>editData?rez.tableId !== editData.tableId:true)
+      .filter((rez) => rez.tableId === tableId)//prodji kroz rezervacije i ako je rezervacija nije za ovaj sto izbaci je
       .filter((rez) => {
         const localDate = new Date(rez.dateTime);
         return localDate.toISOString().slice(0, 10) === date;
-      })
+      })//prodji kroz rezervacije za sto i odbaci one koje nisu za pasirani datum
       .map((rez) => {
         const localDate = new Date(rez.dateTime);
 
@@ -58,6 +62,7 @@ export function useDisableTime(
     date,
     restoran.buffer,
     restoran.trajanjeRezervacije,
+    editData
   ]);
 }
 export function useOpeningHour(

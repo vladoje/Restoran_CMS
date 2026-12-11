@@ -16,6 +16,7 @@ import { useDisableTime, useOpeningHour } from './useDisableTime';
 import ReservationDetails from './ReservationDetails';
 import { MojJSON } from '@/app/_components/User/UserReservations/ReservationList';
 import { useFormInputValues } from '@/app/_components/ReserveTable/useFormInputValues';
+import { RezervacijaPopunjena } from '@/app/_lib/getRezervacije';
 
 function ReserveTable({
   sala,
@@ -29,6 +30,7 @@ function ReserveTable({
   specialDates,
   openingHours,
   preset,
+  editData
 }: {
   sala: Sala;
   json?: Record<string, MojJSON>;
@@ -41,6 +43,7 @@ function ReserveTable({
   isAdmin?: boolean;
   specialDates: SlobodanDan[];
   openingHours: OpeningHour[];
+editData?:RezervacijaPopunjena;
 }) {
   const {
     date,
@@ -56,7 +59,8 @@ function ReserveTable({
     note,
     setNote,
     RezervisiTerminFormCall,
-  } = useFormInputValues(isAdmin, restoran);
+    editTerminFormCall
+  } = useFormInputValues(isAdmin, restoran,editData);
 
   const selectedTable = preset ? allTables.at(0) : allTables.find((t) => t.tableId === tableId);
 
@@ -69,24 +73,28 @@ if( preset==="admin"||preset==="user")return
       setCapacity?.(selectedTable?.capacity ?? null);
       setTime?.(null);
     }  else {
-      setTable?.(null);
-      setTableId?.(null);
-      setCapacity?.(null);
-      setTime?.(null);
+      if(!editData){
+        setTable?.(null);
+        setTableId?.(null);
+        setCapacity?.(null);
+        setTime?.(null);
+      }
+      // console.log(editData);
+      
     }
-  }, [preset, selectedTable, setTable, setTableId, setCapacity, setTime]);
+  }, [preset, selectedTable, setTable, setTableId, setCapacity, setTime,editData]);
 
   // responsive size for sala
   const parentRef = useRef<HTMLDivElement>(null);
 
   const canvasSize = useCanvasSize(parentRef);
 
-  const disableTime = useDisableTime(rezervacije, restoran, date, tableId);
+  const disableTime = useDisableTime(rezervacije, restoran, date, tableId,editData);
 
   const { specijalniDan, openingHour } = useOpeningHour(specialDates, openingHours, date);
   const newJSON = json || reserveTableJSON;
   return (
-    <form onSubmit={RezervisiTerminFormCall}>
+    <form onSubmit={(e)=>editData?editTerminFormCall(e,editData.reservationId):RezervisiTerminFormCall(e)}>
       <div id="reserve-table" style={newJSON['reserve-table'].css || {}}>
         {/* GRID */}
         <div id="reserve-table-grid" style={newJSON['reserve-table-grid'].css || {}}>

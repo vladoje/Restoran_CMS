@@ -41,6 +41,8 @@ const {restoran,site,tables:allTables,activeReservations} = await getNewAndOldAn
       <BrzeAkcije json={json} isEditing={isEditing} slug={slug} />
 
       <HomepageReservationList
+      slug={slug}
+      isEditing={isEditing}
         json={json}
         activeReservations={
           preset

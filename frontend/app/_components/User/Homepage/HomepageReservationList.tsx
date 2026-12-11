@@ -11,10 +11,14 @@ export default function HomepageReservationList({
   json,
   activeReservations,
   allTables,
+  isEditing=false,
+  slug
 }: {
   json: Record<string, MojJSON>;
   activeReservations: Rezervacija[];
   allTables: Sto[];
+  isEditing?:boolean;
+  slug: string;
 }) {
   const [numToShow, setNumToShow] = useState<number>(3);
 
@@ -44,6 +48,8 @@ export default function HomepageReservationList({
               <div  key={i}>
               <Modal>
                 <ReservationCard   
+                slug={slug}
+                isEditing={isEditing}
                  json={json}
                  i={i}
                  datum={datum}
@@ -83,6 +89,8 @@ function ReservationCard({
   start,
   res,
   allTables,
+  isEditing=false,
+  slug
 }: {
   json: Record<string, MojJSON>;
   i: number;
@@ -90,6 +98,8 @@ function ReservationCard({
   start: string;
   res: Rezervacija;
   allTables: Sto[];
+  isEditing?:boolean;
+  slug: string;
 }) {
   const [reservationId, setReservationId] = useState<number | null>(null);
   const router = useRouter();
@@ -144,11 +154,13 @@ function ReservationCard({
             <button
               id="homepage-rezervacije-izmjeni"
               style={json['homepage-rezervacije-izmjeni'].css || {}}
+              onClick={()=>!isEditing&&router.push(`/${slug}/editReservation?res=${res.reservationId}`)}
             >
               {json['homepage-rezervacije-izmjeni'].text}
             </button>
-            <Modal.Open opens="otkazi">
+            <Modal.Open   opens={isEditing?"":"otkazi"}>
               <button
+              disabled={isEditing}
                 id="homepage-rezervacije-otkazi"
                 style={json['homepage-rezervacije-otkazi'].css || {}}
                 onClick={() => setReservationId(res.reservationId)}
