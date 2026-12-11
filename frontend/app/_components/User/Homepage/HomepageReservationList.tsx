@@ -154,6 +154,7 @@ function ReservationCard({
             <button
               id="homepage-rezervacije-izmjeni"
               style={json['homepage-rezervacije-izmjeni'].css || {}}
+              disabled={isEditing}
               onClick={()=>!isEditing&&router.push(`/${slug}/editReservation?res=${res.reservationId}`)}
             >
               {json['homepage-rezervacije-izmjeni'].text}

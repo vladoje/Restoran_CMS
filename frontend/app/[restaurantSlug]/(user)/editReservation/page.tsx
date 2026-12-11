@@ -14,28 +14,38 @@ export default async function Page({
     searchParams: Promise<{ res: string }>;
     params: { restaurantSlug: string };
 }) {
-const { res } = await searchParams;
-  const slug = (await params).restaurantSlug;
-if(!Number(res))return <NotFound/>
-const reservation = await getReservation(Number(res));
-if(!reservation||Object.keys(reservation).length === 0)return <NotFound/>
-  const session = await getServerSession(options);
-  if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
+const [{ res }, { restaurantSlug: slug }, session] = await Promise.all([
+  searchParams,
+  params,
+  getServerSession(options),
+]);
 
-  const {
-rezervacije,
-    restoran,
-    sala,
-    site,
-    tables:allTables,
-    openingHours,
-    slobodniDani:specialDates
-  } =await getEverything(session.user.id);
-  
-// console.log("all tables:",allTables);
+if (!Number(res)) return <NotFound />;
 
-  const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
-  const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
+if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
+
+const [reservation, everything] = await Promise.all([
+  getReservation(Number(res)),
+  getEverything(session.user.id),
+]);
+
+if (!reservation || Object.keys(reservation).length === 0)
+  return <NotFound />;
+
+const {
+  rezervacije,
+  restoran,
+  sala,
+  site,
+  tables: allTables,
+  openingHours,
+  slobodniDani: specialDates,
+} = everything;
+
+const globalStyles =
+  createGlobalStylesObject(site) || getDefaultGlobalStyles();
+
+const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
   return (
      <ReserveTable
     editData={reservation}

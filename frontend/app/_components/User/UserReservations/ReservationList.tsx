@@ -8,6 +8,7 @@ import {  useState } from 'react';
 import { Rezervacija, Sala, Sto } from '@/app/_lib/Interfaces';
 import ReservationsReservationCard from '@/app/_components/User/UserReservations/ReservationsReservationCard';
 import ShowMoreAndLessButtons from '@/app/_components/User/UserReservations/ShowMoreAndLessButtons';
+import Modal from '../../Modal';
 const allowedKeys = new Set(['bg', 'text', 'primary', 'secondary']);
 export function convertCSS(css: string | undefined, globalStyles: Record<string, string>) {
   return css?.replace(/\{([a-zA-Z0-9_-]+)\}/g, (match, key) => {
@@ -32,6 +33,7 @@ function ReservationList({
   allTables,
   isEditing = false,
   activeOrPast,
+  slug
 }: {
   activeReservations: Rezervacija[];
   json: Record<string, MojJSON>;
@@ -39,6 +41,7 @@ function ReservationList({
   isEditing?: boolean;
   activeOrPast: string;
   sala: Sala;
+  slug:string;
 }) {
   const now = new Date();
   const [numShown, setNumShown] = useState(3);
@@ -69,19 +72,22 @@ function ReservationList({
               const table = allTables.find((t) => t.tableId === res.tableId);
 
               return (
+                <Modal  key={i}>
                 <ReservationsReservationCard
-                  isEditing={isEditing}
-                  json={json}
-                  start={start}
-                  datum={datum}
-                  sala={sala}
-                  allTables={allTables}
-                  table={table}
-                  res={res}
-                  i={i}
-                  isPast={isPast}
-                  key={i}
+                slug={slug}
+                isEditing={isEditing}
+                json={json}
+                start={start}
+                datum={datum}
+                sala={sala}
+                allTables={allTables}
+                table={table}
+                res={res}
+                i={i}
+                isPast={isPast}
+                // key={i}
                 />
+                </Modal>
               );
             })}
           </div>

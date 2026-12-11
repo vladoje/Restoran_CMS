@@ -74,6 +74,7 @@ const {restoran,site,activeReservations, pastReservations,sala,tables:allTables}
           {activeReservationsBasedOnPreset.length} Ukupno
         </p>
         <ReservationList
+          slug={slug}
           activeOrPast="active"
           isEditing={isEditing}
           sala={sala}
@@ -93,6 +94,7 @@ const {restoran,site,activeReservations, pastReservations,sala,tables:allTables}
           {inactiveReservationsBasedOnPreset.length} Ukupno
         </p>
         <ReservationList
+        slug={slug}
           activeOrPast="past"
           isEditing={isEditing}
           sala={sala}
