@@ -21,15 +21,20 @@ export function Text({
     </div>
   );
 }
-export function MojFontPicker({ setFont1 }: { setFont1: Dispatch<SetStateAction<string>> }) {
+export function MojFontPicker({
+  font,
+  setFont1,
+}: {
+  font: string;
+  setFont1: Dispatch<SetStateAction<string>>;
+}) {
   return (
     <div>
       <FontPicker
         autoLoad={true}
-        defaultValue="Roboto"
+        defaultValue={font || 'Roboto'}
         mode="combo"
         value={(font: string) => {
-
           setFont1(font);
         }}
       />
@@ -85,15 +90,17 @@ export function FontSize({
   size: string;
   setSize: Dispatch<SetStateAction<string>>;
 }) {
+  const numericSize = Math.min(72, Math.max(12, Number.parseInt(size, 10) || 12));
+
   return (
     <>
       <label className="text-xs text-gray-500 flex justify-between">
         Veličina fonta
-        <span>{size}px</span>
+        <span>{size}</span>
       </label>
       <input
-      value={size}
-        onChange={(e) => setSize(e.target.value)}
+        value={numericSize}
+        onChange={(e) => setSize(`${e.target.value}px`)}
         step={4}
         type="range"
         min="12"

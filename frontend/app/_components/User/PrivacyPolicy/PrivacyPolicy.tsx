@@ -67,7 +67,7 @@ export async function PrivacyPolicy({
       </div>
 
       {/* FOOTER */}
-      <p style={json['privacy-footer']?.css || {}}>{json['privacy-footer']?.text}</p>
+      <p id="privacy-footer" style={json['privacy-footer']?.css || {}}>{json['privacy-footer']?.text}</p>
     </div>
   );
 }

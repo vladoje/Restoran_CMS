@@ -1,84 +1,215 @@
 import { Dispatch, SetStateAction } from "react";
 
 
-export function Shadow({ setShadow }: { setShadow: Dispatch<SetStateAction<string>> }) {
-  
-  return (
-    <select onChange={(e)=>setShadow(e.target.value)} className="w-full border rounded-md p-2 text-sm">
-      <option value="None">None</option>
-      <option value="2xl">2xl</option>
-      <option value="xl">xl</option>
-      <option value="lg">lg</option>
-      <option value="md">md</option>
-      <option value="sm">sm</option>
-      <option value="xs">xs</option>
-      <option value="2xs">2xs</option>
-    </select>
-  );
-}
 
-export function Poravnanje({ setPoravnanje }: { setPoravnanje: Dispatch<SetStateAction<string>> }) {
-  return (
-    <select onChange={(e)=>setPoravnanje(e.target.value)} className="w-full border rounded-md p-2 text-sm">
-      <option value="Lijevo">Lijevo</option>
-      <option value="Centar">Centar</option>
-      <option value="Desno">Desno</option>
-    </select>
-  );
-}
+type ShadowProps = {
+  x: string;
+  setX: Dispatch<SetStateAction<string>>;
+  y: string;
+  setY: Dispatch<SetStateAction<string>>;
+  blur: string;
+  setBlur: Dispatch<SetStateAction<string>>;
+  spread: string;
+  setSpread: Dispatch<SetStateAction<string>>;
+  enabled: boolean;
+  setEnabled: Dispatch<SetStateAction<boolean>>;
+};
 
-export function Margin({
-  margin,
-  setMargin,
-}: {
-  margin: string;
-  setMargin: Dispatch<SetStateAction<string>>;
-}) {
+export function Shadow({
+  x,
+  setX,
+  y,
+  setY,
+  blur,
+  setBlur,
+  spread,
+  setSpread,
+  enabled,
+  setEnabled,
+}: ShadowProps) {
+  const controls = [
+    { label: "Horizontalni pomak", value: x, setter: setX, min: -30, max: 30 },
+    { label: "Vertikalni pomak", value: y, setter: setY, min: -30, max: 30 },
+    { label: "Zamućenje", value: blur, setter: setBlur, min: 0, max: 50 },
+    { label: "Širenje", value: spread, setter: setSpread, min: -20, max: 20 },
+  ];
+
   return (
-    <div>
-      <label className="text-xs text-gray-500 flex justify-between">
-        Margin
-        <span>{margin}px</span>
+    <div className="space-y-4">
+      <label className="flex items-center justify-between text-sm text-gray-600">
+        Uključi sjenku
+        <input
+          type="checkbox"
+          checked={enabled}
+          onChange={(e) => setEnabled(e.target.checked)}
+        />
       </label>
-      <input value={margin} onChange={(e) => setMargin(e.target.value)} type="range" min="0" max="48" className="w-full" />
+
+      {enabled && (
+        <>
+          {controls.map((control) => (
+            <div key={control.label}>
+              <label className="flex justify-between text-xs text-gray-500">
+                {control.label}
+                <span>{control.value}</span>
+              </label>
+
+              <input
+                type="range"
+                min={control.min}
+                max={control.max}
+                value={Number.parseInt(control.value) || 0}
+                onChange={(e) =>
+                  control.setter(`${e.target.value}px`)
+                }
+                className="w-full"
+              />
+            </div>
+          ))}
+        </>
+      )}
     </div>
   );
 }
 
-export function Padding({
-  padding,
-  setPadding,
+
+export function Poravnanje({
+  poravnanje,
+  setPoravnanje,
 }: {
-  padding: string;
-  setPadding: Dispatch<SetStateAction<string>>;
+  poravnanje: string;
+  setPoravnanje: Dispatch<SetStateAction<string>>;
 }) {
   return (
-    <div>
-      {' '}
-      <label className="text-xs text-gray-500 flex justify-between">
-        Padding
-        <span>{padding}px</span>
-      </label>
-      <input value={padding} onChange={(e) => setPadding(e.target.value)} type="range" min="0" max="48" className="w-full" />
+    <select
+      value={poravnanje}
+      onChange={(e) => setPoravnanje(e.target.value)}
+      className="w-full border rounded-md p-2 text-sm"
+    >
+      <option value="left">Lijevo</option>
+      <option value="center">Centar</option>
+      <option value="right">Desno</option>
+    </select>
+  );
+}
+
+
+type SpacingProps = {
+  top: string;
+  setTop: Dispatch<SetStateAction<string>>;
+  right: string;
+  setRight: Dispatch<SetStateAction<string>>;
+  bottom: string;
+  setBottom: Dispatch<SetStateAction<string>>;
+  left: string;
+  setLeft: Dispatch<SetStateAction<string>>;
+};
+
+function SpacingControl({
+  label,
+  top,
+  setTop,
+  right,
+  setRight,
+  bottom,
+  setBottom,
+  left,
+  setLeft,
+}: SpacingProps & { label: string }) {
+  const sides = [
+    { name: "Gore", value: top, setter: setTop },
+    { name: "Desno", value: right, setter: setRight },
+    { name: "Dolje", value: bottom, setter: setBottom },
+    { name: "Lijevo", value: left, setter: setLeft },
+  ];
+
+  return (
+    <div className="space-y-3">
+      <h3 className="text-xs font-medium text-gray-600">{label}</h3>
+
+      {sides.map((side) => (
+        <div key={side.name}>
+          <label className="flex justify-between text-xs text-gray-500">
+            {side.name}
+            <span>{side.value}</span>
+          </label>
+
+          <input
+            type="range"
+            min="0"
+            max="48"
+            value={Number.parseInt(side.value) || 0}
+            onChange={(e) => side.setter(`${e.target.value}px`)}
+            className="w-full"
+          />
+        </div>
+      ))}
     </div>
   );
 }
+
+export function Margin(props: SpacingProps) {
+  return <SpacingControl label="Margin" {...props} />;
+}
+
+export function Padding(props: SpacingProps) {
+  return <SpacingControl label="Padding" {...props} />;
+}
+
+
 
 export function Border({
-  border,
-  setBorder,
+  borderWidth,
+  setBorderWidth,
+  borderStyle,
+  setBorderStyle,
 }: {
-  border: string;
-  setBorder: Dispatch<SetStateAction<string>>;
+  borderWidth: string;
+  setBorderWidth: Dispatch<SetStateAction<string>>;
+  borderStyle: string;
+  setBorderStyle: Dispatch<SetStateAction<string>>;
 }) {
   return (
-    <div>
-      {' '}
-      <label className="text-xs text-gray-500 flex justify-between">
-        Border
-        <span>{border}px</span>
-      </label>
-      <input value={border} onChange={(e) => setBorder(e.target.value)} type="range" min="0" max="10" className="w-full" />
+    <div className="space-y-3">
+      {/* Debljina */}
+      <div>
+        <label className="flex justify-between text-xs text-gray-500">
+          Debljina obruba
+          <span>{borderWidth}</span>
+        </label>
+
+        <input
+          value={Number.parseInt(borderWidth) || 0}
+          onChange={(e) => setBorderWidth(`${e.target.value}px`)}
+          type="range"
+          min="0"
+          max="10"
+          className="w-full"
+        />
+      </div>
+
+      {/* Stil */}
+      <div>
+        <label className="mb-1 block text-xs text-gray-500">
+          Stil obruba
+        </label>
+
+        <select
+          value={borderStyle}
+          onChange={(e) => setBorderStyle(e.target.value)}
+          className="w-full rounded-lg border border-gray-200 bg-white p-2 text-sm"
+        >
+          <option value="none">Bez obruba</option>
+          <option value="solid">Puna linija</option>
+          <option value="dashed">Isprekidana linija</option>
+          <option value="dotted">Tačkasta linija</option>
+          <option value="double">Dvostruka linija</option>
+          <option value="groove">Groove</option>
+          <option value="ridge">Ridge</option>
+          <option value="inset">Inset</option>
+          <option value="outset">Outset</option>
+        </select>
+      </div>
     </div>
   );
 }
@@ -93,7 +224,7 @@ export function BorderRadius({
     <div>
       <label className="text-xs text-gray-500 flex justify-between">
         Border radius
-        <span>{borderRadius}px</span>
+        <span>{borderRadius}</span>
       </label>
       <input value={borderRadius} onChange={(e) => setBorderRadius(e.target.value)} type="range" min="0" max="30" className="w-full" />
     </div>

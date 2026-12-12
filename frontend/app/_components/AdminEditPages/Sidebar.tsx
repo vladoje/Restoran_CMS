@@ -1,31 +1,27 @@
 'use client';
 
-import { useState } from 'react';
-
 import MojColorPicker from './MojColorPicker';
 
 import 'react-fontpicker-ts/dist/index.css';
 import './fontPicker.css';
 import { FontSize, FontStyle, MojFontPicker, Text } from './EditText';
 import { Border, BorderRadius, Margin, Padding, Poravnanje, Shadow } from './EditOtherProps';
-import { parseColor } from '@heroui/react';
+import { useSelectMode } from '@/app/_context/CMSContext/selectElementStore';
+import { MojJSON } from '@/app/_lib/Interfaces';
+import { useInitializeClientJSON, useSidebarState } from './useSidebarState';
 
-export function Sidebar() {
-  const [font1, setFont1] = useState('');
-  const [size, setSize] = useState('12');
-  const [text, setText] = useState('');
-  const [isCheckedBold, setIsCheckedBold] = useState(true);
-  const [isCheckedItalic, setIsCheckedItalic] = useState(false);
-  const [textColor, setTextColor] = useState(parseColor("#ff0000"));
-  const [borderColor, setBorderColor] = useState(parseColor("#ff0000"));
-  const [shadowColor, setShadowColor] = useState(parseColor("#ff0000"));
-  const [shadow, setShadow] = useState("None");
-  const [margin, setMargin] = useState("0");
-  const [padding, setPadding] = useState("0");
-  const [border, setBorder] = useState("0");
-  const [borderRadius, setBorderRadius] = useState("0");
-  const [poravnanje, setPoravnanje] = useState("Centar");
+export function Sidebar({ json }: { json: Record<string, MojJSON> }) {
+  const selectedElementId = useSelectMode((state) => state.selectedElementId);
 
+  useInitializeClientJSON(json);
+
+  if (!selectedElementId) return null;
+
+  return <SidebarWrapper key={selectedElementId} selectedElementId={selectedElementId} />;
+}
+
+export function SidebarWrapper({ selectedElementId }: { selectedElementId: string }) {
+  const state = useSidebarState(selectedElementId);
 
   return (
     <aside className="w-75 shrink-0 overflow-y-auto border-r border-gray-200 bg-gray-50 px-4 py-5">
@@ -38,23 +34,40 @@ export function Sidebar() {
           </div>
 
           <div className="space-y-4">
-            <Text text={text} setText={setText} />
+            <Text text={state.text} setText={state.setText} />
 
-            <MojFontPicker setFont1={setFont1} />
+            <MojFontPicker font={state.font} setFont1={state.setFont} />
 
-            <FontSize size={size} setSize={setSize} />
+            <FontSize size={state.size} setSize={state.setSize} />
 
             <FontStyle
-              isCheckedBold={isCheckedBold}
-              isCheckedItalic={isCheckedItalic}
-              setIsCheckedBold={setIsCheckedBold}
-              setIsCheckedItalic={setIsCheckedItalic}
+              isCheckedBold={state.isCheckedBold}
+              isCheckedItalic={state.isCheckedItalic}
+              setIsCheckedBold={state.setIsCheckedBold}
+              setIsCheckedItalic={state.setIsCheckedItalic}
             />
 
             <div className="border-t border-gray-100 pt-4">
-              <MojColorPicker color={textColor} setColor={setTextColor} label="Boja teksta" />
+              <MojColorPicker
+                color={state.textColor}
+                setColor={state.setTextColor}
+                label="Boja teksta"
+              />
             </div>
           </div>
+        </section>
+
+        {/* POZADINA */}
+        <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="mb-4">
+            <h2 className="text-sm font-semibold text-gray-900">Pozadina</h2>
+          </div>
+
+          <MojColorPicker
+            color={state.backgroundColor}
+            setColor={state.setBackgroundColor}
+            label="Boja pozadine"
+          />
         </section>
 
         {/* OKVIR */}
@@ -65,13 +78,22 @@ export function Sidebar() {
           </div>
 
           <div className="space-y-4">
-            <Border border={border} setBorder={setBorder}/>
+            <Border
+              borderWidth={state.borderWidth}
+              setBorderWidth={state.setBorderWidth}
+              borderStyle={state.borderStyle}
+              setBorderStyle={state.setBorderStyle}
+            />
+            <BorderRadius
+              borderRadius={state.borderRadius}
+              setBorderRadius={state.setBorderRadius}
+            />
 
-            <BorderRadius borderRadius={borderRadius} setBorderRadius={setBorderRadius}/>
-
-            <div className="border-t border-gray-100 pt-4">
-              <MojColorPicker color={borderColor} setColor={setBorderColor} label="Boja okvira" />
-            </div>
+            <MojColorPicker
+              color={state.borderColor}
+              setColor={state.setBorderColor}
+              label="Boja obruba"
+            />
           </div>
         </section>
 
@@ -79,12 +101,33 @@ export function Sidebar() {
         <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="mb-4">
             <h2 className="text-sm font-semibold text-gray-900">Razmak</h2>
-            <p className="mt-0.5 text-xs text-gray-400">Unutrašnji i spoljašnji razmak</p>
+            <p className="mt-0.5 text-xs text-gray-400">
+              Unutrašnji i spoljašnji razmak
+            </p>
           </div>
 
           <div className="space-y-4">
-            <Padding padding={padding} setPadding={setPadding} />
-            <Margin margin={margin} setMargin={setMargin}/>
+            <Padding
+              top={state.paddingTop}
+              setTop={state.setPaddingTop}
+              right={state.paddingRight}
+              setRight={state.setPaddingRight}
+              bottom={state.paddingBottom}
+              setBottom={state.setPaddingBottom}
+              left={state.paddingLeft}
+              setLeft={state.setPaddingLeft}
+            />
+
+            <Margin
+              top={state.marginTop}
+              setTop={state.setMarginTop}
+              right={state.marginRight}
+              setRight={state.setMarginRight}
+              bottom={state.marginBottom}
+              setBottom={state.setMarginBottom}
+              left={state.marginLeft}
+              setLeft={state.setMarginLeft}
+            />
           </div>
         </section>
 
@@ -94,7 +137,10 @@ export function Sidebar() {
             <h2 className="text-sm font-semibold text-gray-900">Poravnanje</h2>
           </div>
 
-          <Poravnanje setPoravnanje={setPoravnanje} />
+          <Poravnanje
+            poravnanje={state.poravnanje}
+            setPoravnanje={state.setPoravnanje}
+          />
         </section>
 
         {/* SJENKE */}
@@ -105,11 +151,26 @@ export function Sidebar() {
           </div>
 
           <div className="space-y-4">
-            <Shadow setShadow={setShadow} />
+            <Shadow
+              x={state.shadowX}
+              setX={state.setShadowX}
+              y={state.shadowY}
+              setY={state.setShadowY}
+              blur={state.shadowBlur}
+              setBlur={state.setShadowBlur}
+              spread={state.shadowSpread}
+              setSpread={state.setShadowSpread}
+              enabled={state.shadowEnabled}
+              setEnabled={state.setShadowEnabled}
+            />
 
-            <div className="border-t border-gray-100 pt-4">
-              <MojColorPicker color={shadowColor} setColor={setShadowColor} label="Boja sjenke" />
-            </div>
+            {state.shadowEnabled && (
+              <MojColorPicker
+                color={state.shadowColor}
+                setColor={state.setShadowColor}
+                label="Boja sjenke"
+              />
+            )}
           </div>
         </section>
 
