@@ -14,6 +14,7 @@ export interface ClientJSONStore {
   initializeJSON: (databaseJSON: Record<string, MojJSON>) => void;
 
   setElement: (elementId: string, element: MojJSON) => void;
+  addClassToElement: (elementId: string, newClass: Record<string, string>) => void;
 }
 
 export const useClientJSON = create<ClientJSONStore>((set) => ({
@@ -35,4 +36,20 @@ export const useClientJSON = create<ClientJSONStore>((set) => ({
       },
     }));
   },
+  addClassToElement: (elementId, newClass) => {
+    set((state) => ({
+      json: {
+        ...state.json,
+        [elementId]: {
+          text: state.json[elementId]?.text,
+          icon: state.json[elementId]?.icon,
+          css: {
+            ...state.json[elementId]?.css,
+            ...newClass,
+          },
+        },
+      },
+    }));
+  },
+  
 }));

@@ -1,17 +1,16 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { useSelectMode } from "@/app/_context/CMSContext/selectElementStore";
-
-
 
 export default function CMSClickHandler({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const selectElement = useSelectMode(
-    (state) => state.selectElement
-  );
+  const selectElement = useSelectMode((state) => state.selectElement);
+  const pathname = usePathname();
 
   return (
     <div
@@ -23,10 +22,7 @@ export default function CMSClickHandler({
         if (!element) return;
 
         e.stopPropagation();
-        selectElement(element.id);
-        console.log(element.id);
-        
-        
+        selectElement(element.id, pathname);
       }}
     >
       {children}

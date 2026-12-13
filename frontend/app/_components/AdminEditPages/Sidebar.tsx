@@ -11,21 +11,24 @@ import { useSelectMode } from '@/app/_context/CMSContext/selectElementStore';
 import { useSidebarState } from './useSidebarState';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+// import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
 
 export function Sidebar() {
-  const {selectedElementId,deselectElement} = useSelectMode();
+  const selectedElementId = useSelectMode((state) => state.selectedElementId);
+  const selectedOnPath = useSelectMode((state) => state.selectedOnPath);
+  const deselectElement = useSelectMode((state) => state.deselectElement);
+
   const pathname = usePathname();
 
-  
-  
   useEffect(() => {
-    // Resetuj odabrani element
+    // Resetuj odabrani element pri promjeni stranice
     deselectElement();
-    
-    // Po potrebi resetuj i ostale podatke editora
-  }, [pathname,deselectElement]);
-  
-  if (!selectedElementId) return null;
+  }, [pathname, deselectElement]);
+
+  // Provjera i prije effect-a: selekcija sa prethodne stranice ne smije
+  // da otvori sidebar na novoj stranici.
+  if (!selectedElementId || selectedOnPath !== pathname) return null;
+
   return <SidebarWrapper key={selectedElementId} selectedElementId={selectedElementId} />;
 }
 

@@ -2,15 +2,23 @@ import { create } from "zustand";
 
 export interface SelectElementStore {
   selectedElementId: string;
-  selectElement: (id: string) => void;
+  /**
+   * Putanja na kojoj je element izabran. Selekcija važi samo za tu stranicu,
+   * pa outline ne može ostati na istoj komponenti (header/footer) poslije
+   * prelaska na drugu stranicu.
+   */
+  selectedOnPath: string;
+  selectElement: (id: string, path: string) => void;
   deselectElement: () => void;
 }
 export const useSelectMode = create<SelectElementStore>((set) => ({
   selectedElementId: "",
-  selectElement: (id: string) => {
+  selectedOnPath: "",
+  selectElement: (id: string, path: string) => {
     set(() => {
       return {
         selectedElementId: id,
+        selectedOnPath: path,
       };
     });
   },
@@ -18,6 +26,7 @@ export const useSelectMode = create<SelectElementStore>((set) => ({
     set(() => {
       return {
         selectedElementId: "",
+        selectedOnPath: "",
       };
     });
   },

@@ -5,6 +5,7 @@ import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 *
 * uciti vidljivijim sve opcije koje mozes editovati OUTLINE
 * napraviti save dugme
+* 
 * popraviti haoticnost sidebar editora i default value-a 
 * dodatne opcije za edit
 * 

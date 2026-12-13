@@ -22,6 +22,7 @@ import EditPrivacyPolicy from '@/app/_components/User/PrivacyPolicy/EditPrivacyP
 import EditHomepage from '@/app/_components/User/Homepage/EditHomepage';
 import EditHeader from '@/app/_components/Header/EditHeader';
 import { ClientJSONProvider } from '@/app/_context/CMSContext/ClientJSONProvider';
+import { SelectedElementOutline } from '@/app/_components/AdminEditPages/SelectedElementOutline';
 
 export interface CMSEditProps {
   params: Promise<{
@@ -93,8 +94,12 @@ export async function Main({
         <PresetSwitches pageSlug={pageSlug} />
         {/* Phone */}
         <div className="w-93.75 h-187.5 shrink-0 border-10 border-slate-900 rounded-[40px] shadow-2xl bg-white flex flex-col overflow-hidden relative">
-          <div className="flex-1 overflow-y-auto overflow-x-hidden w-full">
+          <div
+            data-cms-preview
+            className="flex-1 overflow-y-auto overflow-x-hidden w-full"
+          >
             <ClientJSONProvider initialJSON={json}>
+              <SelectedElementOutline />
               <CMSClickHandler>
                 <EditHeader
                   links={links}
