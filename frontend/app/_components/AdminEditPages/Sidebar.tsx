@@ -9,12 +9,23 @@ import { Border, BorderRadius, Margin, Padding, Poravnanje, Shadow } from './Edi
 import { useSelectMode } from '@/app/_context/CMSContext/selectElementStore';
 
 import { useSidebarState } from './useSidebarState';
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 
 export function Sidebar() {
-  const selectedElementId = useSelectMode((state) => state.selectedElementId);
+  const {selectedElementId,deselectElement} = useSelectMode();
+  const pathname = usePathname();
 
+  
+  
+  useEffect(() => {
+    // Resetuj odabrani element
+    deselectElement();
+    
+    // Po potrebi resetuj i ostale podatke editora
+  }, [pathname,deselectElement]);
+  
   if (!selectedElementId) return null;
-
   return <SidebarWrapper key={selectedElementId} selectedElementId={selectedElementId} />;
 }
 

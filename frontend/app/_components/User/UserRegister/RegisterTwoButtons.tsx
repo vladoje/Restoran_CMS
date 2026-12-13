@@ -36,8 +36,9 @@ export function RegisterTwoButtons({
       <button
         id="register-submit"
         type="button"
-        disabled={isLoading||isEditing}
+        disabled={isLoading}
         onClick={async () => {
+          if(isEditing)return
           setIsLoading(true);
 
           try {
@@ -89,8 +90,9 @@ export function RegisterTwoButtons({
       <button
         id="register-google-button"
         type="button"
-        disabled={isLoading||isEditing}
+        disabled={isLoading}
         onClick={async () => {
+          if(isEditing)return
           setIsLoading(true);
 
           try {

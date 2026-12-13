@@ -46,11 +46,12 @@ isEditing=false,
   const day = todayLocal.getDate().toString().padStart(2, '0');
   const formattedDateManual = `${year}-${month}-${day}`;
 const newJSON =json|| selectBrojGostijuJSON;
-  return (
-    <div style={newJSON['res-detalji'].css || {}}>
-      <h2 style={newJSON['naslov-detalji'].css || {}}>{newJSON['naslov-detalji'].text}</h2>
 
-      <div style={newJSON['izabrani-sto'].css || {}}>
+  return (
+    <div id='res-detalji' style={newJSON['res-detalji'].css || {}}>
+      <h2  id='naslov-detalji' style={newJSON['naslov-detalji'].css || {}}>{newJSON['naslov-detalji'].text}</h2>
+
+      <div id='izabrani-sto' style={newJSON['izabrani-sto'].css || {}}>
         {table
           ? renderTemplate(newJSON['izabrani-sto'].text || '', {
               tableNumber: table,
@@ -76,16 +77,16 @@ const newJSON =json|| selectBrojGostijuJSON;
       />
 
       <div>
-        <p style={newJSON['vrijeme-label'].css || {}}>{newJSON['vrijeme-label'].text}</p>
+        <p id='vrijeme-label' style={newJSON['vrijeme-label'].css || {}}>{newJSON['vrijeme-label'].text}</p>
         <div className="w-full max-w-[calc(100vw-48px)] overflow-x-auto">
           {' '}
           {/* Dodato ograničenje širine */}
           {openingHour?.isOpen === false || specijalniDan?.isOpen === false ? (
-            <div style={newJSON['restoran-zatvoren'].css || {}}>
-              <span style={newJSON['restoran-zatvoren-label1'].css || {}}>
+            <div id='restoran-zatvoren' style={newJSON['restoran-zatvoren'].css || {}}>
+              <span id='restoran-zatvoren-label1' style={newJSON['restoran-zatvoren-label1'].css || {}}>
                 {newJSON['restoran-zatvoren-label1'].text}
               </span>
-              <span style={newJSON['restoran-zatvoren-label2'].css || {}}>
+              <span id='restoran-zatvoren-label2' style={newJSON['restoran-zatvoren-label2'].css || {}}>
                 {newJSON['restoran-zatvoren-label2'].text}
               </span>
             </div>
@@ -109,7 +110,7 @@ const newJSON =json|| selectBrojGostijuJSON;
 
       {table && (
         <div>
-          <p style={newJSON['broj-gostiju-label'].css || {}}>
+          <p id='broj-gostiju-label' style={newJSON['broj-gostiju-label'].css || {}}>
             {newJSON['broj-gostiju-label'].text}
           </p>
           <SelectBrojGostiju
@@ -124,19 +125,20 @@ const newJSON =json|| selectBrojGostijuJSON;
       <input type="hidden" value={capacity || ''} name="numberOfPeople" />
 
       <div>
-        <p style={newJSON['poruka-label'].css || {}}>{newJSON['poruka-label'].text}</p>
+        <p  id='poruka-label' style={newJSON['poruka-label'].css || {}}>{newJSON['poruka-label'].text}</p>
         <textarea
-          disabled={isEditing}
+        id='poruka-text'
+          // disabled={isEditing}
           style={newJSON['poruka-text'].css || {}}
           rows={3}
           placeholder={newJSON['poruka-text'].text}
           value={note || ''}
-          onChange={(e) => setNote(e.target.value)}
+          onChange={(e) =>!isEditing&& setNote(e.target.value)}
         />
         <input type="hidden" value={note || ''} name="note" />
       </div>
 
-      <button disabled={!table || !date || !time ||isEditing} style={newJSON['potvrdi'].css || {}}>
+      <button disabled={isEditing?false:(!table || !date || !time)} id='potvrdi' style={newJSON['potvrdi'].css || {}}>
         {newJSON['potvrdi'].text}
       </button>
     </div>
@@ -159,13 +161,14 @@ export function SelectBrojGostiju({
   const newJSON = json || selectBrojGostijuJSON;
   return (
     <select
-      disabled={isEditing}
+    id='select-broj-gostiju'  
+    // disabled={isEditing}
       value={state}
-      onChange={(e) => setState?.(Number(e.target.value))}
+      onChange={(e) =>!isEditing&& setState?.(Number(e.target.value))}
       style={newJSON['select-broj-gostiju'].css || {}}
     >
       {lista.map((l) => (
-        <option key={l} value={l}>
+        <option id='select-broj-gostiju-option' style={newJSON['select-broj-gostiju-option'].css || {}} key={l} value={l}>
           {l}
         </option>
       ))}
@@ -173,6 +176,7 @@ export function SelectBrojGostiju({
   );
 }
 const selectBrojGostijuJSON :Record<string, tip> = {
+  "select-broj-gostiju-option":{css:{}},
   'select-broj-gostiju': {
     css: {
       width: '100%',

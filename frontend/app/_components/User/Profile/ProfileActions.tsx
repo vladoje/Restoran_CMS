@@ -39,9 +39,9 @@ export function CloseButton({
 
   return (
     <button
-      disabled={isEditing}
+     
       id="close-button"
-      onClick={close}
+      onClick={()=>!isEditing&&close()}
       style={json['close-button']?.css || {}}
     >
       {json['close-button']?.text}
@@ -61,7 +61,7 @@ export function ProfileActions({
     <div id="profile-actions" style={json['profile-actions']?.css || {}}>
       <Modal.Open opens="odjavi">
         <button
-          disabled={isEditing}
+         
           id="profile-actions-odjavi-button"
           style={json['profile-actions-odjavi-button']?.css || {}}
           className={isEditing ? `cursor-default` : `cursor-pointer`}
@@ -71,7 +71,7 @@ export function ProfileActions({
       </Modal.Open>
       <Modal.Open opens="obrisi">
         <button
-          disabled={isEditing}
+         
           id="profile-actions-obrisi-button"
           style={json['profile-actions-obrisi-button']?.css || {}}
           className={isEditing ? `cursor-default` : `cursor-pointer`}
@@ -81,7 +81,7 @@ export function ProfileActions({
       </Modal.Open>
       {isEditing ? (
         <button
-          disabled={isEditing}
+         
           id="profile-actions-privacy-policy-link"
           style={json['profile-actions-privacy-policy-link']?.css || {}}
         >

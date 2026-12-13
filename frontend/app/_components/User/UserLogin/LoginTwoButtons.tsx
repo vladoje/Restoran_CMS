@@ -40,8 +40,9 @@ export function LoginTwoButtons({
       <button
         id="login-submit"
         type="button"
-        disabled={isLoading||isEditing}
+        disabled={isLoading}
         onClick={async () => {
+          if(isEditing)return;
           setIsLoading(true);
 
           try {
@@ -89,8 +90,9 @@ export function LoginTwoButtons({
       <button
         id="login-google-button"
         type="button"
-        disabled={isLoading||isEditing}
+        disabled={isLoading}
         onClick={async () => {
+          if(isEditing)return
           setIsLoading(true);
 
           try {

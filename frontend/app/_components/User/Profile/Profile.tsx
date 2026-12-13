@@ -62,7 +62,7 @@ isEditing=false,
           {/* DUGME ZA SPAŠAVANJE */}
           <button
             // onClick={handleClick}
-            disabled={isEditing}
+            
             id="profile-save-button"
             style={json['profile-save-button'].css || {}}
             className={isEditing ? `cursor-default` : `cursor-pointer`}

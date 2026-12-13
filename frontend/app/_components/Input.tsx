@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction, ReactNode } from "react";
-import { twj } from "tw-to-css";
+
 import { MojJSON } from '@/app/_lib/Interfaces';
 const adminJSON = {
   "input-label": {
@@ -81,7 +81,7 @@ function Input({
 
       <input
         id="input"
-        disabled={disabled}
+
         name={name}
         type={type}
         style={{

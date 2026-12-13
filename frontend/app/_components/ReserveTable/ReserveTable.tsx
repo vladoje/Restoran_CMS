@@ -93,13 +93,18 @@ if( preset==="admin"||preset==="user")return
 
   const { specijalniDan, openingHour } = useOpeningHour(specialDates, openingHours, date);
   const newJSON = json || reserveTableJSON;
+  
+  
   return (
-    <form onSubmit={(e)=>editData?editTerminFormCall(e,editData.reservationId):RezervisiTerminFormCall(e)}>
+    <form onSubmit={(e)=>{
+      e.preventDefault()
+      return !isEditing&&(editData?editTerminFormCall(e,editData.reservationId):RezervisiTerminFormCall(e))}
+      }>
       <div id="reserve-table" style={newJSON['reserve-table'].css || {}}>
         {/* GRID */}
         <div id="reserve-table-grid" style={newJSON['reserve-table-grid'].css || {}}>
           {/* LEFT */}
-          <div style={newJSON['reserve-table-odaberi-sto'].css || {}}>
+          <div id='reserve-table-odaberi-sto' style={newJSON['reserve-table-odaberi-sto'].css || {}}>
             <h2
               id="reserve-table-odaberi-sto-naslov"
               style={newJSON['reserve-table-odaberi-sto-naslov'].css || {}}
@@ -109,6 +114,7 @@ if( preset==="admin"||preset==="user")return
             <input type="hidden" value={tableId || ''} name="tableId" />
             <div className="w-full flex justify-center" ref={parentRef}>
               <PrezentacijaSale
+              json={newJSON}
                 preset={preset}
                 isEditing={isEditing}
                 sala={sala}
@@ -128,6 +134,7 @@ if( preset==="admin"||preset==="user")return
           {/* RIGHT */}
           <div>
             <ReservationDetails
+            json={newJSON}
               date={date}
               note={note}
               time={time}

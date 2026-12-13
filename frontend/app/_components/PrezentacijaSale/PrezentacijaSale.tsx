@@ -78,6 +78,9 @@ function PrezentacijaSale({
   const newJSON = json || prezentacijaSaleJSON;
 
   const { containerWidth, containerHeight } = CalculateValuesNeededForPresentation(sala, x, y);
+  
+  
+// console.log(newJSON['prezentacija-sale-sala']?.css);
 
   return (
     <div
@@ -85,9 +88,9 @@ function PrezentacijaSale({
       style={{
         width: containerWidth,
         height: containerHeight,
-        ...(newJSON['prezentacija-sale-sala']?.css || {}),
         maxWidth: '100%',
         boxSizing: 'border-box',
+        ...(newJSON['prezentacija-sale-sala']?.css || {}),
       }}
     >
       {stolovi.map((table: Sto, k) => (

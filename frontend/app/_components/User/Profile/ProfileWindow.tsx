@@ -51,9 +51,9 @@ export function Window({
           ) : (
             <div style={{ display: 'flex', flex: json['close-button']?.css?.flex || '1 1 0%' }}>
               <button
-                disabled={isEditing}
+               
                 id="window-button-odjavi"
-                onClick={handle}
+                onClick={(e)=>!isEditing&&handle(e)}
                 style={{
                   width: '100%',
                   ...(json[currentButtonKey]?.css || {}),
@@ -67,8 +67,8 @@ export function Window({
         ) : (
           <button
             id="window-button-odjavi"
-            disabled={isEditing}
-            onClick={handle}
+          
+           onClick={(e)=>!isEditing&&handle(e)}
             style={json[currentButtonKey]?.css || {}}
           >
             {json[currentButtonKey]?.text}

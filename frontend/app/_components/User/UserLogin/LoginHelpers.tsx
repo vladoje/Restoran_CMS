@@ -14,7 +14,7 @@ export function UserLoginFooter({
     <p id="login-footer" style={json['login-footer'].css}>
       {json['login-footer'].text}{' '}
       {isEditing ? (
-        <button  id="login-register-link" disabled={true} style={json['login-register-link'].css}>
+        <button  id="login-register-link" style={json['login-register-link'].css}>
           {json['login-register-link'].text}
         </button>
       ) : (
@@ -32,13 +32,21 @@ export function UserLoginFooter({
 export function LoginRememberMeAndForgotPassword({ json,isEditing }: { isEditing:boolean;json: Record<string, MojJSON> }) {
   return (
     <div id="login-options" style={json['login-options'].css}>
-      <label id="login-remember-label" style={json['login-remember-label'].css}>
-        <input
-          id="login-remember-checkbox"
-          type="checkbox"
-          disabled={isEditing}
-          style={json['login-remember-checkbox'].css}
-        />
+     <label
+  id="login-remember-label"
+  style={json['login-remember-label'].css}
+  onClick={(e) => {
+    if (isEditing) e.preventDefault();
+  }}
+>
+ <input
+  id="login-remember-checkbox"
+  type="checkbox"
+  style={json['login-remember-checkbox'].css}
+  onClick={(e) => {
+    if (isEditing) e.preventDefault();
+  }}
+/>
 
         <span id="login-remember-text" style={json['login-remember-text'].css}>
           {json['login-remember-text'].text}

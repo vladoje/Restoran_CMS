@@ -12,11 +12,11 @@ export   function PrivacyHeader({
   isEditing?: boolean;
 }) {
   return (
-    <div style={json['privacy-header']?.css || {}}>
-      <h1 style={json['privacy-header-naslov']?.css || {}}>
+    <div id='privacy-header' style={json['privacy-header']?.css || {}}>
+      <h1 id='privacy-header-naslov' style={json['privacy-header-naslov']?.css || {}}>
         {json['privacy-header-naslov']?.text}
       </h1>
-      <p style={json['privacy-header-paragraf']?.css || {}}>
+      <p id='privacy-header-paragraf' style={json['privacy-header-paragraf']?.css || {}}>
         {json['privacy-header-paragraf']?.text}{' '}
         <span className="font-semibold text-slate-900">{restaurantName}</span>
       </p>
@@ -43,12 +43,12 @@ export   function PrivacySection({
   isEditing?: boolean;
 }) {
   return (
-    <section style={sectionStyle || {}}>
-      <div style={headerStyle || {}}>
+    <section id='privacy-body-section' style={sectionStyle || {}}>
+      <div id='privacy-body-section-header' style={headerStyle || {}}>
         <FaRegCircleDot style={circleStyle || {}} />
-        <h2 style={titleStyle || {}}>{title}</h2>
+        <h2 id='privacy-body-section-header-naslov' style={titleStyle || {}}>{title}</h2>
       </div>
-      <p style={bodyStyle || {}}>{bodyText}</p>
+      <p id='privacy-body-section-body' style={bodyStyle || {}}>{bodyText}</p>
     </section>
   );
 }
@@ -63,18 +63,18 @@ export  function PrivacyContactInfo({
   isEditing?: boolean;
 }) {
   return (
-    <div style={json['privacy-info']?.css || {}}>
+    <div id='privacy-info' style={json['privacy-info']?.css || {}}>
       <FaEnvelope style={json['privacy-info-koverta']?.css || {}} />
-      <div style={json['privacy-info-div']?.css || {}}>
-        <p>
+      <div id='privacy-info-div' style={json['privacy-info-div']?.css || {}}>
+        <p id='privacy-info-div-paragraf'>
           {json['privacy-info-div-paragraf']?.text}{' '}
-          <span style={json['privacy-info-div-paragraf-span']?.css || {}}>
+          <span id='privacy-info-div-paragraf-span' style={json['privacy-info-div-paragraf-span']?.css || {}}>
             {json['privacy-info-div-paragraf-span']?.text}
           </span>
         </p>
-        <p>
+        <p id='privacy-info-div-paragraf2'>
           {json['privacy-info-div-paragraf2']?.text}{' '}
-          <a
+          <a id='privacy-info-div-paragraf2-anchor'
             href={`mailto:${restaurantEmail}`}
             style={json['privacy-info-div-paragraf2-anchor']?.css || {}}
           >

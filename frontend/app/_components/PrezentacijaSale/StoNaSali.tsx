@@ -58,6 +58,7 @@ export default function StoNaSali({
 
   return (
     <div
+    id={isReserved?'prezentacija-sale-sto-reserved':'prezentacija-sale-sto-not-reserved'}
       // key={`${table.tableId}-${i}-${k}`}
       onClick={() => {
   
@@ -94,9 +95,6 @@ export default function StoNaSali({
               ...(newJSON['prezentacija-sale-sto-reserved']?.css || {}),
             }
           : {
-              backgroundColor: 'rgb(229, 231, 235)',
-              color: 'rgb(107, 114, 128)',
-              opacity: 0.6,
               ...(newJSON['prezentacija-sale-sto-not-reserved']?.css || {}),
             }),
       }}

@@ -3,11 +3,13 @@ import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 
 /*
 *
-*
-*
-*
-* POCETI KORISTITI EDITING CONTEXT I OMOGUCITI MJENJANJE CSS-A U BAZI
+* uciti vidljivijim sve opcije koje mozes editovati OUTLINE
+* napraviti save dugme
+* popraviti haoticnost sidebar editora i default value-a 
+* dodatne opcije za edit
 * 
+* 
+* save profile ne radi 
 * newUserDashboard i admin verzija istog, trenutna je ocajna
 * */
 
@@ -168,6 +170,7 @@ export function _json(
         gap: '0.5rem',
         display: 'flex',
         flexDirection: 'column',
+        alignItems: 'flex-start',
       },
     },
     'footer-body-links-naslov': {
@@ -223,17 +226,18 @@ export function _json(
       },
     },
     'footer-reserved': {
-      text: `© 2026 ${footer?.text || ''}. Sva prava zadržana.`,
-      css: {
-        borderTopWidth: '1px',
-        paddingTop: '1rem',
-        paddingBottom: '1rem',
-        textAlign: 'center',
-        fontSize: '0.75rem',
-        lineHeight: '1rem',
-        opacity: '0.6',
-      },
-    },
+  text: `© 2026 ${footer?.text || ''}. Sva prava zadržana.`,
+  css: {
+  paddingLeft:"1rem",
+    paddingTop: '1rem',
+    paddingBottom: '1rem',
+    textAlign: 'center',
+    fontSize: '0.75rem',
+    lineHeight: '1rem',
+    opacity: '0.6',
+    width: 'fit-content',
+  },
+},
     'footer-body-logo-image-text': {
       text: `${footer?.text || ''}`,
       css: {
@@ -249,6 +253,9 @@ export function _json(
         lineHeight: '1.25rem',
         opacity: '0.7',
       },
+    },
+    homepage:{
+      css:{}
     },
     'homepage-header-text': {
       text: 'Uživajte u vrhunskom gastronomskom iskustvu i odličnoj usluzi.',
@@ -473,12 +480,12 @@ export function _json(
   marginTop: '0.5rem',
   borderWidth: '0',
   borderStyle: 'none',
-  borderColor: 'transparent',
+  borderColor: 'rgba(0 ,0 ,0 , 0)',
   borderRadius: '0.375rem',
   fontSize: '0.875rem',
   fontWeight: 'bold',
   color: '#2563eb',
-  backgroundColor: 'transparent',
+  backgroundColor: 'rgba(0 ,0 ,0 , 0)',
   cursor: 'pointer',
   transition: 'color 0.2s ease',
 },
@@ -596,6 +603,9 @@ export function _json(
     cursor: 'pointer',
     transition: 'background-color 0.2s ease',
   },
+},
+reservations:{
+  css:{}
 },
     'reservations-nema': {
       text: 'Nema rezervacija',
@@ -836,7 +846,7 @@ export function _json(
       css: {
         borderRadius: '0.5rem',
         borderWidth: '0px',
-        backgroundColor: 'transparent',
+        backgroundColor: 'rgba(0 ,0 ,0 , 0)',
         color: 'rgb(239, 68, 68)',
         paddingTop: '0.375rem',
         paddingRight: '0.5rem',
@@ -949,7 +959,7 @@ export function _json(
         overflow: 'hidden',
         boxSizing: 'border-box',
         flexShrink: '0',
-        caretColor: 'transparent',
+        caretColor: 'rgba(0 ,0 ,0 , 0)',
         position: 'relative',
         marginLeft: 'auto',
         marginRight: 'auto',
@@ -964,14 +974,15 @@ export function _json(
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: '0.5rem',
-        backgroundColor: 'rgb(34,197,94)',
         fontSize: '0.75rem',
         lineHeight: '1rem',
         fontWeight: 'bold',
-        color: 'rgb(255,255,255)',
         transitionProperty: 'all',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
         transitionDuration: '150ms',
+                      backgroundColor: 'rgb(16, 185, 129)',
+              color: '#ffffff',
+              boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.3)',
       },
     },
     'prezentacija-sale-sto-not-reserved': {
@@ -988,7 +999,9 @@ export function _json(
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
         transitionDuration: '150ms',
         transform: 'translate(0, 0) rotate(0) skewX(0) skewY(0) scaleX(1.05) scaleY(1.05)',
-        backgroundColor: 'rgb(243,244,246)',
+        backgroundColor: 'rgb(229, 231, 235)',
+              color: 'rgb(107, 114, 128)',
+              opacity: "0.6",
       },
     },
     profile: {
@@ -1094,7 +1107,7 @@ export function _json(
         fontSize: '1rem',
         lineHeight: '1.5rem',
         fontWeight: 'bold',
-        outline: '2px solid transparent',
+        outline: '2px solid rgba(0 ,0 ,0 , 0)',
         outlineOffset: '2px',
         transitionProperty: 'all',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
@@ -1219,7 +1232,7 @@ export function _json(
         flex: '1 1 0%',
         borderRadius: '0.75rem',
         borderWidth: '2px',
-        borderColor: 'transparent',
+        borderColor: 'rgba(0 ,0 ,0 , 0)',
         paddingLeft: '1rem',
         paddingRight: '1rem',
         paddingTop: '0.75rem',
@@ -1429,6 +1442,7 @@ export function _json(
         color: 'rgb(71,85,105)',
       },
     },
+     "select-broj-gostiju-option":{css:{}},
     'select-broj-gostiju': {
       css: {
         width: '100%',
@@ -1439,16 +1453,16 @@ export function _json(
         paddingRight: '0.75rem',
         paddingBottom: '0.75rem',
         paddingLeft: '0.75rem',
-        outline: '2px solid transparent',
+        outline: '2px solid rgba(0 ,0 ,0 , 0)',
         outlineOffset: '2px',
-        boxShadow: '0 0 0 0px #fff,   0 0 0 calc(2px + 0px) rgb(59,130,246,0.5), 0 0 #0000',
+        boxShadow: '0 0 0 0px rgba(255, 255, 255, 1), 0 0 0 calc(2px + 0px) rgba(59, 130, 246, 0.5), 0 0 0 0px rgba(0, 0, 0, 0)',
       },
     },
     'res-detalji': {
       css: {
-        backgroundColor: 'white',
+        backgroundColor: '#FFFFFF',
         borderRadius: '1rem',
-        boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
         paddingTop: '1rem',
         paddingRight: '1rem',
         paddingBottom: '1rem',
@@ -1565,8 +1579,8 @@ export function _json(
     potvrdi: {
       css: {
         marginTop: '0.5rem',
-        backgroundColor: 'black',
-        color: 'white',
+        backgroundColor: '#000000',
+        color: '#FFFFFF',
         paddingTop: '0.75rem',
         paddingBottom: '0.75rem',
         borderRadius: '0.75rem',
@@ -1693,7 +1707,7 @@ export function _json(
         borderWidth: '1px',
         borderStyle: 'solid',
         borderColor: 'rgb(203,213,225)',
-        backgroundColor: 'white',
+        backgroundColor: '#FFFFFF',
         accentColor: 'rgb(79,70,229)',
         cursor: 'pointer',
       },
@@ -1714,10 +1728,10 @@ export function _json(
         fontWeight: 'bold',
         color: 'rgb(79,70,229)',
         cursor: 'pointer',
-        backgroundColor: 'transparent',
+        backgroundColor: 'rgba(0 ,0 ,0 , 0)',
         borderWidth: '0',
         borderStyle: 'none',
-        borderColor: 'transparent',
+        borderColor: 'rgba(0 ,0 ,0 , 0)',
         paddingTop: '0',
         paddingRight: '0',
         paddingBottom: '0',
@@ -1747,12 +1761,12 @@ export function _json(
         fontWeight: 'bold',
         letterSpacing: '0.025em',
         backgroundColor: 'rgb(79,70,229)',
-        color: 'white',
+        color: '#FFFFFF',
         boxShadow: '0 10px 15px -3px rgba(79,70,229,0.2)',
         transition: 'all 150ms',
         borderWidth: '0',
         borderStyle: 'none',
-        borderColor: 'transparent',
+        borderColor: 'rgba(0 ,0 ,0 , 0)',
         cursor: 'pointer',
       },
     },
@@ -1773,8 +1787,8 @@ export function _json(
         height: '1.25rem',
         borderWidth: '3px',
         borderStyle: 'solid',
-        borderColor: 'white',
-        borderTopColor: 'transparent',
+        borderColor: '#FFFFFF',
+        borderTopColor: 'rgba(0 ,0 ,0 , 0)',
         borderRadius: '9999px',
         animation: 'login-spin 1s linear infinite',
       },
@@ -1794,7 +1808,7 @@ export function _json(
         borderWidth: '1px',
         borderStyle: 'solid',
         borderColor: 'rgb(226,232,240)',
-        backgroundColor: 'white',
+        backgroundColor: '#FFFFFF',
         color: 'rgb(51,65,85)',
         boxShadow: '0 1px 2px 0 rgba(0,0,0,0.05)',
         display: 'flex',
@@ -1952,7 +1966,7 @@ export function _json(
         borderWidth: '1px',
         borderStyle: 'solid',
         borderColor: 'rgb(203,213,225)',
-        backgroundColor: 'white',
+        backgroundColor: '#FFFFFF',
         accentColor: 'rgb(79,70,229)',
         cursor: 'pointer',
       },
@@ -1988,12 +2002,12 @@ export function _json(
         fontWeight: 'bold',
         letterSpacing: '0.025em',
         backgroundColor: 'rgb(79,70,229)',
-        color: 'white',
+        color: '#FFFFFF',
         boxShadow: '0 10px 15px -3px rgba(79,70,229,0.2)',
         transition: 'all 150ms',
         borderWidth: '0',
         borderStyle: 'none',
-        borderColor: 'transparent',
+        borderColor: 'rgba(0 ,0 ,0 , 0)',
         cursor: 'pointer',
       },
     },
@@ -2021,8 +2035,8 @@ export function _json(
         height: '1.25rem',
         borderWidth: '3px',
         borderStyle: 'solid',
-        borderColor: 'white',
-        borderTopColor: 'transparent',
+        borderColor: '#FFFFFF',
+        borderTopColor: 'rgba(0 ,0 ,0 , 0)',
         borderRadius: '9999px',
       },
     },
@@ -2041,7 +2055,7 @@ export function _json(
         borderWidth: '1px',
         borderStyle: 'solid',
         borderColor: 'rgb(226,232,240)',
-        backgroundColor: 'white',
+        backgroundColor: '#FFFFFF',
         color: 'rgb(51,65,85)',
         boxShadow: '0 1px 2px 0 rgba(0,0,0,0.05)',
         display: 'flex',

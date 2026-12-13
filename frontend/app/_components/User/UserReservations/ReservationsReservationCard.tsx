@@ -110,7 +110,7 @@ export default function ReservationsReservationCard({
             style={json['reservationList-brzeAkcije']?.css || {}}
           >
             <button
-              disabled={isEditing}
+           
               onClick={()=>!isEditing&&router.push(`/${slug}/editReservation?res=${res.reservationId}`)}
               id="reservationList-res-izmjeni"
               style={json['reservationList-res-izmjeni']?.css || {}}
@@ -121,11 +121,11 @@ export default function ReservationsReservationCard({
           <Modal.Open   opens={isEditing?"":"otkazi"}>
 
             <button
-              disabled={isEditing}
+             
               id="reservationList-res-otkazi"
               style={json['reservationList-res-otkazi']?.css || {}}
               className={isEditing ? `cursor-default` : `cursor-pointer`}
-               onClick={() => setReservationId(res.reservationId)}
+               onClick={() => !isEditing&&setReservationId(res.reservationId)}
               >
               {json['reservationList-res-otkazi']?.text}
             </button>

@@ -32,6 +32,7 @@ import { RezervacijaPopunjena } from "@/app/_lib/getRezervacije";
 
   return (
     <div
+    id="homepage"
       style={twj(
         `bg-${globalStyles.bg} text-${globalStyles.text} max-w-6xl mx-auto px-4 py-8`
       )}

@@ -26,12 +26,12 @@ restoran:Restoran;
  const json = useClientJSON().json;
 
   return (
-    <div style={json['privacy']?.css || {}}>
+    <div id='privacy' style={json['privacy']?.css || {}}>
       {/* HEADER */}
       <PrivacyHeader restaurantName={restoran.name} json={json} isEditing={isEditing} />
 
       {/* SADRŽAJ DOKUMENTA */}
-      <div style={json['privacy-body']?.css || {}}>
+      <div id='privacy-body' style={json['privacy-body']?.css || {}}>
         {/* Sekcija 1 */}
         <PrivacySection
           title={json['privacy-body-section-header-naslov']?.text}

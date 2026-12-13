@@ -47,7 +47,7 @@ const json = useClientJSON().json;
         {links.map((link) =>
          
             <button
-            disabled={true}
+
             id="header-navigation-link"
               className="text-xs font-medium whitespace-nowrap"
               style={{

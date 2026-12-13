@@ -154,17 +154,17 @@ function ReservationCard({
             <button
               id="homepage-rezervacije-izmjeni"
               style={json['homepage-rezervacije-izmjeni'].css || {}}
-              disabled={isEditing}
+              
               onClick={()=>!isEditing&&router.push(`/${slug}/editReservation?res=${res.reservationId}`)}
             >
               {json['homepage-rezervacije-izmjeni'].text}
             </button>
             <Modal.Open   opens={isEditing?"":"otkazi"}>
               <button
-              disabled={isEditing}
+              
                 id="homepage-rezervacije-otkazi"
                 style={json['homepage-rezervacije-otkazi'].css || {}}
-                onClick={() => setReservationId(res.reservationId)}
+                onClick={() =>!isEditing&& setReservationId(res.reservationId)}
               >
                 {json['homepage-rezervacije-otkazi'].text}
               </button>

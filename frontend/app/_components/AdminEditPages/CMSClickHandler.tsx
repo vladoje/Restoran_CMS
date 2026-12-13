@@ -24,6 +24,7 @@ export default function CMSClickHandler({
 
         e.stopPropagation();
         selectElement(element.id);
+        console.log(element.id);
         
         
       }}

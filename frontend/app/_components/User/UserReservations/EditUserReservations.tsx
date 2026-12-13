@@ -62,7 +62,7 @@ export default function EditUserReservations({
   }
 
   return (
-    <div>
+    <div id='reservations'>
       <div id="reservations-active" style={json['reservations-active'].css || {}}>
         <h2 id="reservations-active-naslov" style={json['reservations-active-naslov'].css || {}}>
           {json['reservations-active-naslov'].text}
@@ -113,7 +113,7 @@ function getPresetOneActiveReservations(): Rezervacija[] {
       restoranId: 1,
       userId: 101,
       tableId: 1,
-      dateTime: new Date('2026-10-21T12:00:00'),
+      dateTime: getFutureDate(1, 12),
       durration: '1h 30min',
       numberOfPeople: 2,
       note: 'Miza ob oknu.',
@@ -124,7 +124,7 @@ function getPresetOneActiveReservations(): Rezervacija[] {
       restoranId: 1,
       userId: 102,
       tableId: 2,
-      dateTime: new Date('2026-10-21T13:00:00'),
+      dateTime: getFutureDate(1, 13),
       durration: '2h',
       numberOfPeople: 4,
       note: 'Rojstnodnevno kosilo.',
@@ -135,7 +135,7 @@ function getPresetOneActiveReservations(): Rezervacija[] {
       restoranId: 1,
       userId: 103,
       tableId: 3,
-      dateTime: new Date('2026-10-21T18:00:00'),
+      dateTime: getFutureDate(1, 18),
       durration: '1h',
       numberOfPeople: 2,
       note: 'Brez posebnih želja.',
@@ -146,7 +146,7 @@ function getPresetOneActiveReservations(): Rezervacija[] {
       restoranId: 1,
       userId: 104,
       tableId: 4,
-      dateTime: new Date('2026-10-21T19:00:00'),
+      dateTime: getFutureDate(1, 19),
       durration: '2h',
       numberOfPeople: 6,
       note: 'Otroški stol.',
@@ -213,7 +213,7 @@ function getPresetThreeActiveReservations() {
       restoranId: 1,
       userId: 109,
       tableId: 1,
-      dateTime: new Date('2026-10-22T12:00:00'),
+      dateTime: getFutureDate(1, 12),
       durration: '1h',
       numberOfPeople: 2,
       note: 'Miza ob oknu.',
@@ -224,7 +224,7 @@ function getPresetThreeActiveReservations() {
       restoranId: 1,
       userId: 110,
       tableId: 2,
-      dateTime: new Date('2026-10-22T13:00:00'),
+      dateTime:getFutureDate(1, 13),
       durration: '1h 30min',
       numberOfPeople: 3,
       note: 'Kosilo.',
@@ -235,7 +235,7 @@ function getPresetThreeActiveReservations() {
       restoranId: 1,
       userId: 111,
       tableId: 3,
-      dateTime: new Date('2026-10-22T18:00:00'),
+      dateTime: getFutureDate(1, 18),
       durration: '2h',
       numberOfPeople: 4,
       note: 'Rojstni dan.',
@@ -246,7 +246,7 @@ function getPresetThreeActiveReservations() {
       restoranId: 1,
       userId: 112,
       tableId: 4,
-      dateTime: new Date('2026-10-22T19:00:00'),
+      dateTime: getFutureDate(1, 19),
       durration: '1h',
       numberOfPeople: 2,
       note: 'Brez posebnih želja.',
@@ -301,4 +301,10 @@ function presetThreeInactiveReservations() {
       status: 'Zaključena',
     },
   ];
+}
+function getFutureDate(days: number, hours: number): Date {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  date.setHours(hours, 0, 0, 0);
+  return date;
 }
