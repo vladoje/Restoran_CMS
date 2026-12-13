@@ -1,21 +1,14 @@
-export const instant = false;
-import Link from 'next/link';
+"use client"
 import Image from 'next/image';
 
-import { getServerSession } from 'next-auth';
-import { options } from '../api/auth/[...nextauth]/options';
-import { _json, convertJSON, getDefaultGlobalStyles } from '../[restaurantSlug]/(user)/_json';
-import createGlobalStylesObject from '../_lib/CMS/createGlobalStylesObject';
-import { getUserFooter } from '../_lib/getUserHeaderFooter';
 
-async function Footer({ slug, isEditing = false }: { slug: string; isEditing?: boolean }) {
-  const [{restoran,site,footer,links},session] = await Promise.all([
-    getUserFooter(slug),
-     getServerSession(options)
-  ]);
+import { Foooter, Linkk, Sajt } from '@/app/_lib/Interfaces';
+import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
 
-  const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
-  const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
+function EditFooter({ site,footer ,links}: { site:Sajt;footer:Foooter,links:Linkk[]; }) {
+
+const json=useClientJSON().json;
+ 
   return (
     <footer id="footer" style={json['footer'].css || {}}>
       <div style={json['footer-body'].css || {}}>
@@ -45,35 +38,18 @@ async function Footer({ slug, isEditing = false }: { slug: string; isEditing?: b
           </span>
 
           {links.map((link) =>
-            isEditing ? (
               <button
+        
                 key={link.linkId}
                 id="footer-body-links-link"
                 style={{
                   ...json['footer-body-links-link'].css,
-                  ...(!session?.user ? { pointerEvents: 'none' } : {}),
                 }}
               >
                 {link.text}
               </button>
-            ) : (
-              <Link
-                key={link.linkId}
-                href={
-                  !isEditing
-                    ? link.url
-                    : `/${slug}/admin/edit/${link.url.replace(`${slug}/`, '').replace(`/${slug}/`, '')}`
-                }
-                id="footer-body-links-link"
-                style={{
-                  ...json['footer-body-links-link'].css,
-                  ...(!session?.user ? { pointerEvents: 'none' } : {}),
-                }}
-              >
-                {link.text}
-              </Link>
-            ),
-          )}
+            ) 
+        }
         </div>
 
         {/* KONTAKT (placeholder za kasnije CMS) */}
@@ -107,4 +83,4 @@ async function Footer({ slug, isEditing = false }: { slug: string; isEditing?: b
   );
 }
 
-export default Footer;
+export default EditFooter;

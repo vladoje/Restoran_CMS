@@ -10,18 +10,18 @@ import Link from "next/link";
 
 
 import Image from "next/image";
-import { MojJSON, Sajt } from "../_lib/Interfaces";
+import { MojJSON, Sajt } from "../../_lib/Interfaces";
 import { getServerSession } from "next-auth";
-import { options } from "../api/auth/[...nextauth]/options";
+import { options } from "../../api/auth/[...nextauth]/options";
 import {
   _json,
   
   convertJSON,
   
   getDefaultGlobalStyles,
-} from "../[restaurantSlug]/(user)/_json";
-import createGlobalStylesObject from "../_lib/CMS/createGlobalStylesObject";
-import { getUserHeader } from "../_lib/getUserHeaderFooter";
+} from "../../[restaurantSlug]/(user)/_json";
+import createGlobalStylesObject from "../../_lib/CMS/createGlobalStylesObject";
+import { getUserHeader } from "../../_lib/getUserHeaderFooter";
 
 
 

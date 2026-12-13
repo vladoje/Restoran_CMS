@@ -7,13 +7,11 @@ import './fontPicker.css';
 import { FontSize, FontStyle, MojFontPicker, Text } from './EditText';
 import { Border, BorderRadius, Margin, Padding, Poravnanje, Shadow } from './EditOtherProps';
 import { useSelectMode } from '@/app/_context/CMSContext/selectElementStore';
-import { MojJSON } from '@/app/_lib/Interfaces';
-import { useInitializeClientJSON, useSidebarState } from './useSidebarState';
 
-export function Sidebar({ json }: { json: Record<string, MojJSON> }) {
+import { useSidebarState } from './useSidebarState';
+
+export function Sidebar() {
   const selectedElementId = useSelectMode((state) => state.selectedElementId);
-
-  useInitializeClientJSON(json);
 
   if (!selectedElementId) return null;
 

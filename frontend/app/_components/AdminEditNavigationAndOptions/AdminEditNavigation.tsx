@@ -1,20 +1,23 @@
 
 import { getUserNavigation } from '@/app/_lib/getLinks';
+import type { Linkk } from '@/app/_lib/Interfaces';
 import Link from 'next/link';
 
-export default async function AdminEditNavigation({ slug }: { slug: string }) {
+export default async function AdminEditNavigation({
+  slug,
+  links,
+}: {
+  slug: string;
+  links?: Linkk[];
+}) {
+  const resolvedLinks = links ?? (await getUserNavigation(slug)).links;
 
-  const {links} =await getUserNavigation(slug);
-  
-  // const restoran = await getRestoranWithSlug(slug);
-  // const site: Sajt = await getSite(restoran.siteId);
-  // const links: Linkk[] = await getLinkWithHeaderId(site.headerId);
-const linksWithAuthRoutes = [
-  ...links,
-  { text: 'Rezervisi', url: `/${slug}/reservation`, linkId: 'rezervisi' },
-  { text: 'Login', url: `/${slug}/login`, linkId: 'login' },
-  { text: 'Register', url: `/${slug}/register`, linkId: 'register' },
-];
+  const linksWithAuthRoutes = [
+    ...resolvedLinks,
+    { text: 'Rezervisi', url: `/${slug}/reservation`, linkId: 'rezervisi' },
+    { text: 'Login', url: `/${slug}/login`, linkId: 'login' },
+    { text: 'Register', url: `/${slug}/register`, linkId: 'register' },
+  ];
   return (
     <nav
       id="header-navigation"

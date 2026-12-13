@@ -4,26 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { parseColor } from '@heroui/react';
 
 import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
-import type { MojJSON } from '@/app/_lib/Interfaces';
 import {
   type MyCSSProps,
   getBoxShadow,
   getPoravnanje,
   stateToCSSObject,
 } from './helpers';
-
-/**
- * Jednom puni Zustand store sa json-om dobijenim sa servera.
- * Bitno je da se pozove iz komponente koja je uvijek montirana,
- * a ne iz SidebarWrapper-a koji se remountuje pri promjeni selekcije.
- */
-export function useInitializeClientJSON(json: Record<string, MojJSON>) {
-  const initializeJSON = useClientJSON((state) => state.initializeJSON);
-
-  useEffect(() => {
-    initializeJSON(json);
-  }, [json, initializeJSON]);
-}
 
 /**
  * Sav state i sinhronizacija sa Zustand store-om za izabrani element.

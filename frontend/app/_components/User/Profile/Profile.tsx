@@ -9,6 +9,7 @@ import { ProfileActions } from "./ProfileActions";
 
 import { MojJSON } from '@/app/_lib/Interfaces';
 import { Window } from '@/app/_components/User/Profile/ProfileWindow';
+import { useClientJSON } from "@/app/_context/CMSContext/clientJSONStore";
 
 function Page({
   slug,
@@ -16,10 +17,15 @@ function Page({
 isEditing=false,
 }: {
   slug: string;
-  json: Record<string, MojJSON>;
+  json?: Record<string, MojJSON>;
   isEditing?: boolean;
 
 }) {
+
+   const json2 = useClientJSON().json;
+   if(!json){
+     json=json2
+    }
   const {
     username,
     setUsername,

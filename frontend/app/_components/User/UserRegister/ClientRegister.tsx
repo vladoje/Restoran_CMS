@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { MojJSON } from '@/app/_lib/Interfaces';
 import { RegisterFooter, RememberMe } from '@/app/_components/User/UserRegister/RegisterHelpers';
 import { RegisterTwoButtons } from '@/app/_components/User/UserRegister/RegisterTwoButtons';
+import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
 
 
 function Page({
@@ -17,8 +18,13 @@ function Page({
   restaurantSlug: string;
   restoranId: number;
   isEditing?: boolean;
-  json: Record<string, MojJSON>;
+  json?: Record<string, MojJSON>;
 }) {
+  const json2=useClientJSON().json;
+  if(!json){
+    json=json2
+  }
+
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
