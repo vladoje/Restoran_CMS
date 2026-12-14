@@ -10,13 +10,20 @@ import {
   getPoravnanje,
   stateToCSSObject,
 } from './helpers';
+import { useSelectMode } from '@/app/_context/CMSContext/selectElementStore';
 
 /**
  * Sav state i sinhronizacija sa Zustand store-om za izabrani element.
  */
 export function useSidebarState(selectedElementId: string) {
+
   const element = useClientJSON((state) => state.json[selectedElementId]);
   const setElement = useClientJSON((state) => state.setElement);
+  // const elements = useClientJSON((state) => state.elements);
+
+  const restoranId = useSelectMode((state) => state.restoranId);
+  const deselectElement = useSelectMode((state) => state.deselectElement);
+  const siteId = useSelectMode((state) => state.siteId);
 
   const [font, setFont] = useState(element?.css?.fontFamily ?? '');
   const [size, setSize] = useState(element?.css?.fontSize ?? '12px');
@@ -222,6 +229,9 @@ export function useSidebarState(selectedElementId: string) {
     setShadowEnabled,
     poravnanje,
     setPoravnanje,
+    siteId,
+    restoranId,
+    deselectElement,
   };
 }
 

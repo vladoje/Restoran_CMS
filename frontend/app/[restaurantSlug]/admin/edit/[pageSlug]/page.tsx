@@ -43,7 +43,7 @@ export default async function Page({ params, searchParams }: CMSEditProps) {
 
   return (
     <div className="flex h-[calc(100vh-64px)] overflow-hidden">
-      <Sidebar />
+      <Sidebar  />
       <Main preset={preset} pageSlug={pageSlug} slug={slug} />
     </div>
   );
@@ -83,7 +83,6 @@ export async function Main({
 
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
-
   return (
     <main className="min-w-0 flex-1 bg-gray-100 overflow-y-auto overflow-x-hidden h-full">
       <div className="flex min-h-full w-full flex-col items-center px-4 py-8 box-border">
@@ -98,9 +97,9 @@ export async function Main({
             data-cms-preview
             className="flex-1 overflow-y-auto overflow-x-hidden w-full"
           >
-            <ClientJSONProvider initialJSON={json}>
+            <ClientJSONProvider  initialJSON={json}>
               <SelectedElementOutline />
-              <CMSClickHandler>
+              <CMSClickHandler restoranId={restoran.restoranId} siteId={site.siteId}  >
                 <EditHeader
                   links={links}
                   header={header}

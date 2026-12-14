@@ -1,31 +1,17 @@
 "use server";
 import { MojJSON } from "@/app/_components/User/UserReservations/ReservationList";
+import { options } from "@/app/api/auth/[...nextauth]/options";
 import { createClient } from "@/utils/supabase/server";
+import { getServerSession } from "next-auth";
+import { revalidateTag } from "next/cache";
 import { cookies } from "next/headers";
 
-//dodati provjeru da li su dodati stilovi koji ne bi trebali biti u css-u ali tek kada napravim listu dozvoljenih stilova
-//popraviti tj napraviti provjeru json-a koji dolazi sa fe
 
-
-
-// const allowedClasses = new Set<string>();
-// function sanitizeCSS(css?: string) {
-//   if (!css) return "";
-//
-//   return (
-//     css
-//       .split(/\s+/)
-//       /* .split(" ") ne radi za dupli space */
-//       .filter((cls) => allowedClasses.has(cls))
-//       .join(" ")
-//   );
-// }
 
 export async function updateCMS(
   json: Record<string, MojJSON>,
   restoranId: number,
   siteId: number,
-  userId: number,
 ) {
   try {
     const supabase = await createClient(await cookies());
@@ -33,15 +19,18 @@ export async function updateCMS(
     if (!Number.isInteger(restoranId)) {
       throw new Error("Neispravan restoranId");
     }
-    if (!Number.isInteger(userId)) {
-      throw new Error("Neispravan userId");
+    if (!Number.isInteger(siteId)) {
+      throw new Error("Neispravan siteId");
     }
+    const session = await getServerSession(options);
+  if (!session?.user) throw new Error('Korisnik nije ulogovan');
+
 
     const { error: fetchError2 } = await supabase
       .from("Restorani")
       .select("*")
       .eq("restoranId", restoranId)
-      .eq("ownerId", userId)
+      .eq("ownerId", session.user.id)
       .eq("siteId", siteId)
       .single();
 
@@ -51,26 +40,33 @@ export async function updateCMS(
 
     const updateJSON: Record<string, MojJSON> = {};
     Object.entries(json).forEach(([name, obj]) => {
-      // const newObj = { ...obj, css: {...obj.css,}};
       updateJSON[name] = obj;
     });
-    //   const newObj = { ...obj, css: twMerge(sanitizeCSS(obj.css)) };
-    //   updateJSON[name] = newObj;
-    // });
+    if (!Object.entries(json).length) {
+      throw new Error("Restoran nije pronađena ili su podaci neispravni.");
+    }
 
-    const { error: updateError } = await supabase
-      .from("Sajtovi")
-      .update({
-        jsonCSS: updateJSON,
-      })
-      .eq("siteId", siteId);
+
+    const {data, error: updateError } = await supabase.rpc("update_cms_elements", {
+      p_elements: updateJSON,
+      p_site_id: siteId
+    })
+      
 
     if (updateError) {
       console.error("Supabase Error:", updateError);
       throw new Error("Greška pri spremanju promjena u bazu.");
     }
-
-    return { success: true, timestamp: Date.now() };
+  revalidateTag(`restaurant-${session.user.id}-newAndOld`, { expire: 0 });
+  revalidateTag(`restaurant-${session.user.id}-reservations-site-sala-tables-new-old`, { expire: 0 });
+  revalidateTag(`restaurant-${session.user.id}-everything`, { expire: 0 });
+  revalidateTag(`restaurant-${session.user.id}-everything-but-site`, { expire: 0 });
+  revalidateTag(`restaurant-${session.user.slug}-everything-admin`, { expire: 0 });
+  const slug = session.user.slug;
+if (slug) {
+  revalidateTag(`restaurant-site-${slug}`, { expire: 0 });
+}
+    return { success: true, timestamp: Date.now() ,data};
   } catch (e) {
     return {
       success: false,
@@ -79,3 +75,18 @@ export async function updateCMS(
     };
   }
 }
+/*
+CREATE OR REPLACE FUNCTION update_cms_elements(
+    p_site_id bigint,
+    p_elements jsonb
+)
+RETURNS void
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    UPDATE "Sajtovi"
+    SET "jsonCSS" = COALESCE("jsonCSS", '{}'::jsonb) || p_elements
+    WHERE "siteId" = p_site_id;
+END;
+$$;
+*/

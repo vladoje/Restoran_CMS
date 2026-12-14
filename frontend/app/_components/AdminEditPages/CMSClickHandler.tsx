@@ -6,8 +6,12 @@ import { useSelectMode } from "@/app/_context/CMSContext/selectElementStore";
 
 export default function CMSClickHandler({
   children,
+  siteId,
+  restoranId,
 }: {
   children: React.ReactNode;
+  siteId: number | null;
+  restoranId: number | null;
 }) {
   const selectElement = useSelectMode((state) => state.selectElement);
   const pathname = usePathname();
@@ -22,7 +26,7 @@ export default function CMSClickHandler({
         if (!element) return;
 
         e.stopPropagation();
-        selectElement(element.id, pathname);
+        selectElement(element.id, pathname, restoranId, siteId);
       }}
     >
       {children}

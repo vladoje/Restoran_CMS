@@ -3,8 +3,8 @@ import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 
 /*
 *
-* uciti vidljivijim sve opcije koje mozes editovati OUTLINE
-* napraviti save dugme
+* napraviti state koji pamti promjenjene elemente i samo njih salje na server, 
+* a ne cijeli json koristiti supabase rpc funkciju za update json-a i css-a
 * 
 * popraviti haoticnost sidebar editora i default value-a 
 * dodatne opcije za edit

@@ -11,7 +11,7 @@ import { createRezervacija } from "@/app/_lib/createRezervacija";
 import { Restoran } from "../../_lib/Interfaces";
 import Link from "next/link";
 import { SelectBrojGostiju } from "../ReserveTable/ReservationDetails";
-import { _json, getDefaultGlobalStyles } from "@/app/[restaurantSlug]/(user)/_json";
+import { _json } from "@/app/[restaurantSlug]/(user)/_json";
 
 function TwoButtons({
   sala,
@@ -44,7 +44,7 @@ function TwoButtons({
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
-  console.log(canvasSize);
+
   return (
     <Modal>
       <div className="flex gap-4 my-6 ">

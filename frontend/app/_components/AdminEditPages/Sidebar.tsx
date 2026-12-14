@@ -11,7 +11,10 @@ import { useSelectMode } from '@/app/_context/CMSContext/selectElementStore';
 import { useSidebarState } from './useSidebarState';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-// import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
+import { updateCMS } from '@/app/_lib/CMS/updateCMS';
+
+import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
+import toast from 'react-hot-toast';
 
 export function Sidebar() {
   const selectedElementId = useSelectMode((state) => state.selectedElementId);
@@ -21,23 +24,39 @@ export function Sidebar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Resetuj odabrani element pri promjeni stranice
+    
     deselectElement();
   }, [pathname, deselectElement]);
 
-  // Provjera i prije effect-a: selekcija sa prethodne stranice ne smije
-  // da otvori sidebar na novoj stranici.
   if (!selectedElementId || selectedOnPath !== pathname) return null;
 
   return <SidebarWrapper key={selectedElementId} selectedElementId={selectedElementId} />;
 }
-
 export function SidebarWrapper({ selectedElementId }: { selectedElementId: string }) {
   const state = useSidebarState(selectedElementId);
-
+    const elements = useClientJSON((state) => state.elements);
+const json=useClientJSON((state) => state.json);
+const jsonWithSelectedElements = Object.fromEntries(
+  Object.entries(json).filter(([key]) => elements.has(key))
+);
   return (
     <aside className="w-75 shrink-0 overflow-y-auto border-r border-gray-200 bg-gray-50 px-4 py-5">
       <div className="space-y-4">
+        <form action={async (formdata)=>await submitChangeCMS (formdata,state.deselectElement)} >
+
+
+          <div className="flex flex-col items-center justify-center">
+            <input type="hidden" name="json" value={JSON.stringify(jsonWithSelectedElements)} />
+            <input type="hidden" name="restoranId" value={state.restoranId || ''} />
+            <input type="hidden" name="siteId" value={state.siteId || ''} />
+            <button
+              type="submit"
+              className="rounded-md bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Sačuvaj promjene
+            </button>
+          </div>
+        </form>
         {/* TEKST */}
         <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
@@ -113,9 +132,7 @@ export function SidebarWrapper({ selectedElementId }: { selectedElementId: strin
         <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="mb-4">
             <h2 className="text-sm font-semibold text-gray-900">Razmak</h2>
-            <p className="mt-0.5 text-xs text-gray-400">
-              Unutrašnji i spoljašnji razmak
-            </p>
+            <p className="mt-0.5 text-xs text-gray-400">Unutrašnji i spoljašnji razmak</p>
           </div>
 
           <div className="space-y-4">
@@ -149,10 +166,7 @@ export function SidebarWrapper({ selectedElementId }: { selectedElementId: strin
             <h2 className="text-sm font-semibold text-gray-900">Poravnanje</h2>
           </div>
 
-          <Poravnanje
-            poravnanje={state.poravnanje}
-            setPoravnanje={state.setPoravnanje}
-          />
+          <Poravnanje poravnanje={state.poravnanje} setPoravnanje={state.setPoravnanje} />
         </section>
 
         {/* SJENKE */}
@@ -190,4 +204,29 @@ export function SidebarWrapper({ selectedElementId }: { selectedElementId: strin
       </div>
     </aside>
   );
+}
+async function submitChangeCMS (
+  formData: FormData,
+  deselectElement: () => void
+) {
+  try {
+    const result = await updateCMS(
+      JSON.parse(formData.get('json') as string),
+      Number(formData.get('restoranId')),
+      Number(formData.get('siteId')),
+    );
+
+    if (!result.success) {
+      toast.error(result.error||"Greška pri spremanju promjena!");
+      return;
+    }
+
+  
+    toast.success('Promjene su sačuvane!');
+
+    deselectElement();
+  } catch (error) {
+    console.error('Error submitting CMS changes:', error);
+    toast.error('Greška pri spremanju promjena!');
+  }
 }

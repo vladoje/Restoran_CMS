@@ -3,7 +3,7 @@ import { create } from "zustand";
 
 export interface ClientJSONStore {
   json: Record<string, MojJSON>;
-
+elements: Set<string>;
   /**
    * Json sa servera iz kojeg je store posljednji put napunjen.
    * Služi da ClientJSONProvider zna da su podaci stvarno ubačeni;
@@ -20,7 +20,7 @@ export interface ClientJSONStore {
 export const useClientJSON = create<ClientJSONStore>((set) => ({
   json: {},
   initializedFrom: null,
-
+  elements: new Set<string>(),
   initializeJSON: (databaseJSON) => {
     set({
       json: databaseJSON,
@@ -29,7 +29,9 @@ export const useClientJSON = create<ClientJSONStore>((set) => ({
   },
 
   setElement: (elementId, element) => {
+    
     set((state) => ({
+      elements: state.elements.add(elementId),
       json: {
         ...state.json,
         [elementId]: element,
@@ -38,6 +40,7 @@ export const useClientJSON = create<ClientJSONStore>((set) => ({
   },
   addClassToElement: (elementId, newClass) => {
     set((state) => ({
+      elements: state.elements.add(elementId),
       json: {
         ...state.json,
         [elementId]: {

@@ -8,17 +8,23 @@ export interface SelectElementStore {
    * prelaska na drugu stranicu.
    */
   selectedOnPath: string;
-  selectElement: (id: string, path: string) => void;
+  restoranId: number | null;
+  siteId: number | null;
+  selectElement: (id: string, path: string, restoranId: number|null, siteId: number|null  ) => void;
   deselectElement: () => void;
 }
 export const useSelectMode = create<SelectElementStore>((set) => ({
   selectedElementId: "",
   selectedOnPath: "",
-  selectElement: (id: string, path: string) => {
+  restoranId: null,
+  siteId: null,
+  selectElement: (id: string, path: string, restoranId: number|null, siteId: number|null  ) => {
     set(() => {
       return {
         selectedElementId: id,
         selectedOnPath: path,
+        restoranId: restoranId,
+        siteId: siteId,
       };
     });
   },
@@ -27,6 +33,8 @@ export const useSelectMode = create<SelectElementStore>((set) => ({
       return {
         selectedElementId: "",
         selectedOnPath: "",
+        restoranId: null,
+        siteId: null,
       };
     });
   },
