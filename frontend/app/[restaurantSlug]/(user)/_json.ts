@@ -3,7 +3,6 @@ import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 
 /*
 *
-* Undo/Redo Reset element  reset sve 
 * Border po stranama (borderTop, borderBottom, borderLeft, borderRight)
 * 
 * Dodati dodavanje i mijenjanje logo-a restorana kao i vidjeti sta je sa admin settings-om

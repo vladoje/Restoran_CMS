@@ -15,12 +15,13 @@ import { updateCMS } from '@/app/_lib/CMS/updateCMS';
 
 import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
 import toast from 'react-hot-toast';
+import UndoRedo from './SidebarHelpers';
 
 export function Sidebar() {
   const selectedElementId = useSelectMode((state) => state.selectedElementId);
   const selectedOnPath = useSelectMode((state) => state.selectedOnPath);
   const deselectElement = useSelectMode((state) => state.deselectElement);
-
+const changeTracker = useClientJSON((state) => state.changeTracker);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -30,12 +31,12 @@ export function Sidebar() {
 
   if (!selectedElementId || selectedOnPath !== pathname) return null;
 
-  return <SidebarWrapper key={selectedElementId} selectedElementId={selectedElementId} />;
+  return <SidebarWrapper key={`${selectedElementId}-${changeTracker}`} selectedElementId={selectedElementId} />;
 }
 export function SidebarWrapper({ selectedElementId }: { selectedElementId: string }) {
   const state = useSidebarState(selectedElementId);
     const elements = useClientJSON((state) => state.elements);
-const json=useClientJSON((state) => state.json);
+const {json}=useClientJSON();
 const jsonWithSelectedElements = Object.fromEntries(
   Object.entries(json).filter(([key]) => elements.has(key))
 );
@@ -43,8 +44,6 @@ const jsonWithSelectedElements = Object.fromEntries(
     <aside className="w-75 shrink-0 overflow-y-auto border-r border-gray-200 bg-gray-50 px-4 py-5">
       <div className="space-y-4">
         <form action={async (formdata)=>await submitChangeCMS (formdata,state.deselectElement)} >
-
-
           <div className="flex flex-col items-center justify-center">
             <input type="hidden" name="json" value={JSON.stringify(jsonWithSelectedElements)} />
             <input type="hidden" name="restoranId" value={state.restoranId || ''} />
@@ -57,6 +56,7 @@ const jsonWithSelectedElements = Object.fromEntries(
             </button>
           </div>
         </form>
+        <UndoRedo selectedElementId={selectedElementId} />
         {/* TEKST */}
         <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
