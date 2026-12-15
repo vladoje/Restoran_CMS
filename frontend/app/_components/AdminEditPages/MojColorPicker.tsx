@@ -88,17 +88,19 @@ export default function MojColorPicker({label,color,setColor}:{label:string,colo
   </Button>
 </div>
 
-<div className="flex items-center gap-2 px-1">
-  <ColorSlider
-    aria-label="Transparency"
-    channel="alpha"
-    className="flex-1"
-  >
-    <ColorSlider.Track>
-      <ColorSlider.Thumb />
-    </ColorSlider.Track>
-  </ColorSlider>
-</div>
+
+  <div className="flex items-center gap-2 px-1">
+    <ColorSlider
+      aria-label="Transparency"
+      channel="alpha"
+      className="flex-1"
+    >
+      <ColorSlider.Track>
+        <ColorSlider.Thumb />
+      </ColorSlider.Track>
+    </ColorSlider>
+  </div>
+
 
           <ColorField aria-label="Color field">
             <ColorField.Group variant="secondary">

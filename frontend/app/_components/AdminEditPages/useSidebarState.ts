@@ -84,11 +84,27 @@ export function useSidebarState(selectedElementId: string) {
   );
 
   // Border
-  const [borderWidth, setBorderWidth] = useDirtyState(
-    element?.css?.borderWidth ?? defaultStyleState.borderWidth,
-    'borderWidth',
+  const [borderTopWidth, setBorderTopWidth] = useDirtyState(
+    element?.css?.borderTopWidth ?? defaultStyleState.borderTopWidth,
+    'borderTopWidth',
     dirty,
   );
+  const [borderRightWidth, setBorderRightWidth] = useDirtyState(
+    element?.css?.borderRightWidth ?? defaultStyleState.borderRightWidth,
+    'borderRightWidth',
+    dirty,
+  );
+  const [borderBottomWidth, setBorderBottomWidth] = useDirtyState(
+    element?.css?.borderBottomWidth ?? defaultStyleState.borderBottomWidth,
+    'borderBottomWidth',
+    dirty,
+  );
+  const [borderLeftWidth, setBorderLeftWidth] = useDirtyState(
+    element?.css?.borderLeftWidth ?? defaultStyleState.borderLeftWidth,
+    'borderLeftWidth',
+    dirty,
+  );
+
   const [borderStyle, setBorderStyle] = useDirtyState(
     element?.css?.borderStyle ?? defaultStyleState.borderStyle,
     'borderStyle',
@@ -185,7 +201,10 @@ export function useSidebarState(selectedElementId: string) {
       isCheckedItalic,
       textColor: textColor.toString('css'),
       backgroundColor: backgroundColor.toString('css'),
-      borderWidth,
+      borderTopWidth,
+      borderRightWidth,
+      borderBottomWidth,
+      borderLeftWidth,
       borderStyle,
       borderRadius,
       borderColor: borderColor.toString('css'),
@@ -225,7 +244,11 @@ export function useSidebarState(selectedElementId: string) {
     isCheckedItalic,
     textColor,
     backgroundColor,
-    borderWidth,
+    // borderWidth,
+    borderTopWidth,
+    borderRightWidth,
+    borderBottomWidth,
+    borderLeftWidth,
     borderStyle,
     borderRadius,
     borderColor,
@@ -264,8 +287,15 @@ export function useSidebarState(selectedElementId: string) {
     setTextColor,
     backgroundColor,
     setBackgroundColor,
-    borderWidth,
-    setBorderWidth,
+    // borderWidth,
+    borderTopWidth,
+    setBorderTopWidth,
+    borderRightWidth,
+    setBorderRightWidth,
+    borderBottomWidth,
+    setBorderBottomWidth,
+    borderLeftWidth,
+    setBorderLeftWidth,
     borderStyle,
     setBorderStyle,
     borderColor,

@@ -3,7 +3,7 @@ import type { MojJSON } from "@/app/_lib/Interfaces";
 import { options } from "@/app/api/auth/[...nextauth]/options";
 import { createClient } from "@/utils/supabase/server";
 import { getServerSession } from "next-auth";
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { cookies } from "next/headers";
 
 
@@ -26,7 +26,7 @@ export async function updateCMS(
   if (!session?.user) throw new Error('Korisnik nije ulogovan');
 
 
-    const { error: fetchError2 } = await supabase
+    const { data: restoran, error: fetchError2 } = await supabase
       .from("Restorani")
       .select("*")
       .eq("restoranId", restoranId)
@@ -34,7 +34,7 @@ export async function updateCMS(
       .eq("siteId", siteId)
       .single();
 
-    if (fetchError2) {
+    if (fetchError2 || !restoran) {
       throw new Error("Restoran nije pronađena ili su podaci neispravni.");
     }
 
@@ -57,15 +57,21 @@ export async function updateCMS(
       console.error("Supabase Error:", updateError);
       throw new Error("Greška pri spremanju promjena u bazu.");
     }
-  revalidateTag(`restaurant-${session.user.id}-newAndOld`, { expire: 0 });
-  revalidateTag(`restaurant-${session.user.id}-reservations-site-sala-tables-new-old`, { expire: 0 });
-  revalidateTag(`restaurant-${session.user.id}-everything`, { expire: 0 });
-  revalidateTag(`restaurant-${session.user.id}-everything-but-site`, { expire: 0 });
-  revalidateTag(`restaurant-${session.user.slug}-everything-admin`, { expire: 0 });
-  const slug = session.user.slug;
-if (slug) {
-  revalidateTag(`restaurant-site-${slug}`, { expire: 0 });
-}
+    updateTag(`restaurant-${session.user.id}-newAndOld`);
+    updateTag(`restaurant-${session.user.id}-reservations-site-sala-tables-new-old`);
+    updateTag(`restaurant-${session.user.id}-everything`);
+    updateTag(`restaurant-${session.user.id}-everything-but-site`);
+
+    // Slug uzimamo iz baze da revalidacija ne zavisi od (moguce starog) sesijskog slug-a.
+    const slug = restoran.slug ?? session.user.slug;
+    if (slug) {
+      updateTag(`restaurant-${slug}-everything-admin`);
+      updateTag(`restaurant-${slug}-sala-tables`);
+      updateTag(`restaurant-site-${slug}`);
+      // Header i Footer se kesiraju pod svojim tagovima i citaju site.jsonCSS.
+      updateTag(`restaurant-header-${slug}`);
+      updateTag(`restaurant-footer-${slug}`);
+    }
     return { success: true, timestamp: Date.now() ,data};
   } catch (e) {
     return {

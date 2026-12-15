@@ -5,7 +5,11 @@ export interface SidebarCSSState {
   isCheckedItalic: boolean;
   textColor: string;
   backgroundColor: string;
-  borderWidth: string;
+  // borderWidth: string;
+  borderTopWidth: string;
+  borderRightWidth: string;
+  borderBottomWidth: string;
+  borderLeftWidth: string;
   borderStyle: string;
   borderRadius: string;
   borderColor: string;
@@ -41,7 +45,10 @@ export const defaultStyleState = {
   text: '',
   textColor: '#000000',
   backgroundColor: '#ffffff',
-  borderWidth: '0px',
+  borderTopWidth: '0px',
+  borderRightWidth: '0px',
+  borderBottomWidth: '0px',
+  borderLeftWidth: '0px',
   borderStyle: 'solid',
   borderRadius: '0px',
   borderColor: '#000000',
@@ -115,7 +122,11 @@ export function stateToCSSObject(
   if (dirty.has('isCheckedItalic')) css.fontStyle = state.isCheckedItalic ? 'italic' : 'normal';
   if (dirty.has('textColor')) css.color = state.textColor;
   if (dirty.has('backgroundColor')) css.backgroundColor = state.backgroundColor;
-  if (dirty.has('borderWidth')) css.borderWidth = state.borderWidth;
+  // if (dirty.has('borderWidth')) css.borderWidth = state.borderWidth;
+  if (dirty.has('borderTopWidth')) css.borderTopWidth = state.borderTopWidth;
+  if (dirty.has('borderRightWidth')) css.borderRightWidth = state.borderRightWidth;
+  if (dirty.has('borderBottomWidth')) css.borderBottomWidth = state.borderBottomWidth;
+  if (dirty.has('borderLeftWidth')) css.borderLeftWidth = state.borderLeftWidth;
   if (dirty.has('borderStyle')) css.borderStyle = state.borderStyle;
   if (dirty.has('borderRadius')) css.borderRadius = state.borderRadius;
   if (dirty.has('borderColor')) css.borderColor = state.borderColor;

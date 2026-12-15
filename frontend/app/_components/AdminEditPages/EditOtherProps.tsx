@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 
 
 
@@ -158,60 +158,177 @@ export function Padding(props: SpacingProps) {
 
 
 
-export function Border({
-  borderWidth,
-  setBorderWidth,
-  borderStyle,
-  setBorderStyle,
-}: {
-  borderWidth: string;
-  setBorderWidth: Dispatch<SetStateAction<string>>;
+type BorderProps = {
+  borderTopWidth: string;
+  setBorderTopWidth: Dispatch<SetStateAction<string>>;
+  borderRightWidth: string;
+  setBorderRightWidth: Dispatch<SetStateAction<string>>;
+  borderBottomWidth: string;
+  setBorderBottomWidth: Dispatch<SetStateAction<string>>;
+  borderLeftWidth: string;
+  setBorderLeftWidth: Dispatch<SetStateAction<string>>;
   borderStyle: string;
   setBorderStyle: Dispatch<SetStateAction<string>>;
-}) {
-  return (
-    <div className="space-y-3">
-      {/* Debljina */}
-      <div>
-        <label className="flex justify-between text-xs text-gray-500">
+};
+
+export function Border({
+  borderTopWidth,
+  setBorderTopWidth,
+  borderRightWidth,
+  setBorderRightWidth,
+  borderBottomWidth,
+  setBorderBottomWidth,
+  borderLeftWidth,
+  setBorderLeftWidth,
+  borderStyle,
+  setBorderStyle,
+}: BorderProps) {
+
+  const allWidths = [
+    borderTopWidth,
+    borderRightWidth,
+    borderBottomWidth,
+    borderLeftWidth,
+  ];
+
+  const getValue = (value: string) =>
+    Number.parseInt(value) || 0;
+
+  const setAllWidths = (value: string) => {
+    const width = `${value}px`;
+
+    setBorderTopWidth(width);
+    setBorderRightWidth(width);
+    setBorderBottomWidth(width);
+    setBorderLeftWidth(width);
+  };
+
+  const sliders = [
+    {
+      label: "Gore",
+      value: borderTopWidth,
+      setter: setBorderTopWidth,
+    },
+    {
+      label: "Desno",
+      value: borderRightWidth,
+      setter: setBorderRightWidth,
+    },
+    {
+      label: "Dolje",
+      value: borderBottomWidth,
+      setter: setBorderBottomWidth,
+    },
+    {
+      label: "Lijevo",
+      value: borderLeftWidth,
+      setter: setBorderLeftWidth,
+    },
+  ];
+
+
+
+// Unutar Border komponente:
+const [separateBorders, setSeparateBorders] = useState<boolean>(false);
+
+return (
+  <div className="space-y-3">
+
+    {/* Zajednička debljina */}
+    <div>
+      <div className="mb-1 flex items-center justify-between">
+        <label className="text-xs text-gray-500">
           Debljina obruba
-          <span>{borderWidth}</span>
         </label>
 
-        <input
-          value={borderWidth ? Number.parseInt(borderWidth) || 0 : 0}
-          onChange={(e) => setBorderWidth(`${e.target.value}px`)}
-          type="range"
-          min="0"
-          max="10"
-          className="w-full"
-        />
-      </div>
-
-      {/* Stil */}
-      <div>
-        <label className="mb-1 block text-xs text-gray-500">
-          Stil obruba
-        </label>
-
-        <select
-          value={borderStyle}
-          onChange={(e) => setBorderStyle(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-white p-2 text-sm"
+        <button
+          type="button"
+          onClick={() => setSeparateBorders(prev => !prev)}
+          className={`rounded-md px-2 py-1 text-xs transition ${
+            separateBorders
+              ? "bg-blue-100 text-blue-600"
+              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+          }`}
         >
-          <option value="none">Bez obruba</option>
-          <option value="solid">Puna linija</option>
-          <option value="dashed">Isprekidana linija</option>
-          <option value="dotted">Tačkasta linija</option>
-          <option value="double">Dvostruka linija</option>
-          <option value="groove">Groove</option>
-          <option value="ridge">Ridge</option>
-          <option value="inset">Inset</option>
-          <option value="outset">Outset</option>
-        </select>
+          {separateBorders ? "Spoji strane" : "Odvojeno"}
+        </button>
       </div>
+
+      {!separateBorders && (
+        <>
+          <label className="flex justify-end text-xs text-gray-400">
+            {allWidths.every(w => w === allWidths[0])
+              ? borderTopWidth
+              : "Različito"}
+          </label>
+
+          <input
+            type="range"
+            min="0"
+            max="10"
+            value={
+              allWidths.every(w => w === allWidths[0])
+                ? getValue(borderTopWidth)
+                : 0
+            }
+            onChange={(e) => setAllWidths(e.target.value)}
+            className="w-full"
+          />
+        </>
+      )}
     </div>
-  );
+
+    {/* Pojedinačne strane */}
+    {separateBorders && (
+      <div className="space-y-3 rounded-lg bg-gray-50 p-3">
+        {sliders.map((slider) => (
+          <div key={slider.label}>
+            <label className="flex justify-between text-xs text-gray-500">
+              {slider.label}
+              <span>{slider.value}</span>
+            </label>
+
+            <input
+              type="range"
+              min="0"
+              max="10"
+              value={getValue(slider.value)}
+              onChange={(e) =>
+                slider.setter(`${e.target.value}px`)
+              }
+              className="w-full"
+            />
+          </div>
+        ))}
+      </div>
+    )}
+
+    {/* Stil obruba ostaje isti */}
+    <div>
+      <label className="mb-1 block text-xs text-gray-500">
+        Stil obruba
+      </label>
+
+      <select
+        value={borderStyle}
+        onChange={(e) => setBorderStyle(e.target.value)}
+        className="w-full rounded-lg border border-gray-200 bg-white p-2 text-sm"
+      >
+        <option value="none">Bez obruba</option>
+        <option value="solid">Puna linija</option>
+        <option value="dashed">Isprekidana linija</option>
+        <option value="dotted">Tačkasta linija</option>
+        <option value="double">Dvostruka linija</option>
+        <option value="groove">Groove</option>
+        <option value="ridge">Ridge</option>
+        <option value="inset">Inset</option>
+        <option value="outset">Outset</option>
+      </select>
+    </div>
+
+  </div>
+);
+
 }
 export function BorderRadius({
   borderRadius,

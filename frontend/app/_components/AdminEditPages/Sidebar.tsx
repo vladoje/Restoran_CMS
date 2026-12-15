@@ -34,12 +34,18 @@ const changeTracker = useClientJSON((state) => state.changeTracker);
   return <SidebarWrapper key={`${selectedElementId}-${changeTracker}`} selectedElementId={selectedElementId} />;
 }
 export function SidebarWrapper({ selectedElementId }: { selectedElementId: string }) {
+
+
   const state = useSidebarState(selectedElementId);
     const elements = useClientJSON((state) => state.elements);
+
 const {json}=useClientJSON();
 const jsonWithSelectedElements = Object.fromEntries(
   Object.entries(json).filter(([key]) => elements.has(key))
 );
+
+
+
   return (
     <aside className="w-75 shrink-0 overflow-y-auto border-r border-gray-200 bg-gray-50 px-4 py-5">
       <div className="space-y-4">
@@ -110,8 +116,14 @@ const jsonWithSelectedElements = Object.fromEntries(
 
           <div className="space-y-4">
             <Border
-              borderWidth={state.borderWidth}
-              setBorderWidth={state.setBorderWidth}
+              borderTopWidth={state.borderTopWidth}
+              setBorderTopWidth={state.setBorderTopWidth}
+              borderRightWidth={state.borderRightWidth}
+              setBorderRightWidth={state.setBorderRightWidth}
+              borderBottomWidth={state.borderBottomWidth}
+              setBorderBottomWidth={state.setBorderBottomWidth}
+              borderLeftWidth={state.borderLeftWidth}
+              setBorderLeftWidth={state.setBorderLeftWidth}
               borderStyle={state.borderStyle}
               setBorderStyle={state.setBorderStyle}
             />
