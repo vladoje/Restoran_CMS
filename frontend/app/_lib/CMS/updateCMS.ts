@@ -1,5 +1,5 @@
 "use server";
-import { MojJSON } from "@/app/_components/User/UserReservations/ReservationList";
+import type { MojJSON } from "@/app/_lib/Interfaces";
 import { options } from "@/app/api/auth/[...nextauth]/options";
 import { createClient } from "@/utils/supabase/server";
 import { getServerSession } from "next-auth";

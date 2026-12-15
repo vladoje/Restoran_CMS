@@ -58,7 +58,7 @@ export function Shadow({
                 type="range"
                 min={control.min}
                 max={control.max}
-                value={Number.parseInt(control.value) || 0}
+                value={control.value ? Number.parseInt(control.value) || 0 : 0}
                 onChange={(e) =>
                   control.setter(`${e.target.value}px`)
                 }
@@ -138,7 +138,7 @@ function SpacingControl({
             type="range"
             min="0"
             max="48"
-            value={Number.parseInt(side.value) || 0}
+            value={side.value ? Number.parseInt(side.value) || 0 : 0}
             onChange={(e) => side.setter(`${e.target.value}px`)}
             className="w-full"
           />
@@ -179,7 +179,7 @@ export function Border({
         </label>
 
         <input
-          value={Number.parseInt(borderWidth) || 0}
+          value={borderWidth ? Number.parseInt(borderWidth) || 0 : 0}
           onChange={(e) => setBorderWidth(`${e.target.value}px`)}
           type="range"
           min="0"
@@ -226,7 +226,14 @@ export function BorderRadius({
         Border radius
         <span>{borderRadius}</span>
       </label>
-      <input value={borderRadius} onChange={(e) => setBorderRadius(e.target.value)} type="range" min="0" max="30" className="w-full" />
+      <input
+        value={Number.parseInt(borderRadius) || 0}
+        onChange={(e) => setBorderRadius(`${e.target.value}px`)}
+        type="range"
+        min="0"
+        max="30"
+        className="w-full"
+      />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-export interface MyCSSProps {
+export interface SidebarCSSState {
   font: string;
   size: string;
   isCheckedBold: boolean;
@@ -35,6 +35,28 @@ export const defaultShadow = {
   shadowColor: '#000000',
 };
 
+export const defaultStyleState = {
+  font: 'Roboto',
+  size: '12px',
+  text: '',
+  textColor: '#000000',
+  backgroundColor: '#ffffff',
+  borderWidth: '0px',
+  borderStyle: 'solid',
+  borderRadius: '0px',
+  borderColor: '#000000',
+  marginTop: '0px',
+  marginRight: '0px',
+  marginBottom: '0px',
+  marginLeft: '0px',
+  paddingTop: '0px',
+  paddingRight: '0px',
+  paddingBottom: '0px',
+  paddingLeft: '0px',
+  ...defaultShadow,
+  poravnanje: 'left',
+};
+
 /**
  * Pretvara CSS vrijednost box-shadow-a u pojedinačne vrijednosti
  * koje koristi Shadow kontrola u sidebaru.
@@ -56,90 +78,67 @@ export function getBoxShadow(boxShadow?: string) {
   };
 }
 
-function getShadow(
-  shadowEnabled: boolean,
-  shadowX: string,
-  shadowY: string,
-  shadowBlur: string,
-  shadowSpread: string,
-  shadowColor: string,
-) {
-  if (!shadowEnabled) {
-    return { boxShadow: 'none' };
-  }
-
-  return {
-    boxShadow: `${shadowX} ${shadowY} ${shadowBlur} ${shadowSpread} ${shadowColor}`,
-  };
-}
-
-export function getPoravnanje(poravnanje: string) {
-  if (poravnanje === 'left' || poravnanje === 'right' || poravnanje === 'center') {
-    return poravnanje;
-  }
-
-  return 'center';
-}
-
-/**
- * Pravi CSS objekat od trenutnog state-a sidebar-a.
- */
-export function stateToCSSObject({
-  font,
-  size,
-  isCheckedBold,
-  isCheckedItalic,
-  textColor,
-  backgroundColor,
-  borderWidth,
-  borderStyle,
-  borderRadius,
-  borderColor,
-  marginTop,
-  marginRight,
-  marginBottom,
-  marginLeft,
-  paddingTop,
-  paddingRight,
-  paddingBottom,
-  paddingLeft,
+function getShadow({
   shadowEnabled,
   shadowX,
   shadowY,
   shadowBlur,
   shadowSpread,
   shadowColor,
-  poravnanje,
-}: MyCSSProps): Record<string, string> {
-  const boxShadow = getShadow(
-    shadowEnabled,
-    shadowX,
-    shadowY,
-    shadowBlur,
-    shadowSpread,
-    shadowColor,
-  );
+}: SidebarCSSState) {
+  if (!shadowEnabled) return 'none';
 
-  return {
-    fontFamily: font,
-    fontSize: size,
-    fontWeight: isCheckedBold ? 'bold' : 'normal',
-    fontStyle: isCheckedItalic ? 'italic' : '',
-    color: textColor,
-    backgroundColor,
-    borderWidth,
-    borderStyle,
-    borderColor,
-    borderRadius,
-    marginTop,
-    marginRight,
-    marginBottom,
-    marginLeft,
-    paddingTop,
-    paddingRight,
-    paddingBottom,
-    paddingLeft,
-    ...boxShadow,
-    textAlign: getPoravnanje(poravnanje),
-  };
+  return `${shadowX} ${shadowY} ${shadowBlur} ${shadowSpread} ${shadowColor}`;
+}
+
+export function getPoravnanje(poravnanje?: string) {
+  if (poravnanje === 'left' || poravnanje === 'right' || poravnanje === 'center') {
+    return poravnanje;
+  }
+
+  return undefined;
+}
+
+/**
+ * Pravi CSS objekat od trenutnog state-a sidebar-a.
+ * Upisuju se samo polja koja je korisnik stvarno promijenio (`dirty`).
+ */
+export function stateToCSSObject(
+  state: SidebarCSSState,
+  dirty: Set<string>,
+): Record<string, string> {
+  const css: Record<string, string> = {};
+
+  if (dirty.has('font')) css.fontFamily = state.font;
+  if (dirty.has('size')) css.fontSize = state.size;
+  if (dirty.has('isCheckedBold')) css.fontWeight = state.isCheckedBold ? 'bold' : 'normal';
+  if (dirty.has('isCheckedItalic')) css.fontStyle = state.isCheckedItalic ? 'italic' : 'normal';
+  if (dirty.has('textColor')) css.color = state.textColor;
+  if (dirty.has('backgroundColor')) css.backgroundColor = state.backgroundColor;
+  if (dirty.has('borderWidth')) css.borderWidth = state.borderWidth;
+  if (dirty.has('borderStyle')) css.borderStyle = state.borderStyle;
+  if (dirty.has('borderRadius')) css.borderRadius = state.borderRadius;
+  if (dirty.has('borderColor')) css.borderColor = state.borderColor;
+  if (dirty.has('marginTop')) css.marginTop = state.marginTop;
+  if (dirty.has('marginRight')) css.marginRight = state.marginRight;
+  if (dirty.has('marginBottom')) css.marginBottom = state.marginBottom;
+  if (dirty.has('marginLeft')) css.marginLeft = state.marginLeft;
+  if (dirty.has('paddingTop')) css.paddingTop = state.paddingTop;
+  if (dirty.has('paddingRight')) css.paddingRight = state.paddingRight;
+  if (dirty.has('paddingBottom')) css.paddingBottom = state.paddingBottom;
+  if (dirty.has('paddingLeft')) css.paddingLeft = state.paddingLeft;
+  if (dirty.has('poravnanje')) css.textAlign = state.poravnanje;
+
+  if (
+    dirty.has('shadowEnabled') ||
+    dirty.has('shadowX') ||
+    dirty.has('shadowY') ||
+    dirty.has('shadowBlur') ||
+    dirty.has('shadowSpread') ||
+    dirty.has('shadowColor')
+  ) {
+    css.boxShadow = getShadow(state);
+  }
+
+  return css;
 }

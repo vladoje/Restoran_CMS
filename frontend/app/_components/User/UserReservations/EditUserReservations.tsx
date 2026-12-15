@@ -62,7 +62,7 @@ export default function EditUserReservations({
   }
 
   return (
-    <div id='reservations'>
+    <div id='reservations' style={json['reservations'].css || {}}>
       <div id="reservations-active" style={json['reservations-active'].css || {}}>
         <h2 id="reservations-active-naslov" style={json['reservations-active-naslov'].css || {}}>
           {json['reservations-active-naslov'].text}

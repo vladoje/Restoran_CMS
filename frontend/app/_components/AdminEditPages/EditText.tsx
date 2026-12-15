@@ -1,5 +1,5 @@
 import { Bold, Italic } from 'lucide-react';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useRef } from 'react';
 import FontPicker from 'react-fontpicker-ts';
 
 export function Text({
@@ -28,15 +28,34 @@ export function MojFontPicker({
   font: string;
   setFont1: Dispatch<SetStateAction<string>>;
 }) {
+  // FontPicker sam pozove value na mountu (i vise puta u dev modu), pa primamo samo pozive iz korisnickog klika/entera
+  const userAction = useRef(false);
+
+  function handleFont(fontName: string) {
+    if (!userAction.current) return;
+    setFont1(fontName);
+  }
+
+  function startAction() {
+    userAction.current = true;
+  }
+
+  function endAction() {
+    userAction.current = false;
+  }
+
   return (
-    <div>
+    <div
+      onMouseDownCapture={startAction}
+      onMouseDown={endAction}
+      onKeyDownCapture={startAction}
+      onKeyDown={endAction}
+    >
       <FontPicker
         autoLoad={true}
-        defaultValue={font || 'Roboto'}
+        defaultValue={font}
         mode="combo"
-        value={(font: string) => {
-          setFont1(font);
-        }}
+        value={handleFont}
       />
     </div>
   );

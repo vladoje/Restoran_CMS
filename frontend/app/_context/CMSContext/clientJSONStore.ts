@@ -34,7 +34,11 @@ export const useClientJSON = create<ClientJSONStore>((set) => ({
       elements: state.elements.add(elementId),
       json: {
         ...state.json,
-        [elementId]: element,
+        [elementId]: {
+          text: element.text,
+          icon: element.icon ?? state.json[elementId]?.icon,
+          css: element.css,
+        },
       },
     }));
   },

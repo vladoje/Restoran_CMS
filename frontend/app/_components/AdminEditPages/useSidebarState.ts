@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import { parseColor } from '@heroui/react';
 
 import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
 import {
-  type MyCSSProps,
+  type SidebarCSSState,
+  defaultStyleState,
   getBoxShadow,
   getPoravnanje,
   stateToCSSObject,
@@ -13,88 +14,171 @@ import {
 import { useSelectMode } from '@/app/_context/CMSContext/selectElementStore';
 
 /**
+ * State sa uvijek definisanom vrijednošću. Setter upisuje ključ u `dirty`
+ * da bi se u CSS upisala samo polja koja je korisnik promijenio.
+ */
+function useDirtyState<T>(
+  initial: T,
+  key: string,
+  dirty: { current: Set<string> },
+): [T, Dispatch<SetStateAction<T>>] {
+  const [value, setValue] = useState<T>(initial);
+
+  function update(next: SetStateAction<T>) {
+    dirty.current.add(key);
+    setValue(next);
+  }
+
+  return [value, update];
+}
+
+/**
  * Sav state i sinhronizacija sa Zustand store-om za izabrani element.
  */
 export function useSidebarState(selectedElementId: string) {
-
   const element = useClientJSON((state) => state.json[selectedElementId]);
   const setElement = useClientJSON((state) => state.setElement);
-  // const elements = useClientJSON((state) => state.elements);
 
   const restoranId = useSelectMode((state) => state.restoranId);
   const deselectElement = useSelectMode((state) => state.deselectElement);
   const siteId = useSelectMode((state) => state.siteId);
 
-  const [font, setFont] = useState(element?.css?.fontFamily ?? '');
-  const [size, setSize] = useState(element?.css?.fontSize ?? '12px');
-  const [text, setText] = useState(element?.text ?? '');
-  const [isCheckedBold, setIsCheckedBold] = useState(
+  // Sadrži nazive polja koje je korisnik promijenio od otvaranja sidebara.
+  const dirty = useRef(new Set<string>());
+  const savedShadow = getBoxShadow(element?.css?.boxShadow);
+
+  const [font, setFont] = useDirtyState(
+    element?.css?.fontFamily ?? defaultStyleState.font,
+    'font',
+    dirty,
+  );
+  const [size, setSize] = useDirtyState(
+    element?.css?.fontSize ?? defaultStyleState.size,
+    'size',
+    dirty,
+  );
+  const [text, setText] = useDirtyState(
+    element?.text ?? defaultStyleState.text,
+    'text',
+    dirty,
+  );
+  const [isCheckedBold, setIsCheckedBold] = useDirtyState(
     element?.css?.fontWeight === 'bold',
+    'isCheckedBold',
+    dirty,
   );
-  const [isCheckedItalic, setIsCheckedItalic] = useState(
+  const [isCheckedItalic, setIsCheckedItalic] = useDirtyState(
     element?.css?.fontStyle === 'italic',
+    'isCheckedItalic',
+    dirty,
   );
-  const [textColor, setTextColor] = useState(
-    parseColor(element?.css?.color || '#ff0000'),
+  const [textColor, setTextColor] = useDirtyState(
+    parseColor(element?.css?.color ?? defaultStyleState.textColor),
+    'textColor',
+    dirty,
   );
-  const [backgroundColor, setBackgroundColor] = useState(
-    parseColor(element?.css?.backgroundColor || '#ffffff'),
+  const [backgroundColor, setBackgroundColor] = useDirtyState(
+    parseColor(element?.css?.backgroundColor ?? defaultStyleState.backgroundColor),
+    'backgroundColor',
+    dirty,
   );
 
   // Border
-  const [borderWidth, setBorderWidth] = useState(element?.css?.borderWidth || '0px');
-  const [borderStyle, setBorderStyle] = useState(
-    element?.css?.borderStyle || 'solid',
+  const [borderWidth, setBorderWidth] = useDirtyState(
+    element?.css?.borderWidth ?? defaultStyleState.borderWidth,
+    'borderWidth',
+    dirty,
   );
-  const [borderColor, setBorderColor] = useState(
-    parseColor(element?.css?.borderColor || '#000000'),
+  const [borderStyle, setBorderStyle] = useDirtyState(
+    element?.css?.borderStyle ?? defaultStyleState.borderStyle,
+    'borderStyle',
+    dirty,
   );
-  const [borderRadius, setBorderRadius] = useState(
-    element?.css?.borderRadius || '0px',
+  const [borderColor, setBorderColor] = useDirtyState(
+    parseColor(element?.css?.borderColor ?? defaultStyleState.borderColor),
+    'borderColor',
+    dirty,
+  );
+  const [borderRadius, setBorderRadius] = useDirtyState(
+    element?.css?.borderRadius ?? defaultStyleState.borderRadius,
+    'borderRadius',
+    dirty,
   );
 
   // Margin
-  const [marginTop, setMarginTop] = useState(element?.css?.marginTop || '0px');
-  const [marginRight, setMarginRight] = useState(element?.css?.marginRight || '0px');
-  const [marginBottom, setMarginBottom] = useState(
-    element?.css?.marginBottom || '0px',
+  const [marginTop, setMarginTop] = useDirtyState(
+    element?.css?.marginTop ?? defaultStyleState.marginTop,
+    'marginTop',
+    dirty,
   );
-  const [marginLeft, setMarginLeft] = useState(element?.css?.marginLeft || '0px');
+  const [marginRight, setMarginRight] = useDirtyState(
+    element?.css?.marginRight ?? defaultStyleState.marginRight,
+    'marginRight',
+    dirty,
+  );
+  const [marginBottom, setMarginBottom] = useDirtyState(
+    element?.css?.marginBottom ?? defaultStyleState.marginBottom,
+    'marginBottom',
+    dirty,
+  );
+  const [marginLeft, setMarginLeft] = useDirtyState(
+    element?.css?.marginLeft ?? defaultStyleState.marginLeft,
+    'marginLeft',
+    dirty,
+  );
 
   // Padding
-  const [paddingTop, setPaddingTop] = useState(element?.css?.paddingTop || '0px');
-  const [paddingRight, setPaddingRight] = useState(
-    element?.css?.paddingRight || '0px',
+  const [paddingTop, setPaddingTop] = useDirtyState(
+    element?.css?.paddingTop ?? defaultStyleState.paddingTop,
+    'paddingTop',
+    dirty,
   );
-  const [paddingBottom, setPaddingBottom] = useState(
-    element?.css?.paddingBottom || '0px',
+  const [paddingRight, setPaddingRight] = useDirtyState(
+    element?.css?.paddingRight ?? defaultStyleState.paddingRight,
+    'paddingRight',
+    dirty,
   );
-  const [paddingLeft, setPaddingLeft] = useState(
-    element?.css?.paddingLeft || '0px',
+  const [paddingBottom, setPaddingBottom] = useDirtyState(
+    element?.css?.paddingBottom ?? defaultStyleState.paddingBottom,
+    'paddingBottom',
+    dirty,
+  );
+  const [paddingLeft, setPaddingLeft] = useDirtyState(
+    element?.css?.paddingLeft ?? defaultStyleState.paddingLeft,
+    'paddingLeft',
+    dirty,
   );
 
   // Shadow
-  const savedShadow = getBoxShadow(element?.css?.boxShadow);
-
-  const [shadowX, setShadowX] = useState(savedShadow.shadowX);
-  const [shadowY, setShadowY] = useState(savedShadow.shadowY);
-  const [shadowBlur, setShadowBlur] = useState(savedShadow.shadowBlur);
-  const [shadowSpread, setShadowSpread] = useState(savedShadow.shadowSpread);
-  const [shadowColor, setShadowColor] = useState(
+  const [shadowEnabled, setShadowEnabled] = useDirtyState(
+    savedShadow.shadowEnabled,
+    'shadowEnabled',
+    dirty,
+  );
+  const [shadowX, setShadowX] = useDirtyState(savedShadow.shadowX, 'shadowX', dirty);
+  const [shadowY, setShadowY] = useDirtyState(savedShadow.shadowY, 'shadowY', dirty);
+  const [shadowBlur, setShadowBlur] = useDirtyState(savedShadow.shadowBlur, 'shadowBlur', dirty);
+  const [shadowSpread, setShadowSpread] = useDirtyState(
+    savedShadow.shadowSpread,
+    'shadowSpread',
+    dirty,
+  );
+  const [shadowColor, setShadowColor] = useDirtyState(
     parseColor(savedShadow.shadowColor),
-  );
-  const [shadowEnabled, setShadowEnabled] = useState(savedShadow.shadowEnabled);
-
-  const [poravnanje, setPoravnanje] = useState(
-    getPoravnanje(element?.css?.textAlign || 'center'),
+    'shadowColor',
+    dirty,
   );
 
-  // Preskačemo prvo pokretanje efekta: tada su vrijednosti već iste kao u store-u,
-  // a upisivanje bi moglo da pokvari stilove koje sidebar ne uređuje.
-  const lastWrittenSignature = useRef<string | null>(null);
+  const [poravnanje, setPoravnanje] = useDirtyState(
+    getPoravnanje(element?.css?.textAlign) ?? defaultStyleState.poravnanje,
+    'poravnanje',
+    dirty,
+  );
 
   useEffect(() => {
-    const cssState: MyCSSProps = {
+    if (dirty.current.size === 0) return;
+
+    const cssState: SidebarCSSState = {
       font,
       size,
       isCheckedBold,
@@ -122,27 +206,16 @@ export function useSidebarState(selectedElementId: string) {
       poravnanje,
     };
 
-    const signature = JSON.stringify({ text, cssState });
+    const currentCss = useClientJSON.getState().json[selectedElementId]?.css ?? {};
+    const nextCss = stateToCSSObject(cssState, dirty.current);
 
-    if (lastWrittenSignature.current === null) {
-      lastWrittenSignature.current = signature;
-      return;
-    }
-
-    if (lastWrittenSignature.current === signature) return;
-
-    lastWrittenSignature.current = signature;
-
-    // Spajamo sa postojećim CSS-om da ne izgubimo stilove koje sidebar ne pokriva
-    // (lineHeight, opacity, display, gap i slično).
-    const currentCss =
-      useClientJSON.getState().json[selectedElementId]?.css ?? {};
+    dirty.current.clear();
 
     setElement(selectedElementId, {
       text,
       css: {
         ...currentCss,
-        ...stateToCSSObject(cssState),
+        ...nextCss,
       },
     });
   }, [

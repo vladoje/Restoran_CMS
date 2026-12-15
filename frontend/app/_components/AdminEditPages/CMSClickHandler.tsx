@@ -27,6 +27,7 @@ export default function CMSClickHandler({
 
         e.stopPropagation();
         selectElement(element.id, pathname, restoranId, siteId);
+        // console.log( element.id);
       }}
     >
       {children}

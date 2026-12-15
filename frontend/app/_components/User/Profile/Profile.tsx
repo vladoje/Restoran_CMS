@@ -79,7 +79,7 @@ isEditing=false,
       {/* <Window handle={handleDelete} odjavi={false} /> */}
       {/* </Modal.Window> */}
 
-      <Modal.Window isEditing={isEditing} name="odjavi">
+      <Modal.Window isEditing={isEditing} name="odjavi" pozadinaJSON={json['window-pozadina']?.css || {}}>
         <Window
           handle={handleLogout}
           isEditing={isEditing}

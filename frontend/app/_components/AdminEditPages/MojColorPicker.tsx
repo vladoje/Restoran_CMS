@@ -21,7 +21,7 @@ import {
    parseColor,
 } from "@heroui/react";
 import {Icon} from "@iconify/react";
-export default function MojColorPicker({label,color,setColor}:{label:string,color:Color,setColor:Dispatch<SetStateAction<Color>>}){
+export default function MojColorPicker({label,color,setColor}:{label:string,color:Color,setColor:Dispatch<SetStateAction<Color>>}) {
     
  
 

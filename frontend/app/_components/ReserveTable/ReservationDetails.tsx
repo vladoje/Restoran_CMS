@@ -59,11 +59,12 @@ const newJSON =json|| selectBrojGostijuJSON;
             })
           : newJSON['bez-stola'].text}
       </div>
+      
 
       <DatePickerInput
         disabled={isEditing}
         locale="sr"
-        label="Datum"
+        label={<p id="">Datum</p>}
         valueFormat="DD.MM.YYYY"
         minDate={formattedDateManual}
         placeholder="Izaberite datum"
@@ -74,7 +75,8 @@ const newJSON =json|| selectBrojGostijuJSON;
             setTime(null);
           }
         }}
-      />
+        />
+
 
       <div>
         <p id='vrijeme-label' style={newJSON['vrijeme-label'].css || {}}>{newJSON['vrijeme-label'].text}</p>

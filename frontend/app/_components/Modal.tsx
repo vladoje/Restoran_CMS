@@ -19,6 +19,7 @@ interface WindowProps {
   name: string;
   isEditing?: boolean;
   children: ReactNode;
+  pozadinaJSON?: object;
 }
 
 // Tip za Modal sa subkomponentama
@@ -62,7 +63,7 @@ function Open({ children, opens }: OpenProps) {
   );
 }
 
-function Window({ name, children, isEditing = false }: WindowProps) {
+function Window({ name, children, isEditing = false,pozadinaJSON }: WindowProps) {
   const context = useContext(ModalContext);
   if (!context) throw new Error('Window must be used within a Modal');
 
@@ -73,6 +74,7 @@ function Window({ name, children, isEditing = false }: WindowProps) {
 
   const modalContent = (
     <div
+    
       className={
         isEditing
           ? 'absolute inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-3' // p-3 daje lagan razmak od samih ivica telefona
@@ -80,8 +82,10 @@ function Window({ name, children, isEditing = false }: WindowProps) {
       }
     >
       <div
-        ref={ref}
-        className={`bg-white rounded-2xl shadow-xl transition-all duration-300 relative ${
+        ref={isEditing ? null : ref}
+        id="window-pozadina"
+    style={pozadinaJSON || {}}
+        className={`  transition-all duration-300 relative ${
           isEditing
             ? 'w-full p-5' // w-full popunjava širinu telefona, sklonjen max-w i scale-90
             : 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-8 w-[95%] max-w-lg'
