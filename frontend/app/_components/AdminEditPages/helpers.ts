@@ -1,3 +1,5 @@
+import { getShadowColorAndOffsets } from './colorUtils';
+
 export interface SidebarCSSState {
   font: string;
   size: string;
@@ -36,22 +38,22 @@ export const defaultShadow = {
   shadowY: '0px',
   shadowBlur: '5px',
   shadowSpread: '0px',
-  shadowColor: '#000000',
+  shadowColor: '#2d211b',
 };
 
 export const defaultStyleState = {
   font: 'Roboto',
   size: '12px',
   text: '',
-  textColor: '#000000',
-  backgroundColor: '#ffffff',
+  textColor: '#2d211b',
+  backgroundColor: '#fffdf9',
   borderTopWidth: '0px',
   borderRightWidth: '0px',
   borderBottomWidth: '0px',
   borderLeftWidth: '0px',
   borderStyle: 'solid',
   borderRadius: '0px',
-  borderColor: '#000000',
+  borderColor: '#e2d7ca',
   marginTop: '0px',
   marginRight: '0px',
   marginBottom: '0px',
@@ -69,20 +71,7 @@ export const defaultStyleState = {
  * koje koristi Shadow kontrola u sidebaru.
  */
 export function getBoxShadow(boxShadow?: string) {
-  if (!boxShadow || boxShadow === 'none') {
-    return { ...defaultShadow };
-  }
-
-  const arr = boxShadow.split(' ');
-
-  return {
-    shadowEnabled: true,
-    shadowX: arr[0] || defaultShadow.shadowX,
-    shadowY: arr[1] || defaultShadow.shadowY,
-    shadowBlur: arr[2] || defaultShadow.shadowBlur,
-    shadowSpread: arr[3] || defaultShadow.shadowSpread,
-    shadowColor: arr.slice(4).join(' ') || defaultShadow.shadowColor,
-  };
+  return getShadowColorAndOffsets(boxShadow);
 }
 
 function getShadow({

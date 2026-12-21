@@ -29,7 +29,7 @@ export function SelectedElementOutline() {
   return (
     <style>{`
       [data-cms-preview] [id="${escapedId}"] {
-        outline: 2px solid #2563eb !important;
+        outline: 2px solid var(--restaurant-accent) !important;
         outline-offset: -2px !important;
       }
     `}</style>

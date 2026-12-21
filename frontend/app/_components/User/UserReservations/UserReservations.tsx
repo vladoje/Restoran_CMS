@@ -21,11 +21,11 @@ export default async function UserReservations({
   await connection();
       const session = await getServerSession(options);
     if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
-const {restoran,site,activeReservations, pastReservations,sala,tables:allTables}=await getNewAndOldAndSiteAndRestoranAndSalaAndTables(session.user.id)
+const {restoran,site,activeReservations, pastReservations,sala,tables:allTables}=await getNewAndOldAndSiteAndRestoranAndSalaAndTables(session.user.id, slug)
 
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
-  if (!restoran.restoranId) {
+  if (!restoran?.restoranId) {
     // nema ništa → render empty state
     return (
       <div className="space-y-4 ">

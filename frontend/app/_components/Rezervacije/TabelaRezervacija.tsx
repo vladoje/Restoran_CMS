@@ -229,7 +229,15 @@ export function TabelaRezervacija({
 
                   <div className="flex justify-between">
                     <span className="text-gray-500">Status</span>
-                    <span className="px-2 py-1 rounded-md text-xs font-semibold bg-green-100 text-green-700">
+                    <span
+                      className={`rounded-md px-2 py-1 text-xs font-semibold ${
+                        rezervacija?.status === "Confirmed"
+                          ? "bg-[var(--status-success-100)] text-[var(--status-success-800)]"
+                          : rezervacija?.status === "Cancelled"
+                            ? "bg-[var(--status-danger-50)] text-[var(--status-danger-800)]"
+                            : "bg-[var(--restaurant-bg-muted)] text-[var(--restaurant-text)]"
+                      }`}
+                    >
                       {rezervacija?.status}
                     </span>
                   </div>
@@ -267,15 +275,17 @@ function Td({
 
   const { open } = context;
   return (
-    <td
-      onClick={() => {
-        open("window");
-        setOpenReservation(rez.reservationId);
-      }}
-      colSpan={rez.rangeArr.length}
-      className="bg-red-400 text-white text-xs rounded-md"
-    >
-      Rezervisano
+    <td colSpan={rez.rangeArr.length} className="p-0">
+      <button
+        type="button"
+        onClick={() => {
+          open("window");
+          setOpenReservation(rez.reservationId);
+        }}
+        className="w-full cursor-pointer rounded-md bg-[var(--restaurant-accent)] px-1 py-2 text-xs font-semibold text-[var(--restaurant-accent-contrast)] transition hover:bg-[var(--restaurant-accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--restaurant-accent)]"
+      >
+        Rezervisano
+      </button>
     </td>
   );
 }

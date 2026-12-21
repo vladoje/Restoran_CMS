@@ -1,11 +1,11 @@
 "use client"
-import { twj } from "tw-to-css";
 import BrzeAkcije from '@/app/_components/User/Homepage/BrzeAkcije';
 import RestaurantHeader from '@/app/_components/User/Homepage/RestaurantHeader';
 import HomepageReservationList from '@/app/_components/User/Homepage/HomepageReservationList';
 import { Rezervacija, Sto } from "@/app/_lib/Interfaces";
 
 import { useClientJSON } from "@/app/_context/CMSContext/clientJSONStore";
+import { getGlobalColorValue } from "@/app/_lib/CMS/createGlobalStylesObject";
 import { RezervacijaPopunjena } from "@/app/_lib/getRezervacije";
  function EditHomepage({
   slug,
@@ -32,10 +32,12 @@ import { RezervacijaPopunjena } from "@/app/_lib/getRezervacije";
 
   return (
     <div
-    id="homepage"
-      style={twj(
-        `bg-${globalStyles.bg} text-${globalStyles.text} max-w-6xl mx-auto px-4 py-8`
-      )}
+      id="homepage"
+      className="mx-auto max-w-6xl px-4 py-8"
+      style={{
+        backgroundColor: getGlobalColorValue(globalStyles.bg),
+        color: getGlobalColorValue(globalStyles.text),
+      }}
     >
       <RestaurantHeader json={json} />
 

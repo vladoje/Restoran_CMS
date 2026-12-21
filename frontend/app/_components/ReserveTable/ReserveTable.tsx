@@ -18,7 +18,37 @@ import { MojJSON } from '@/app/_components/User/UserReservations/ReservationList
 import { useFormInputValues } from '@/app/_components/ReserveTable/useFormInputValues';
 import { RezervacijaPopunjena } from '@/app/_lib/getRezervacije';
 
-function ReserveTable({
+type ReserveTableProps = {
+  sala: Sala | null;
+  json?: Record<string, MojJSON>;
+  isEditing?: boolean;
+  preset?: string;
+  allTables: Sto[];
+  user: User;
+  rezervacije: Rezervacija[];
+  restoran: Restoran | null;
+  isAdmin?: boolean;
+  specialDates: SlobodanDan[];
+  openingHours: OpeningHour[];
+  editData?: RezervacijaPopunjena;
+};
+
+function ReserveTable(props: ReserveTableProps) {
+  if (!props.restoran || !props.sala) {
+    return (
+      <div
+        role="alert"
+        className="rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 text-sm text-[var(--restaurant-text-muted)]"
+      >
+        Podaci restorana i sale za rezervaciju nisu dostupni.
+      </div>
+    );
+  }
+
+  return <ReserveTableForm {...props} restoran={props.restoran} sala={props.sala} />;
+}
+
+function ReserveTableForm({
   sala,
   json,
   isEditing = false,
@@ -30,20 +60,10 @@ function ReserveTable({
   specialDates,
   openingHours,
   preset,
-  editData
-}: {
-  sala: Sala;
-  json?: Record<string, MojJSON>;
-  isEditing?: boolean;
-  preset?: string;
-  allTables: Sto[];
-  user: User;
-  rezervacije: Rezervacija[];
+  editData,
+}: Omit<ReserveTableProps, "restoran" | "sala"> & {
   restoran: Restoran;
-  isAdmin?: boolean;
-  specialDates: SlobodanDan[];
-  openingHours: OpeningHour[];
-editData?:RezervacijaPopunjena;
+  sala: Sala;
 }) {
   const {
     date,
@@ -204,10 +224,10 @@ const reserveTableJSON = {
     },
     'prezentacija-sale-sala': {
       css: {
-        backgroundColor: 'rgb(249, 250, 251)',
+        backgroundColor: 'var(--restaurant-bg)',
         borderWidth: '1px',
         borderStyle: 'solid',
-        borderColor: 'rgb(229, 231, 235)',
+        borderColor: 'var(--restaurant-border)',
         overflow: 'hidden',
         boxSizing: 'border-box',
         flexShrink: '0',
@@ -232,9 +252,9 @@ const reserveTableJSON = {
         transitionProperty: 'all',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
         transitionDuration: '150ms',
-                      backgroundColor: 'rgb(16, 185, 129)',
+                      backgroundColor: 'var(--status-success-600)',
               color: '#ffffff',
-              boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.3)',
+              boxShadow: '0 0 0 2px color-mix(in srgb, var(--status-success-600) 30%, transparent)',
       },
     },
     'prezentacija-sale-sto-not-reserved': {
@@ -251,8 +271,8 @@ const reserveTableJSON = {
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
         transitionDuration: '150ms',
         transform: 'translate(0, 0) rotate(0) skewX(0) skewY(0) scaleX(1.05) scaleY(1.05)',
-        backgroundColor: 'rgb(229, 231, 235)',
-              color: 'rgb(107, 114, 128)',
+        backgroundColor: 'var(--restaurant-bg-muted)',
+              color: 'var(--restaurant-text-muted)',
               opacity: "0.6",
       },
     },
@@ -262,7 +282,7 @@ const reserveTableJSON = {
         width: '100%',
         borderRadius: '0.75rem',
         borderWidth: '1px',
-        backgroundColor: 'rgb(255,255,255)',
+        backgroundColor: 'var(--restaurant-surface)',
         paddingTop: '0.75rem',
         paddingRight: '0.75rem',
         paddingBottom: '0.75rem',
@@ -274,7 +294,7 @@ const reserveTableJSON = {
     },
     'res-detalji': {
       css: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: 'var(--restaurant-surface)',
         borderRadius: '1rem',
         boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
         paddingTop: '1rem',
@@ -301,7 +321,7 @@ const reserveTableJSON = {
         paddingRight: '0.75rem',
         paddingBottom: '0.75rem',
         paddingLeft: '0.75rem',
-        backgroundColor: '#f3f4f6',
+        backgroundColor: 'var(--restaurant-bg-muted)',
         borderRadius: '0.5rem',
         fontSize: '0.875rem',
       },
@@ -315,7 +335,7 @@ const reserveTableJSON = {
     'vrijeme-label': {
       css: {
         fontSize: '0.875rem',
-        color: '#4b5563',
+        color: 'var(--restaurant-text-muted)',
         marginBottom: '0.5rem',
       },
       text: 'Vrijeme',
@@ -328,8 +348,8 @@ const reserveTableJSON = {
         borderRadius: '0.75rem',
         borderWidth: '1px',
         borderStyle: 'solid',
-        borderColor: '#e5e7eb',
-        backgroundColor: '#f9fafb',
+        borderColor: 'var(--restaurant-border)',
+        backgroundColor: 'var(--restaurant-bg)',
         paddingTop: '2.5rem',
         paddingBottom: '2.5rem',
         textAlign: 'center',
@@ -342,7 +362,7 @@ const reserveTableJSON = {
       css: {
         fontSize: '0.875rem',
         fontWeight: 'bold',
-        color: '#4b5563',
+        color: 'var(--restaurant-text-muted)',
       },
       text: 'Nije dostupno za rezervacije',
     },
@@ -351,7 +371,7 @@ const reserveTableJSON = {
       css: {
         marginTop: '0.25rem',
         fontSize: '0.75rem',
-        color: '#9ca3af',
+        color: 'var(--restaurant-text-muted)',
       },
       text: 'Restoran je zatvoren ovaj dan',
     },
@@ -359,7 +379,7 @@ const reserveTableJSON = {
     'broj-gostiju-label': {
       css: {
         fontSize: '0.875rem',
-        color: '#4b5563',
+        color: 'var(--restaurant-text-muted)',
         marginBottom: '0.5rem',
       },
       text: 'Broj gostiju',
@@ -368,7 +388,7 @@ const reserveTableJSON = {
     'poruka-label': {
       css: {
         fontSize: '0.875rem',
-        color: '#4b5563',
+        color: 'var(--restaurant-text-muted)',
         marginBottom: '0.5rem',
       },
       text: 'Poruka restoranu',
@@ -378,7 +398,7 @@ const reserveTableJSON = {
       css: {
         borderWidth: '1px',
         borderStyle: 'solid',
-        borderColor: '#d1d5db',
+        borderColor: 'var(--restaurant-border)',
         borderRadius: '0.5rem',
         paddingTop: '0.5rem',
         paddingRight: '0.5rem',
@@ -393,8 +413,8 @@ const reserveTableJSON = {
     potvrdi: {
       css: {
         marginTop: '0.5rem',
-        backgroundColor: '#000000',
-        color: '#FFFFFF',
+        backgroundColor: 'var(--restaurant-accent)',
+        color: 'var(--restaurant-accent-contrast)',
         paddingTop: '0.75rem',
         paddingBottom: '0.75rem',
         borderRadius: '0.75rem',

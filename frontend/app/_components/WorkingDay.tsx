@@ -19,18 +19,23 @@ export function WorkingDay({ dan, i }: { dan: OpeningHour; i: number }) {
         </span>
 
         {/* PRAVI TOGGLE ELEMENT */}
-        <div
+        <button
+          type="button"
+          aria-label={`${daysOfWeek2[dan.dayOfWeek as keyof typeof daysOfWeek2]}: ${activeDays[i].isOpen ? "otvoreno" : "zatvoreno"}`}
+          aria-pressed={activeDays[i].isOpen}
           onClick={() => toggleDay(i)}
-          className={`w-12 h-6 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-300 ${
-            activeDays[i].isOpen ? "bg-emerald-500" : "bg-gray-300"
+          className={`flex h-6 w-12 items-center rounded-full p-1 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)] ${
+            activeDays[i].isOpen
+              ? "bg-[var(--restaurant-accent)] hover:bg-[var(--restaurant-accent-hover)]"
+              : "bg-[var(--restaurant-border)] hover:bg-[var(--restaurant-bg-muted)]"
           }`}
         >
           <div
-            className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 ${
+            className={`h-4 w-4 transform rounded-full bg-white shadow-md transition-transform duration-300 ${
               activeDays[i].isOpen ? "translate-x-6" : "translate-x-0"
             }`}
           />
-        </div>
+        </button>
       </div>
 
       {activeDays[i].isOpen ? (
@@ -45,7 +50,7 @@ export function WorkingDay({ dan, i }: { dan: OpeningHour; i: number }) {
               }
               defaultValue={dan.startTime}
               type="time"
-              className="w-full text-sm font-semibold border border-gray-200 rounded-xl py-3 px-4 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none"
+              className="w-full rounded-xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] px-4 py-3 text-sm font-semibold text-[var(--restaurant-text)] outline-none transition focus:border-[var(--restaurant-accent)] focus:ring-2 focus:ring-[var(--restaurant-accent)]/20"
             />
           </div>
           <div className="relative">
@@ -58,7 +63,7 @@ export function WorkingDay({ dan, i }: { dan: OpeningHour; i: number }) {
               }
               defaultValue={dan.endTime}
               type="time"
-              className="w-full text-sm font-semibold border border-gray-200 rounded-xl py-3 px-4 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none"
+              className="w-full rounded-xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] px-4 py-3 text-sm font-semibold text-[var(--restaurant-text)] outline-none transition focus:border-[var(--restaurant-accent)] focus:ring-2 focus:ring-[var(--restaurant-accent)]/20"
             />
           </div>
         </div>

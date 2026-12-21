@@ -35,7 +35,18 @@ async function Page({
 
   const openingHours = await getOpeningHours(restoran.restoranId);
   return (
-    <main className="flex-1 p-5 max-w-xl mx-auto w-full pb-24 text-gray-800">
+    <main className="mx-auto w-full max-w-3xl px-4 py-6 pb-16 text-[var(--restaurant-text)] sm:px-6 sm:py-8">
+      <header className="mb-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--restaurant-secondary)]">
+          Raspored
+        </p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">
+          Radno vrijeme
+        </h1>
+        <p className="mt-2 text-sm text-[var(--restaurant-text-muted)]">
+          Postavite redovno radno vrijeme i izuzetke za praznike.
+        </p>
+      </header>
       {/* Sekcija za specifične datume */}
       <SpecialDatesList specialDates={specialDates} />
 

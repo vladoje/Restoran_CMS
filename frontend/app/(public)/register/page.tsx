@@ -30,7 +30,7 @@ function Page() {
   }, [error]);
   const router = useRouter();
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-slate-50 to-slate-100 text-slate-800 px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--restaurant-bg)] text-[var(--restaurant-text)] px-4 py-12">
       <div className="w-full max-w-md space-y-8">
         {/* Naslovni dio */}
         <div className="flex flex-col items-center">

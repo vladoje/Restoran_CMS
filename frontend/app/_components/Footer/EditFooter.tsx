@@ -1,5 +1,5 @@
 "use client"
-import Image from 'next/image';
+import SiteLogoImage from '@/app/_components/SiteLogoImage';
 
 
 import { Foooter, Linkk, Sajt } from '@/app/_lib/Interfaces';
@@ -10,13 +10,31 @@ function EditFooter({ site,footer ,links}: { site:Sajt;footer:Foooter,links:Link
 const json=useClientJSON().json;
  
   return (
-    <footer id="footer" style={json['footer'].css || {}}>
+    <footer
+      id="footer"
+      style={{
+        backgroundColor: 'var(--restaurant-footer)',
+        color: 'var(--restaurant-footer-text)',
+        ...json['footer'].css,
+      }}
+    >
       <div style={json['footer-body'].css || {}}>
         {/* LOGO + TEXT */}
         <div id="footer-body-logo" style={json['footer-body-logo'].css || {}}>
           {footer.hasLogo && (
             <div id="footer-body-logo-image" style={json['footer-body-logo-image'].css || {}}>
-              <Image src={site.logoUrl} alt="logo" width={32} height={32} />
+              <SiteLogoImage
+                src={site.logoUrl}
+                alt=""
+                width={32}
+                height={32}
+                className="h-8 w-8 object-contain"
+                fallbackClassName="h-8 w-8 text-sm"
+                fallbackText={
+                  json['footer-body-logo-image-text']?.text?.trim().charAt(0) ||
+                  'R'
+                }
+              />
               <span
                 id="footer-body-logo-image-text"
                 style={json['footer-body-logo-image-text'].css || {}}

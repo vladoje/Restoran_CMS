@@ -111,13 +111,15 @@ function Switch({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="sr-only"
+        className="peer sr-only"
       />
 
       <span
         className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
-          checked ? "bg-green-600" : "bg-gray-300"
-        }`}
+          checked
+            ? "bg-[var(--restaurant-accent)] hover:bg-[var(--restaurant-accent-hover)]"
+            : "bg-[var(--restaurant-border)] hover:bg-[var(--restaurant-bg-muted)]"
+        } peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--restaurant-accent)] peer-focus-visible:ring-offset-2`}
       >
         <span
           className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${

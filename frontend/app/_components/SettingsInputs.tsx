@@ -17,7 +17,7 @@ function SettingsInputs({ restoran }: { restoran: Restoran }) {
 
   return (
     <form
-      className="max-w-3xl mx-auto bg-white rounded-2xl shadow-md p-6 space-y-6"
+      className="mx-auto w-full max-w-4xl space-y-7 rounded-3xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 shadow-sm sm:p-8"
       onSubmit={async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
@@ -31,58 +31,75 @@ function SettingsInputs({ restoran }: { restoran: Restoran }) {
         }
       }}
     >
-      <h2 className="text-2xl font-semibold text-gray-800">
-        Podešavanja restorana
-      </h2>
-
-      <div className="grid gap-4">
-        <Input
-          label="Naziv restorana"
-          value={name}
-          // defaultValue={name}
-          setValue={setName}
-        />
-
-        <Input
-          label="Adresa restorana"
-          value={address}
-          // defaultValue={address}
-          setValue={setAddress}
-        />
-
-        <Input
-          label="Broj telefona"
-          value={phone}
-          // defaultValue={phone}
-          setValue={setPhone}
-        />
-
-        <InputNumber
-          label="Razmak između rezervacija (min)"
-          value={buffer}
-          // defaultValue={buffer}
-          setValue={setBuffer}
-        />
-
-        <Input
-          label="Slug (URL ime restorana)"
-          value={slug}
-          // defaultValue={slug}
-          setValue={setSlug}
-        />
-
-        <p className="text-sm text-gray-500 -mt-2">
-          Koristi se u linku:{" "}
-          <span className="font-medium">/ime-restorana</span>
+      <header className="border-b border-[var(--restaurant-border)] pb-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--restaurant-secondary)]">
+          Informacije i rezervacije
         </p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--restaurant-text)]">
+          Podešavanja restorana
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--restaurant-text-muted)]">
+          Uredite kontaktne podatke i osnovna pravila za rezervacije.
+        </p>
+      </header>
 
-        <InputNumber
-          label="Trajanje rezervacije (min)"
-          value={trajanjeRezervacije}
-          // defaultValue={trajanjeRezervacije}
-          setValue={setTrajanjeRezervacije}
-        />
-      </div>
+      <fieldset className="space-y-5">
+        <legend className="mb-1 text-lg font-semibold text-[var(--restaurant-text)]">
+          Osnovni podaci
+        </legend>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Input
+            label="Naziv restorana"
+            value={name}
+            setValue={setName}
+          />
+          <Input
+            label="Broj telefona"
+            value={phone}
+            setValue={setPhone}
+          />
+          <div className="md:col-span-2">
+            <Input
+              label="Adresa restorana"
+              value={address}
+              setValue={setAddress}
+            />
+          </div>
+          <div className="md:col-span-2">
+            <Input
+              label="Slug (URL ime restorana)"
+              value={slug}
+              setValue={setSlug}
+              placeholder="ime-restorana"
+            />
+            <p className="mt-2 text-sm text-[var(--restaurant-text-muted)]">
+              Koristi se u linku vaše stranice, na primjer{" "}
+              <span className="font-medium text-[var(--restaurant-text)]">
+                /ime-restorana
+              </span>
+              .
+            </p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset className="space-y-5 border-t border-[var(--restaurant-border)] pt-6">
+        <legend className="mb-1 text-lg font-semibold text-[var(--restaurant-text)]">
+          Pravila rezervacija
+        </legend>
+        <div className="grid gap-5 md:grid-cols-2">
+          <InputNumber
+            label="Razmak između rezervacija (min)"
+            value={buffer}
+            setValue={setBuffer}
+          />
+          <InputNumber
+            label="Trajanje rezervacije (min)"
+            value={trajanjeRezervacije}
+            setValue={setTrajanjeRezervacije}
+          />
+        </div>
+      </fieldset>
 
       {/* hidden inputs */}
       <input type="hidden" value={restoran.restoranId} name="restoranId" />
@@ -123,8 +140,7 @@ function SettingsInputs({ restoran }: { restoran: Restoran }) {
       />
 
       <button
-        className="w-full bg-black text-white py-3 rounded-xl font-medium
-                   hover:bg-gray-800 transition active:scale-[0.99]"
+        className="w-full rounded-xl bg-[var(--restaurant-accent)] py-3 font-semibold text-[var(--restaurant-accent-contrast)] transition hover:bg-[var(--restaurant-accent-hover)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]"
       >
         Sačuvaj promjene
       </button>

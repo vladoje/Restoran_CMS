@@ -11,12 +11,22 @@ import { useMemo } from "react";
 
 export function useDisableTime(
   rezervacije: Rezervacija[],
-  restoran: Restoran,
+  restoran: Restoran | null,
   date: string | null,
   tableId: number | null,
   editData?:RezervacijaPopunjena
 ) {
+  const buffer = restoran?.buffer;
+  const reservationDuration = restoran?.trajanjeRezervacije;
+
   return useMemo(() => {
+    if (buffer === undefined || reservationDuration === undefined) {
+      console.error(
+        "useDisableTime cannot calculate reservation conflicts without restaurant settings.",
+      );
+      return [];
+    }
+
     return rezervacije
     .filter((rez) =>editData?rez.tableId !== editData.tableId:true)
       .filter((rez) => rez.tableId === tableId)//prodji kroz rezervacije i ako je rezervacija nije za ovaj sto izbaci je
@@ -29,8 +39,8 @@ export function useDisableTime(
 
         let startMinutes =
           localDate.getMinutes() -
-          restoran.buffer -
-          restoran.trajanjeRezervacije;
+          buffer -
+          reservationDuration;
         let startHours = localDate.getHours();
         while (startMinutes < 0) {
           startMinutes += 60;
@@ -39,8 +49,8 @@ export function useDisableTime(
 
         let endMinutes =
           localDate.getMinutes() +
-          restoran.buffer +
-          restoran.trajanjeRezervacije;
+          buffer +
+          reservationDuration;
         let endHours = localDate.getHours();
         while (endMinutes >= 60) {
           endMinutes -= 60;
@@ -60,8 +70,8 @@ export function useDisableTime(
     rezervacije,
     tableId,
     date,
-    restoran.buffer,
-    restoran.trajanjeRezervacije,
+    buffer,
+    reservationDuration,
     editData
   ]);
 }

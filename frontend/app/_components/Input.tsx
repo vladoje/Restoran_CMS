@@ -1,4 +1,6 @@
-import { Dispatch, SetStateAction, ReactNode } from "react";
+"use client";
+
+import { Dispatch, SetStateAction, ReactNode, useId } from "react";
 
 import { MojJSON } from '@/app/_lib/Interfaces';
 const adminJSON = {
@@ -19,7 +21,7 @@ letterSpacing: "0.025em",
       width: "100%",
       borderRadius: "1rem",
 borderWidth: "2px",
-borderColor: "rgb(226,232,240)",
+borderColor: "var(--restaurant-border)",
 paddingLeft: "1.25rem",
 paddingRight: "1.25rem",
 paddingTop: "0.875rem",
@@ -32,10 +34,8 @@ outlineOffset: "2px",
 transitionProperty: "all",
 transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
 transitionDuration: "150ms",
-color: "rgb(148,163,184)",
-
-backgroundColor: "rgb(241,245,249)",
-opacity: "0.6",
+color: "var(--restaurant-text)",
+backgroundColor: "var(--restaurant-surface)",
     },
   },
 };
@@ -70,26 +70,25 @@ function Input({
   
 }) {
   const json = clientJSON || adminJSON;
+  const inputId = useId();
   
   return (
     <div>
       {label && (
-        <label id="input-label" style={json['input-label'].css || {}}>
+        <label htmlFor={inputId} style={json['input-label'].css || {}}>
           {label}
         </label>
       )}
 
       <input
-        id="input"
+        id={inputId}
 
         name={name}
         type={type}
-        style={{
-          ...json.input.css,
-          ...(disabled ? { caretColor: 'transparent' } : {}),
-        }}
-        value={value ?? ''}
-        defaultValue={defaultValue}
+        style={json.input.css || {}}
+        className={clientJSON ? "restaurant-form-input" : "admin-form-input"}
+        disabled={disabled}
+        value={value ?? defaultValue ?? ''}
         placeholder={placeholder}
         onChange={(e) => !disabled && setValue?.(e.target.value)}
       />
@@ -104,21 +103,24 @@ export function InputNumber({
   clientJSON,
   defaultValue,
   setValue,
+  disabled,
   
 }: {
   label?: ReactNode;
   value?: number;
   defaultValue?: number;
+  disabled?: boolean;
   clientJSON?: Record<string, MojJSON>;
   setValue?: Dispatch<SetStateAction<number>>;
   
 }) {
   const json = clientJSON || adminJSON;
+  const inputId = useId();
     return (
     <div>
       {label && (
         <label
-          id="input-label"
+          htmlFor={inputId}
           style={json["input-label"].css||{}}
         >
           {label}
@@ -126,12 +128,14 @@ export function InputNumber({
       )}
 
       <input
-        id="input"
+        id={inputId}
         type="number"
         style={json.input.css||{}}
-        value={value ?? ""}
-        defaultValue={defaultValue}
+        className={clientJSON ? "restaurant-form-input" : "admin-form-input"}
+        disabled={disabled}
+        value={value ?? defaultValue ?? ""}
         onChange={(e) => {
+          if (disabled) return;
           const val = e.target.value;
 
           if (val === "") {

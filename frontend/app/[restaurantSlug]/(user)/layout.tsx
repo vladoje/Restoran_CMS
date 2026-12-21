@@ -1,5 +1,7 @@
 export const instant=false;
-import createGlobalStylesObject from "@/app/_lib/CMS/createGlobalStylesObject";
+import createGlobalStylesObject, {
+  getGlobalColorValue,
+} from "@/app/_lib/CMS/createGlobalStylesObject";
 import Footer from "../../_components/Footer/Footer";
 import Header from "../../_components/Header/Header";
 import { getDefaultGlobalStyles } from "./_json";
@@ -24,7 +26,11 @@ export default async function Layout({
 
   return (
     <div
-      className={`min-h-screen text-${globalStyles.text} flex flex-col bg-${globalStyles.bg}`}
+      className="min-h-screen flex flex-col"
+      style={{
+        backgroundColor: getGlobalColorValue(globalStyles.bg),
+        color: getGlobalColorValue(globalStyles.text),
+      }}
     >
       <Header slug={restaurantSlug} />
 

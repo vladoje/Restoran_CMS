@@ -1,7 +1,6 @@
 'use client';
 
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
-import { parseColor } from '@heroui/react';
 
 import { useClientJSON } from '@/app/_context/CMSContext/clientJSONStore';
 import {
@@ -11,6 +10,7 @@ import {
   getPoravnanje,
   stateToCSSObject,
 } from './helpers';
+import { parseStoredColor } from './colorUtils';
 import { useSelectMode } from '@/app/_context/CMSContext/selectElementStore';
 
 /**
@@ -73,12 +73,12 @@ export function useSidebarState(selectedElementId: string) {
     dirty,
   );
   const [textColor, setTextColor] = useDirtyState(
-    parseColor(element?.css?.color ?? defaultStyleState.textColor),
+    parseStoredColor(element?.css?.color ?? defaultStyleState.textColor),
     'textColor',
     dirty,
   );
   const [backgroundColor, setBackgroundColor] = useDirtyState(
-    parseColor(element?.css?.backgroundColor ?? defaultStyleState.backgroundColor),
+    parseStoredColor(element?.css?.backgroundColor ?? defaultStyleState.backgroundColor),
     'backgroundColor',
     dirty,
   );
@@ -111,7 +111,7 @@ export function useSidebarState(selectedElementId: string) {
     dirty,
   );
   const [borderColor, setBorderColor] = useDirtyState(
-    parseColor(element?.css?.borderColor ?? defaultStyleState.borderColor),
+    parseStoredColor(element?.css?.borderColor ?? defaultStyleState.borderColor),
     'borderColor',
     dirty,
   );
@@ -180,7 +180,7 @@ export function useSidebarState(selectedElementId: string) {
     dirty,
   );
   const [shadowColor, setShadowColor] = useDirtyState(
-    parseColor(savedShadow.shadowColor),
+    parseStoredColor(savedShadow.shadowColor),
     'shadowColor',
     dirty,
   );

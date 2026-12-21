@@ -1,10 +1,199 @@
 @import "tailwindcss";
 @import "@mantine/core/styles.css";
 @import "@mantine/dates/styles.css";
-@import "@heroui/styles"; 
+@import "@heroui/styles";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --restaurant-bg: #f8f5f0;
+  --restaurant-bg-muted: #f0e9df;
+  --restaurant-surface: #fffdf9;
+  --restaurant-surface-raised: #ffffff;
+  --restaurant-text: #2d211b;
+  --restaurant-text-muted: #716155;
+  --restaurant-accent: #7b2937;
+  --restaurant-accent-hover: #63202c;
+  --restaurant-accent-soft: #f2e5e5;
+  --restaurant-accent-contrast: #fffaf5;
+  --restaurant-secondary: #a47c48;
+  --restaurant-border: #e2d7ca;
+  --restaurant-footer: #30231f;
+  --restaurant-footer-text: #f8f2e9;
+
+  --status-success-50: #f3f5ef;
+  --status-success-100: #e8ecdf;
+  --status-success-200: #d2dac2;
+  --status-success-300: #b8c59d;
+  --status-success-400: #95a574;
+  --status-success-500: #73864f;
+  --status-success-600: #5a6d3e;
+  --status-success-700: #485633;
+  --status-success-800: #39442a;
+  --status-success-900: #2b3421;
+  --status-success-950: #1d2418;
+
+  --status-danger-50: #f8eeee;
+  --status-danger-100: #f2e1e2;
+  --status-danger-200: #e6c6c9;
+  --status-danger-300: #d7a4aa;
+  --status-danger-400: #c27e88;
+  --status-danger-500: #a95864;
+  --status-danger-600: #7b2937;
+  --status-danger-700: #63202c;
+  --status-danger-800: #4f1d27;
+  --status-danger-900: #401820;
+  --status-danger-950: #321218;
+
+  --background: var(--restaurant-bg);
+  --foreground: var(--restaurant-text);
+
+  --color-white: var(--restaurant-surface);
+  --color-black: var(--restaurant-text);
+
+  --color-gray-50: var(--restaurant-bg);
+  --color-gray-100: var(--restaurant-bg-muted);
+  --color-gray-200: var(--restaurant-border);
+  --color-gray-300: #d3c4b5;
+  --color-gray-400: #b19d8b;
+  --color-gray-500: #8d7969;
+  --color-gray-600: var(--restaurant-text-muted);
+  --color-gray-700: #58483e;
+  --color-gray-800: #403128;
+  --color-gray-900: var(--restaurant-text);
+  --color-gray-950: #1c1410;
+
+  --color-slate-50: var(--restaurant-bg);
+  --color-slate-100: var(--restaurant-bg-muted);
+  --color-slate-200: var(--restaurant-border);
+  --color-slate-300: #d3c4b5;
+  --color-slate-400: #b19d8b;
+  --color-slate-500: #8d7969;
+  --color-slate-600: var(--restaurant-text-muted);
+  --color-slate-700: #58483e;
+  --color-slate-800: #403128;
+  --color-slate-900: var(--restaurant-text);
+  --color-slate-950: #1c1410;
+
+  --color-stone-50: var(--restaurant-bg);
+  --color-stone-100: var(--restaurant-bg-muted);
+  --color-stone-200: var(--restaurant-border);
+  --color-stone-300: #d3c4b5;
+  --color-stone-400: #b19d8b;
+  --color-stone-500: #8d7969;
+  --color-stone-600: var(--restaurant-text-muted);
+  --color-stone-700: #58483e;
+  --color-stone-800: #403128;
+  --color-stone-900: var(--restaurant-text);
+  --color-stone-950: #1c1410;
+
+  --color-neutral-50: var(--restaurant-bg);
+  --color-neutral-100: var(--restaurant-bg-muted);
+  --color-neutral-200: var(--restaurant-border);
+  --color-neutral-300: #d3c4b5;
+  --color-neutral-400: #b19d8b;
+  --color-neutral-500: #8d7969;
+  --color-neutral-600: var(--restaurant-text-muted);
+  --color-neutral-700: #58483e;
+  --color-neutral-800: #403128;
+  --color-neutral-900: var(--restaurant-text);
+  --color-neutral-950: #1c1410;
+
+  --color-zinc-50: var(--restaurant-bg);
+  --color-zinc-100: var(--restaurant-bg-muted);
+  --color-zinc-200: var(--restaurant-border);
+  --color-zinc-300: #d3c4b5;
+  --color-zinc-400: #b19d8b;
+  --color-zinc-500: #8d7969;
+  --color-zinc-600: var(--restaurant-text-muted);
+  --color-zinc-700: #58483e;
+  --color-zinc-800: #403128;
+  --color-zinc-900: var(--restaurant-text);
+  --color-zinc-950: #1c1410;
+
+  --color-blue-50: #f8eeee;
+  --color-blue-100: #f1e0e1;
+  --color-blue-200: #e6c6c9;
+  --color-blue-300: #d7a4aa;
+  --color-blue-400: #c27e88;
+  --color-blue-500: #a95864;
+  --color-blue-600: var(--restaurant-accent);
+  --color-blue-700: var(--restaurant-accent-hover);
+  --color-blue-800: #4f1d27;
+  --color-blue-900: #401820;
+  --color-blue-950: #321218;
+
+  --color-indigo-50: var(--color-blue-50);
+  --color-indigo-100: var(--color-blue-100);
+  --color-indigo-200: var(--color-blue-200);
+  --color-indigo-300: var(--color-blue-300);
+  --color-indigo-400: var(--color-blue-400);
+  --color-indigo-500: var(--color-blue-500);
+  --color-indigo-600: var(--color-blue-600);
+  --color-indigo-700: var(--color-blue-700);
+  --color-indigo-800: var(--color-blue-800);
+  --color-indigo-900: var(--color-blue-900);
+  --color-indigo-950: var(--color-blue-950);
+
+  --color-pink-50: var(--color-blue-50);
+  --color-pink-100: var(--color-blue-100);
+  --color-pink-200: var(--color-blue-200);
+  --color-pink-300: var(--color-blue-300);
+  --color-pink-400: var(--color-blue-400);
+  --color-pink-500: var(--color-blue-500);
+  --color-pink-600: var(--color-blue-600);
+  --color-pink-700: var(--color-blue-700);
+  --color-pink-800: var(--color-blue-800);
+  --color-pink-900: var(--color-blue-900);
+  --color-pink-950: var(--color-blue-950);
+
+  --color-rose-50: var(--color-blue-50);
+  --color-rose-100: var(--color-blue-100);
+  --color-rose-200: var(--color-blue-200);
+  --color-rose-300: var(--color-blue-300);
+  --color-rose-400: var(--color-blue-400);
+  --color-rose-500: var(--color-blue-500);
+  --color-rose-600: var(--color-blue-600);
+  --color-rose-700: var(--color-blue-700);
+  --color-rose-800: var(--color-blue-800);
+  --color-rose-900: var(--color-blue-900);
+  --color-rose-950: var(--color-blue-950);
+
+  --color-green-50: var(--status-success-50);
+  --color-green-100: var(--status-success-100);
+  --color-green-200: var(--status-success-200);
+  --color-green-300: var(--status-success-300);
+  --color-green-400: var(--status-success-400);
+  --color-green-500: var(--status-success-500);
+  --color-green-600: var(--status-success-600);
+  --color-green-700: var(--status-success-700);
+  --color-green-800: var(--status-success-800);
+  --color-green-900: var(--status-success-900);
+  --color-green-950: var(--status-success-950);
+
+  --color-emerald-50: var(--status-success-50);
+  --color-emerald-100: var(--status-success-100);
+  --color-emerald-200: var(--status-success-200);
+  --color-emerald-300: var(--status-success-300);
+  --color-emerald-400: var(--status-success-400);
+  --color-emerald-500: var(--status-success-500);
+  --color-emerald-600: var(--status-success-600);
+  --color-emerald-700: var(--status-success-700);
+  --color-emerald-800: var(--status-success-800);
+  --color-emerald-900: var(--status-success-900);
+  --color-emerald-950: var(--status-success-950);
+
+  --color-red-50: var(--status-danger-50);
+  --color-red-100: var(--status-danger-100);
+  --color-red-200: var(--status-danger-200);
+  --color-red-300: var(--status-danger-300);
+  --color-red-400: var(--status-danger-400);
+  --color-red-500: var(--status-danger-500);
+  --color-red-600: var(--status-danger-600);
+  --color-red-700: var(--status-danger-700);
+  --color-red-800: var(--status-danger-800);
+  --color-red-900: var(--status-danger-900);
+  --color-red-950: var(--status-danger-950);
 }
 
 @theme inline {
@@ -14,15 +203,107 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:where(input, select, textarea, button, a):focus-visible {
+  outline-color: var(--restaurant-accent);
+}
+
+.admin-form-input {
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.admin-form-input::placeholder {
+  color: var(--restaurant-text-muted);
+  opacity: 1;
+}
+
+.admin-form-input:not(:disabled):hover {
+  border-color: var(--restaurant-secondary) !important;
+}
+
+.admin-form-input:focus-visible {
+  border-color: var(--restaurant-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--restaurant-accent) 18%, transparent);
+}
+
+.admin-form-input:disabled {
+  cursor: not-allowed;
+  border-color: var(--restaurant-border) !important;
+  background-color: var(--restaurant-bg-muted) !important;
+  color: var(--restaurant-text-muted) !important;
+  opacity: 1;
+}
+
+.restaurant-form-input {
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.restaurant-form-input::placeholder {
+  color: var(--restaurant-text-muted);
+  opacity: 1;
+}
+
+.restaurant-form-input:not(:disabled):hover {
+  border-color: var(--restaurant-secondary) !important;
+}
+
+.restaurant-form-input:focus-visible {
+  border-color: var(--restaurant-accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--restaurant-accent) 18%, transparent);
+}
+
+.restaurant-form-input:disabled {
+  cursor: not-allowed;
+  border-color: var(--restaurant-border) !important;
+  background-color: var(--restaurant-bg-muted) !important;
+  color: var(--restaurant-text-muted) !important;
+  opacity: 1;
+}
+
+:where(
+    #homepage-rezervacije-otkazi,
+    #reservationList-res-otkazi,
+    #homepage-rezervacije-modal-potvrdi,
+    #profile-actions-obrisi-button
+  ) {
+  transition: filter 150ms ease, box-shadow 150ms ease;
+}
+
+:where(
+    #homepage-rezervacije-otkazi,
+    #reservationList-res-otkazi,
+    #homepage-rezervacije-modal-potvrdi,
+    #profile-actions-obrisi-button
+  ):hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+:where(
+    #homepage-rezervacije-otkazi,
+    #reservationList-res-otkazi,
+    #homepage-rezervacije-modal-potvrdi,
+    #profile-actions-obrisi-button
+  ):active:not(:disabled) {
+  filter: brightness(0.84);
+}
+
+:where(
+    #homepage-rezervacije-otkazi,
+    #reservationList-res-otkazi,
+    #homepage-rezervacije-modal-potvrdi,
+    #profile-actions-obrisi-button
+  ):focus-visible {
+  outline: 2px solid var(--status-danger-600);
+  outline-offset: 2px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }

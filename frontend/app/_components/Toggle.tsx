@@ -13,20 +13,25 @@ export function Toggle({
           {state ? "Salon radi po planu" : "Salon je zatvoren cijeli dan"}
         </p>
       </div>
-      <div
+      <button
+        type="button"
+        aria-label={state ? "Označi salon kao zatvoren" : "Označi salon kao otvoren"}
+        aria-pressed={state}
         onClick={() => {
           setState((s) => !s);
         }}
-        className={`w-14 h-7 flex items-center rounded-full p-1 cursor-pointer transition-all duration-300 ${
-          state ? "bg-emerald-500 shadow-inner" : "bg-gray-300"
+        className={`flex h-7 w-14 items-center rounded-full p-1 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)] ${
+          state
+            ? "bg-[var(--restaurant-accent)] shadow-inner hover:bg-[var(--restaurant-accent-hover)]"
+            : "bg-[var(--restaurant-border)] hover:bg-[var(--restaurant-bg-muted)]"
         }`}
       >
         <div
-          className={`bg-white w-5 h-5 rounded-full shadow-lg transform transition-transform duration-300 ${
+          className={`h-5 w-5 transform rounded-full bg-white shadow-lg transition-transform duration-300 ${
             state ? "translate-x-7" : "translate-x-0"
           }`}
         />
-      </div>
+      </button>
     </div>
   );
 }

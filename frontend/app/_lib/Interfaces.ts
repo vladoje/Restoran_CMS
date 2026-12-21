@@ -75,7 +75,7 @@ export interface Sajt {
   textColor: string;
   backgroundColor: string;
   jsonCSS: Record<string, MojJSON>;
-  logoUrl: string;
+  logoUrl?: string | null;
 }
 export interface Headerr {
   headerId: number;

@@ -184,16 +184,16 @@ const selectBrojGostijuJSON :Record<string, tip> = {
       width: '100%',
       borderRadius: '0.75rem',
       borderWidth: '1px',
-      backgroundColor: 'rgb(255,255,255)',
+      backgroundColor: 'var(--restaurant-surface)',
       padding: '0.75rem',
       outline: '2px solid transparent',
       outlineOffset: '2px',
-      boxShadow: '0 0 0 0px #fff,   0 0 0 calc(2px + 0px) rgb(59,130,246,0.5), 0 0 #0000',
+      boxShadow: '0 0 0 0px #fff, 0 0 0 calc(2px + 0px) rgba(123,41,55,0.35), 0 0 #0000',
     },
   },
   'res-detalji': {
     css: {
-      backgroundColor: 'white',
+      backgroundColor: 'var(--restaurant-surface)',
       borderRadius: '1rem',
       boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
       padding: '1rem',
@@ -214,7 +214,7 @@ const selectBrojGostijuJSON :Record<string, tip> = {
   'izabrani-sto': {
     css: {
       padding: '0.75rem',
-      backgroundColor: '#f3f4f6',
+      backgroundColor: 'var(--restaurant-bg-muted)',
       borderRadius: '0.5rem',
       fontSize: '0.875rem',
     },
@@ -228,7 +228,7 @@ const selectBrojGostijuJSON :Record<string, tip> = {
   'vrijeme-label': {
     css: {
       fontSize: '0.875rem',
-      color: '#4b5563',
+      color: 'var(--restaurant-text-muted)',
       marginBottom: '0.5rem',
     },
     text: 'Vrijeme',
@@ -239,8 +239,8 @@ const selectBrojGostijuJSON :Record<string, tip> = {
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: '0.75rem',
-      border: '1px solid #e5e7eb',
-      backgroundColor: '#f9fafb',
+      border: '1px solid var(--restaurant-border)',
+      backgroundColor: 'var(--restaurant-bg)',
       paddingTop: '2.5rem',
       paddingBottom: '2.5rem',
       textAlign: 'center',
@@ -253,7 +253,7 @@ const selectBrojGostijuJSON :Record<string, tip> = {
     css: {
       fontSize: '0.875rem',
       fontWeight: '500',
-      color: '#4b5563',
+      color: 'var(--restaurant-text-muted)',
     },
     text: 'Nije dostupno za rezervacije',
   },
@@ -262,7 +262,7 @@ const selectBrojGostijuJSON :Record<string, tip> = {
     css: {
       marginTop: '0.25rem',
       fontSize: '0.75rem',
-      color: '#9ca3af',
+      color: 'var(--restaurant-text-muted)',
     },
     text: 'Restoran je zatvoren ovaj dan',
   },
@@ -270,7 +270,7 @@ const selectBrojGostijuJSON :Record<string, tip> = {
   'broj-gostiju-label': {
     css: {
       fontSize: '0.875rem',
-      color: '#4b5563',
+      color: 'var(--restaurant-text-muted)',
       marginBottom: '0.5rem',
     },
     text: 'Broj gostiju',
@@ -279,7 +279,7 @@ const selectBrojGostijuJSON :Record<string, tip> = {
   'poruka-label': {
     css: {
       fontSize: '0.875rem',
-      color: '#4b5563',
+      color: 'var(--restaurant-text-muted)',
       marginBottom: '0.5rem',
     },
     text: 'Poruka restoranu',
@@ -287,7 +287,7 @@ const selectBrojGostijuJSON :Record<string, tip> = {
 
   'poruka-text': {
     css: {
-      border: '1px solid #d1d5db',
+      border: '1px solid var(--restaurant-border)',
       borderRadius: '0.5rem',
       padding: '0.5rem',
     },
@@ -297,8 +297,8 @@ const selectBrojGostijuJSON :Record<string, tip> = {
   potvrdi: {
     css: {
       marginTop: '0.5rem',
-      backgroundColor: 'black',
-      color: 'white',
+      backgroundColor: 'var(--restaurant-accent)',
+      color: 'var(--restaurant-accent-contrast)',
       paddingTop: '0.75rem',
       paddingBottom: '0.75rem',
       borderRadius: '0.75rem',

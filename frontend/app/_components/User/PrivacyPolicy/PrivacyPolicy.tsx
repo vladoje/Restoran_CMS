@@ -32,13 +32,28 @@ export async function PrivacyPolicy({
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
 
   return (
-    <div style={json['privacy']?.css || {}}>
-      {/* HEADER */}
-      <PrivacyHeader restaurantName={restoran.name} json={json} isEditing={isEditing} />
+    <div className="bg-[var(--restaurant-bg)] px-4 py-8 sm:py-12">
+      <main
+        id="privacy"
+        className="mx-auto flex w-full flex-col"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "1.5rem",
+          ...json["privacy"]?.css,
+        }}
+      >
+        <PrivacyHeader restaurantName={restoran.name} json={json} isEditing={isEditing} />
 
-      {/* SADRŽAJ DOKUMENTA */}
-      <div style={json['privacy-body']?.css || {}}>
-        {/* Sekcija 1 */}
+        <div
+          id="privacy-body"
+          className="grid"
+          style={{
+            display: "grid",
+            gap: "1rem",
+            ...json["privacy-body"]?.css,
+          }}
+        >
         <PrivacySection
           title={json['privacy-body-section-header-naslov']?.text}
           bodyText={json['privacy-body-section-body']?.text}
@@ -62,12 +77,17 @@ export async function PrivacyPolicy({
           isEditing={isEditing}
         />
 
-        {/* INFO BOX / KONTAKT */}
         <PrivacyContactInfo restaurantEmail={restoran.email} json={json} isEditing={isEditing} />
-      </div>
+        </div>
 
-      {/* FOOTER */}
-      <p id="privacy-footer" style={json['privacy-footer']?.css || {}}>{json['privacy-footer']?.text}</p>
+        <p
+          id="privacy-footer"
+          className="rounded-xl border-l-2 border-[var(--restaurant-secondary)] bg-[var(--restaurant-bg-muted)] px-4 py-4 text-sm leading-6 text-[var(--restaurant-text-muted)]"
+          style={json["privacy-footer"]?.css || {}}
+        >
+          {json["privacy-footer"]?.text}
+        </p>
+      </main>
     </div>
   );
 }

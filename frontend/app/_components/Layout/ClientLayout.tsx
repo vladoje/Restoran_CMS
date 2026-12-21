@@ -184,7 +184,7 @@ export default function ClientLayout({
       <button
         type="submit"
         disabled={isPending}
-        className="ml-6 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold  hover:bg-blue-700 active:scale-[0.97] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="ml-6 rounded-xl bg-[var(--restaurant-accent)] px-5 py-2.5 font-semibold text-[var(--restaurant-accent-contrast)] transition-all duration-150 hover:bg-[var(--restaurant-accent-hover)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         Sacuvaj promjene u izgledu sale
       </button>
@@ -196,7 +196,7 @@ export default function ClientLayout({
       >
         <div className="p-8">
           <div
-            className="mx-auto overscroll-none relative border border-gray-200 rounded-xl bg-gray-100  "
+            className="relative mx-auto overscroll-none rounded-xl border border-[var(--restaurant-border)] bg-[var(--restaurant-bg)]"
             style={{
               width: width * scale,
               height: height * scale,
@@ -236,9 +236,9 @@ export default function ClientLayout({
             </button>
           </div>
         </div>
-        <div onDoubleClick={() => console.log("a")}>
+        <div>
           <div
-            className="mx-auto p-1  relative border border-gray-200 rounded-xl bg-gray-100  "
+            className="relative mx-auto rounded-xl border border-[var(--restaurant-border)] bg-[var(--restaurant-bg)] p-1"
             style={{
               width: canvasSizeX + 8,
               height: scale * 20 + 8,

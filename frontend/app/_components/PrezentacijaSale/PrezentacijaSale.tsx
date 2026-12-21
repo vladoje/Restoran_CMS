@@ -123,8 +123,8 @@ export interface tip {
 const prezentacijaSaleJSON: Record<string, tip> = {
   'prezentacija-sale-sala': {
     css: {
-      backgroundColor: 'rgb(249, 250, 251)',
-      border: '1px solid rgb(229, 231, 235)',
+      backgroundColor: 'var(--restaurant-bg)',
+      border: '1px solid var(--restaurant-border)',
       overflow: 'hidden',
       boxSizing: 'border-box',
       flexShrink: '0',
@@ -134,21 +134,21 @@ const prezentacijaSaleJSON: Record<string, tip> = {
       marginRight: 'auto',
       borderRadius: '0.75rem',
       borderWidth: '1px',
-      borderColor: 'rgb(229,231,235)',
+      borderColor: 'var(--restaurant-border)',
     },
   },
   'prezentacija-sale-sto-reserved': {
     text: 'Sto {tableNumber} ({capacity} mesta)',
     css: {
-      backgroundColor: 'rgb(16, 185, 129)',
+      backgroundColor: 'var(--status-success-600)',
       color: '#ffffff',
       fontWeight: '600',
     },
   },
   'prezentacija-sale-sto-not-reserved': {
     css: {
-      backgroundColor: 'rgb(229, 231, 235)',
-      color: 'rgb(107, 114, 128)',
+      backgroundColor: 'var(--restaurant-bg-muted)',
+      color: 'var(--restaurant-text-muted)',
     },
   },
 };

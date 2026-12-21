@@ -47,7 +47,7 @@ export async function adminRegisterAPI({
     openingSucces: false,
     linksSuccess: false,
   };
-  console.log("ARAPI", email, name, password, slug, restoranName);
+  // console.log("ARAPI", email, name, password, slug, restoranName);
   const supabase = await createClient(await cookies());
   try {
     if (!slug || !restoranName || !name || !password || !email)
@@ -359,11 +359,11 @@ async function konfiguracijaSajta(
   }: { data: Sajt | null; error: PostgrestError | null } = await supabase
     .from("Sajtovi")
     .insert({
-      primaryColor: "blue-500",
-      secondaryColor: "pink-500",
-      backgroundColor: "white",
-      surfaceColor: "gray-100",
-      textColor: "gray-600",
+      primaryColor: "rose-600",
+      secondaryColor: "stone-200",
+      backgroundColor: "stone-50",
+      surfaceColor: "stone-100",
+      textColor: "stone-800",
       jsonCSS: _json(restoran, header, footer),
       headerId: header.headerId,
       footerId: footer.footerId,

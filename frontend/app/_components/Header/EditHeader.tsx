@@ -2,7 +2,7 @@
 import Link from "next/link";
 
 
-import Image from "next/image";
+import SiteLogoImage from "@/app/_components/SiteLogoImage";
 import { Headerr, Linkk, MojJSON, Sajt } from "../../_lib/Interfaces";
 
 import { useClientJSON } from "@/app/_context/CMSContext/clientJSONStore";
@@ -27,7 +27,7 @@ const json = useClientJSON().json;
     >
       {header.hasLogo && isEditing ? (
         <button id="header-logo" style={json['header-logo'].css || {}}>
-          <HeaderLogoInsides site={site} json={json} />
+          <HeaderLogoInsides site={site} json={json} hasLogo={header.hasLogo} />
         </button>
       ) : (
         <Link
@@ -35,7 +35,7 @@ const json = useClientJSON().json;
           id="header-logo"
           style={json['header-logo'].css || {}}
         >
-          <HeaderLogoInsides site={site} json={json} />
+          <HeaderLogoInsides site={site} json={json} hasLogo={header.hasLogo} />
         </Link>
       )}
 
@@ -51,6 +51,7 @@ const json = useClientJSON().json;
             id="header-navigation-link"
               className="text-xs font-medium whitespace-nowrap"
               style={{
+              color: 'var(--restaurant-accent)',
                 ...json['header-navigation-link'].css,
                 
               }}
@@ -67,15 +68,26 @@ const json = useClientJSON().json;
     </header>
   );
 }
-function HeaderLogoInsides({json,site} :{json:Record<string, MojJSON>,site:Sajt}){
+function HeaderLogoInsides({
+  json,
+  site,
+  hasLogo,
+}: {
+  json: Record<string, MojJSON>;
+  site: Sajt;
+  hasLogo: boolean;
+}) {
   return( <>
   <div id="header-logo-logo" style={json['header-logo-logo'].css || {}}>
-    <Image
+    <SiteLogoImage
       src={site.logoUrl}
-      alt="logo"
+      alt=""
       width={40}
       height={40}
-      className="w-full h-full object-contain"
+      className="h-full w-full object-contain"
+      fallbackClassName="h-full w-full"
+      fallbackText={json['header-logo-naslov']?.text?.trim().charAt(0) || "R"}
+      showFallback={hasLogo}
     />
   </div>
 

@@ -23,10 +23,18 @@ async function Page({
   
   // const tableIds = allTables.map((t) => t.tableId);
   return (
-    <div className="mt-8 mb-16">
-      <h1 className="text-3xl font-bold m-6">
-        Korisnicima vidljiv izgled vase sale
+    <div className="mx-auto mb-16 mt-6 w-full max-w-7xl px-4 sm:px-6">
+      <header className="mb-6">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--restaurant-secondary)]">
+        Raspored stolova
+      </p>
+      <h1 className="mt-1 text-3xl font-bold tracking-tight text-[var(--restaurant-text)]">
+        Izgled sale
       </h1>
+      <p className="mt-2 text-sm text-[var(--restaurant-text-muted)]">
+        Prevucite stolove na odgovarajuće mjesto i sačuvajte raspored.
+      </p>
+      </header>
       <ClientLayout restoran={restoran} sala={sala} stolovi={allTables} />
       {/* <ClientLayout restoran={restoran} sala={sala} stolovi={allTables} /> */}
     </div>

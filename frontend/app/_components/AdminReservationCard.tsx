@@ -4,20 +4,28 @@ import { RezervacijaPopunjena } from "../_lib/getRezervacije";
 import { daysOfWeek2 } from "../_context/CalendarContext";
 
 import { changeReservationStatus } from "../_lib/createRezervacija";
+
 const statusConfig = {
   Pending: {
-    className: "bg-yellow-100 text-yellow-700 ring-1 ring-yellow-200",
-    label: "⏳ Pending",
+    className:
+      "bg-[var(--restaurant-bg-muted)] text-[var(--restaurant-text)] ring-1 ring-[var(--restaurant-border)]",
+    label: "Na čekanju",
   },
   Confirmed: {
-    className: "bg-green-100 text-green-700 ring-1 ring-green-200",
-    label: "✅ Confirmed",
+    className:
+      "bg-[var(--status-success-100)] text-[var(--status-success-800)] ring-1 ring-[var(--status-success-200)]",
+    label: "Potvrđena",
   },
   Cancelled: {
-    className: "bg-red-100 text-red-700 ring-1 ring-red-200",
-    label: "❌ Cancelled",
+    className:
+      "bg-[var(--status-danger-50)] text-[var(--status-danger-800)] ring-1 ring-[var(--status-danger-200)]",
+    label: "Otkazana",
   },
 };
+
+const actionClassName =
+  "rounded-full px-3 py-2 text-xs font-semibold text-white shadow-sm transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-55";
+
 export function AdminReservationCard({ d }: { d: RezervacijaPopunjena }) {
   const dayOfWeek = new Date(d.dateTime).getDay();
   const [isLoading, setIsLoading] = useState<null | string>(null);
@@ -26,103 +34,122 @@ export function AdminReservationCard({ d }: { d: RezervacijaPopunjena }) {
   return (
     <li
       key={d.reservationId}
-      className="p-4 rounded-xl border border-gray-100 bg-gray-50 hover:bg-gray-100 transition flex justify-between items-center gap-4"
+      className="space-y-4 rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-4 transition hover:border-[var(--restaurant-secondary)]/50 sm:p-5"
     >
-      {/* LEFT */}
-      <div>
-        <p className="font-semibold text-gray-800">
-          {`${d.dateTime.toISOString().slice(0, 10)} ${d.dateTime.toLocaleTimeString().slice(0, 5)}`}{" "}
-          ({daysOfWeek2[dayOfWeek as keyof typeof daysOfWeek2]})
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--restaurant-text-muted)]">
+            Rezervacija
+          </p>
+          <p className="mt-1 font-semibold text-[var(--restaurant-text)]">
+            <time dateTime={d.dateTime.toISOString()}>
+              {`${d.dateTime.toISOString().slice(0, 10)} ${d.dateTime.toLocaleTimeString().slice(0, 5)}`}
+            </time>{" "}
+            <span className="font-normal text-[var(--restaurant-text-muted)]">
+              ({daysOfWeek2[dayOfWeek as keyof typeof daysOfWeek2]})
+            </span>
+          </p>
+        </div>
 
-        <p className="text-sm text-gray-500 mt-1">
-          {d.note || "Nema bilješke"}
-        </p>
-      </div>
-      <div>
-        <p className="text-sm text-gray-500 mt-1">
-          Gost: {`${d.user?.name}` || ""}
-        </p>
-        <p className="text-sm text-gray-500 mt-1">
-          Email: {`${d.user?.email}` || ""}
-        </p>
-      </div>
-      <div>
-        <p className="font-semibold text-gray-800">
-          Sto {d.table?.tableNumber}
-        </p>
-      </div>
-      <div>
-        <p className="font-semibold text-gray-800">
-          {" "}
-          {d.numberOfPeople} gost{d.numberOfPeople === 1 ? "" : "a"}
-        </p>
-      </div>
-      {/* RIGHT */}
-      <div
-        className={`text-xs font-semibold px-3 py-1 rounded-full shadow-sm ${
-          statusConfig[localStatus as keyof typeof statusConfig]?.className ||
-          "bg-gray-100 text-gray-600"
-        }`}
-      >
-        {statusConfig[localStatus as keyof typeof statusConfig]?.label ||
-          localStatus}
-      </div>
-      {localStatus === "Pending" && (
-        <div>
-          <StatusButton
-            localStatus={localStatus}
-            setLocalStatus={setLocalStatus}
-            isLoading={isLoading}
-            setIsLoading={setIsLoading}
-            status="Confirmed"
-            reservationId={d.reservationId}
-            label="Dosao"
-            className="mx-1 text-xs font-semibold px-3 py-1 rounded-full shadow-sm bg-green-400 text-yellow-200"
-          />
-          <StatusButton
-            localStatus={localStatus}
-            setLocalStatus={setLocalStatus}
-            isLoading={isLoading}
-            setIsLoading={setIsLoading}
-            status="Cancelled"
-            reservationId={d.reservationId}
-            label=" Nije dosao"
-            className="mx-1 text-xs font-semibold px-3 py-1 rounded-full shadow-sm bg-red-400 text-red-950"
-          />
+        <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-semibold ${
+              statusConfig[localStatus as keyof typeof statusConfig]?.className ||
+              "bg-[var(--restaurant-bg-muted)] text-[var(--restaurant-text)]"
+            }`}
+          >
+            {statusConfig[localStatus as keyof typeof statusConfig]?.label ||
+              localStatus}
+          </span>
+          {localStatus === "Pending" && (
+            <div className="flex flex-wrap gap-2">
+              <StatusButton
+                localStatus={localStatus}
+                setLocalStatus={setLocalStatus}
+                isLoading={isLoading}
+                setIsLoading={setIsLoading}
+                status="Confirmed"
+                reservationId={d.reservationId}
+                label="Došao"
+                className={`${actionClassName} bg-[var(--status-success-700)] hover:bg-[var(--status-success-800)] focus-visible:outline-[var(--status-success-700)]`}
+              />
+              <StatusButton
+                localStatus={localStatus}
+                setLocalStatus={setLocalStatus}
+                isLoading={isLoading}
+                setIsLoading={setIsLoading}
+                status="Cancelled"
+                reservationId={d.reservationId}
+                label="Nije došao"
+                className={`${actionClassName} bg-[var(--status-danger-700)] hover:bg-[var(--status-danger-800)] focus-visible:outline-[var(--status-danger-700)]`}
+              />
+            </div>
+          )}
+          {localStatus === "Cancelled" && (
+            <StatusButton
+              localStatus={localStatus}
+              setLocalStatus={setLocalStatus}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
+              status="Confirmed"
+              reservationId={d.reservationId}
+              label="Ipak došao"
+              className={`${actionClassName} bg-[var(--status-success-700)] hover:bg-[var(--status-success-800)] focus-visible:outline-[var(--status-success-700)]`}
+            />
+          )}
+          {localStatus === "Confirmed" && (
+            <StatusButton
+              localStatus={localStatus}
+              setLocalStatus={setLocalStatus}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
+              status="Cancelled"
+              reservationId={d.reservationId}
+              label="Ipak nije došao"
+              className={`${actionClassName} bg-[var(--status-danger-700)] hover:bg-[var(--status-danger-800)] focus-visible:outline-[var(--status-danger-700)]`}
+            />
+          )}
         </div>
-      )}
-      {localStatus === "Cancelled" && (
-        <div>
-          <StatusButton
-            localStatus={localStatus}
-            setLocalStatus={setLocalStatus}
-            isLoading={isLoading}
-            setIsLoading={setIsLoading}
-            status="Confirmed"
-            reservationId={d.reservationId}
-            label="Ipak dosao"
-            className="mx-1 text-xs font-semibold px-3 py-1 rounded-full shadow-sm bg-green-400 text-yellow-200"
-          />
+      </div>
+
+      <div className="flex flex-wrap gap-2 border-t border-[var(--restaurant-border)] pt-4">
+        <p className="rounded-lg bg-[var(--restaurant-bg)] px-3 py-2 text-sm text-[var(--restaurant-text)]">
+          <span className="text-[var(--restaurant-text-muted)]">Sto </span>
+          <span className="font-semibold">#{d.table?.tableNumber}</span>
+        </p>
+        <p className="rounded-lg bg-[var(--restaurant-bg)] px-3 py-2 text-sm text-[var(--restaurant-text)]">
+          <span className="text-[var(--restaurant-text-muted)]">Gosti </span>
+          <span className="font-semibold">
+            {d.numberOfPeople} gost{d.numberOfPeople === 1 ? "" : "a"}
+          </span>
+        </p>
+      </div>
+
+      <div className="grid gap-4 border-t border-[var(--restaurant-border)] pt-4 sm:grid-cols-2">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--restaurant-text-muted)]">
+            Gost
+          </p>
+          <p className="mt-1 break-words text-sm font-medium text-[var(--restaurant-text)]">
+            {d.user?.name || ""}
+          </p>
+          <p className="mt-1 break-all text-sm text-[var(--restaurant-text-muted)]">
+            {d.user?.email || ""}
+          </p>
         </div>
-      )}
-      {localStatus === "Confirmed" && (
-        <div>
-          <StatusButton
-            localStatus={localStatus}
-            setLocalStatus={setLocalStatus}
-            isLoading={isLoading}
-            setIsLoading={setIsLoading}
-            status="Cancelled"
-            reservationId={d.reservationId}
-            label="Ipak nije dosao"
-            className="mx-1 text-xs font-semibold px-3 py-1 rounded-full shadow-sm bg-red-400 text-red-950"
-          />
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--restaurant-text-muted)]">
+            Bilješka
+          </p>
+          <p className="mt-1 whitespace-pre-line break-words text-sm leading-6 text-[var(--restaurant-text)]">
+            {d.note || "Nema bilješke"}
+          </p>
         </div>
-      )}
+      </div>
     </li>
   );
 }
+
 function StatusButton({
   className,
   label,
@@ -142,26 +169,27 @@ function StatusButton({
   setIsLoading: Dispatch<SetStateAction<null | string>>;
   setLocalStatus: Dispatch<SetStateAction<string>>;
 }) {
-  const ls = localStatus;
+  const previousStatus = localStatus;
 
   return (
     <button
+      type="button"
       className={className}
       disabled={!!isLoading}
       onClick={async () => {
-        if (isLoading) return; // 🔥 dodatna zaštita
+        if (isLoading) return;
         setLocalStatus(status);
         setIsLoading(label);
         try {
           await changeReservationStatus(reservationId, status);
         } catch {
-          setLocalStatus(ls);
+          setLocalStatus(previousStatus);
         } finally {
           setIsLoading(null);
         }
       }}
     >
-      {isLoading === label ? "Loading..." : label}
+      {isLoading === label ? "Spremam…" : label}
     </button>
   );
 }

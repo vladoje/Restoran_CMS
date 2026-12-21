@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { mapRezervacija, RezervacijaPopunjena } from "./getRezervacije";
 import { cacheLife, cacheTag } from "next/cache";
 import { createAnonClient } from "@/utils/supabase/annon";
+import { getSiteWithSlug } from "./getRestoran";
 
 
 
@@ -120,7 +121,10 @@ export async function getRestoranSalaAndTables(slug: string) {
 //   };
 // }
 
-async function getCachedNewAndOldAndSiteAndRestoranAndSalaAndTables(userId: number) {
+async function getCachedNewAndOldAndSiteAndRestoranAndSalaAndTables(
+  userId: number,
+  restaurantSlug: string,
+) {
   "use cache";
 
   cacheLife("hours");
@@ -158,7 +162,11 @@ async function getCachedNewAndOldAndSiteAndRestoranAndSalaAndTables(userId: numb
   );
 //  console.log(data[0].restoran.sala[0]);
   const restoran = data[0]?.restoran ?? null;
-  const site = data[0]?.restoran.site ?? null;
+  let site = data[0]?.restoran.site ?? null;
+  if (data.length === 0) {
+    const siteData = await getSiteWithSlug(restaurantSlug);
+    site = siteData.site;
+  }
   const sala = data[0]?.restoran.sala[0] ?? null;
   const tables = data[0]?.restoran.sala[0].tables ?? [];
  
@@ -173,9 +181,15 @@ async function getCachedNewAndOldAndSiteAndRestoranAndSalaAndTables(userId: numb
   };
 }
 
-export async function getNewAndOldAndSiteAndRestoranAndSalaAndTables(userId: number) {
+export async function getNewAndOldAndSiteAndRestoranAndSalaAndTables(
+  userId: number,
+  restaurantSlug: string,
+) {
   try {
-    return await getCachedNewAndOldAndSiteAndRestoranAndSalaAndTables(userId);
+    return await getCachedNewAndOldAndSiteAndRestoranAndSalaAndTables(
+      userId,
+      restaurantSlug,
+    );
   } catch (error) {
     console.error(error);
     notFound();
@@ -239,7 +253,7 @@ export async function getNewAndOldAndSiteAndRestoranAndSalaAndTables(userId: num
 //     slobodniDani
 //   };
 // }
-async function getCachedEverything(userId: number) {
+async function getCachedEverything(userId: number, slug: string) {
   "use cache";
 
   cacheLife("hours");
@@ -247,40 +261,35 @@ async function getCachedEverything(userId: number) {
 
   const supabase = createAnonClient();
 
- const { data, error } = await supabase
-    .from("Rezervacije")
+  const { data, error } = await supabase
+    .from("Restorani")
     .select(`
       *,
-     restoran:Restorani!restoranId (
-  *,
-  site:Sajtovi!siteId (*),
-  sala:Sale!restoranId (
-    *,
-    tables:Stolovi!salaId (*)
-  ),
-  openingHours:OpeningHours!restoranId(*),
-  slobodniDani:SlobodniDani!restoranId(*)
-)
+      site:Sajtovi!siteId (*),
+      sala:Sale!restoranId (
+        *,
+        tables:Stolovi!salaId (*)
+      ),
+      openingHours:OpeningHours!restoranId(*),
+      slobodniDani:SlobodniDani!restoranId(*),
+      Rezervacije!restoranId (*)
     `)
-    .eq("userId", userId);
+    .eq("slug", slug)
+    .eq("Rezervacije.userId", userId)
+    .single();
 
   if (error) throw error;
 
-  const rezervacije=data?.map(mapRezervacija) ?? []
-  
+  const restoran = data;
+  const rezervacije = (data.Rezervacije ?? []).map(mapRezervacija);
+  const site = data.site ?? null;
+  const sala = data.sala?.[0] ?? null;
+  const tables = sala?.tables ?? [];
+  const openingHours = data.openingHours ?? [];
+  const slobodniDani = data.slobodniDani ?? [];
 
-  const restoran = data[0]?.restoran ?? null;
-  const site = data[0]?.restoran.site ?? null;
-  const sala = data[0]?.restoran.sala[0] ?? null;
-  const tables = sala.tables ?? [];
-  const openingHours = data[0]?.restoran.openingHours ?? [];
-  const slobodniDani = data[0]?.restoran.slobodniDani ?? [];
-
-
-  
-  
   return {
-rezervacije,
+    rezervacije,
     restoran,
     sala,
     tables,
@@ -290,9 +299,9 @@ rezervacije,
   };
 }
 
-export async function getEverything(userId: number) {
+export async function getEverything(userId: number, slug: string) {
   try {
-    return await getCachedEverything(userId);
+    return await getCachedEverything(userId, slug);
   } catch (error) {
     console.error(error);
     notFound();

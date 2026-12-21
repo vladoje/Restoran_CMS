@@ -21,9 +21,10 @@ export default async function AdminEditNavigation({
   return (
     <nav
       id="header-navigation"
-      className="w-full rounded-2xl border border-slate-200 bg-white p-2 shadow-sm"
+      aria-label="Uređivanje stranica"
+      className="w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-sm"
     >
-      <div className="flex w-full items-center gap-1">
+      <div className="flex w-max min-w-full items-center gap-1">
         {linksWithAuthRoutes.map((link) => (
           <Link
             key={link?.linkId }
@@ -31,7 +32,7 @@ export default async function AdminEditNavigation({
               .replace(/^\/+/, '')
               .replace(new RegExp(`^${slug}/?`), '')}`}
             className="
-              flex-1
+              shrink-0
               rounded-xl
               px-4
               py-2

@@ -201,7 +201,7 @@ export async function get30dayReservationsForTables(tableIds: number[]) {
   const { data, error } = await createClient(await cookies())
     .from("Rezervacije")
     .select("*")
-    .in("tableId", tableIds) // ✅ KLJUČ
+    .in("tableId", tableIds) // Key constraint for the selected tables.
     .gte("dateTime", start.toISOString())
     .lt("dateTime", end.toISOString());
 

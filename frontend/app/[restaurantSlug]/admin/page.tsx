@@ -30,55 +30,71 @@ async function Page({
     if (!zauzetiStolovi.includes(rez.tableId)) zauzetiStolovi.push(rez.tableId);
   });
   return (
-    <div className="m-8">
-      <div className="space-y-6">
-        {/* HEADER */}
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900">Kontrolna tabla</h1>
-          <p className="text-gray-500 mt-1">
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <section className="overflow-hidden rounded-3xl bg-[var(--restaurant-footer)] px-6 py-7 text-[var(--restaurant-footer-text)] shadow-sm sm:px-8 sm:py-9">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--restaurant-secondary)]">
+            Pregled poslovanja
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+            Kontrolna tabla
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[var(--restaurant-footer-text)]/75 sm:text-base">
             Pregled rezervacija i stanja u restoranu
           </p>
         </div>
+      </section>
 
-        {/* STATS */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* DANAS */}
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-            <p className="text-sm text-gray-500">Rezervacija danas</p>
-            <h2 className="text-3xl font-semibold mt-2">
-              {rezervacijeZaDanas.length}
-            </h2>
-          </div>
-
-          {/* SEDMICA */}
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-            <p className="text-sm text-gray-500">Ove sedmice</p>
-            <h2 className="text-3xl font-semibold mt-2">
-              {rezervacijeZaOvuSedmicu.length}
-            </h2>
-          </div>
-
-          {/* STOLOVI */}
-          <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-            <p className="text-sm text-gray-500">Zauzeti stolovi</p>
-            <h2 className="text-3xl font-semibold mt-2">
-              {zauzetiStolovi.length}
-              <span className="text-base text-gray-400 ml-1">
-                / {stolovi.length}
-              </span>
-            </h2>
-          </div>
+      <section
+        aria-label="Sažetak restorana"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+      >
+        <div className="rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 shadow-sm">
+          <p className="text-sm font-medium text-[var(--restaurant-text-muted)]">
+            Rezervacija danas
+          </p>
+          <p className="mt-3 text-3xl font-semibold tracking-tight text-[var(--restaurant-text)]">
+            {rezervacijeZaDanas.length}
+          </p>
         </div>
-      </div>
-      <TwoButtons stolovi={stolovi} sala={sala} restoran={restoran} /> {/*komponenta u kojoj su dugmad koja otvaraju 2 prozora za dodavanje
-      rezervacija brzo*/}
-      <div>
-        <AdminSveRezervacije
-          stolovi={stolovi}
-          radnoVrijeme={radnoVrijeme}
-          sortedRezervacija={rezervacije}
-        />
-      </div>
+        <div className="rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 shadow-sm">
+          <p className="text-sm font-medium text-[var(--restaurant-text-muted)]">
+            Ove sedmice
+          </p>
+          <p className="mt-3 text-3xl font-semibold tracking-tight text-[var(--restaurant-text)]">
+            {rezervacijeZaOvuSedmicu.length}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 shadow-sm">
+          <p className="text-sm font-medium text-[var(--restaurant-text-muted)]">
+            Zauzeti stolovi
+          </p>
+          <p className="mt-3 text-3xl font-semibold tracking-tight text-[var(--restaurant-text)]">
+            {zauzetiStolovi.length}
+            <span className="ml-1 text-base font-medium text-[var(--restaurant-text-muted)]">
+              / {stolovi.length}
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <section className="rounded-3xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-4 shadow-sm sm:p-6">
+        <div className="mb-4">
+          <h2 className="text-lg font-semibold text-[var(--restaurant-text)]">
+            Brze akcije
+          </h2>
+          <p className="mt-1 text-sm text-[var(--restaurant-text-muted)]">
+            Smjestite gosta ili dodajte novu rezervaciju.
+          </p>
+        </div>
+        <TwoButtons stolovi={stolovi} sala={sala} restoran={restoran} />
+      </section>
+
+      <AdminSveRezervacije
+        stolovi={stolovi}
+        radnoVrijeme={radnoVrijeme}
+        sortedRezervacija={rezervacije}
+      />
     </div>
   );
 }

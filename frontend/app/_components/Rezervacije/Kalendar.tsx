@@ -36,10 +36,10 @@ export function Kalendar({
 
   const defaultDate = monday.toISOString().slice(0, 10);
   return (
-    <div className="flex flex-col items-center gap-4 mb-6">
+    <div className="mb-6 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-between">
       <div>
         <button
-          className=" bg-gray-100 rounded-xl p-2"
+          className="rounded-xl bg-[var(--restaurant-bg-muted)] px-4 py-2 text-sm font-medium text-[var(--restaurant-text)] transition hover:bg-[var(--restaurant-border)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]"
           onClick={() =>
             setListOrTable((l) => (l === "list" ? "tables" : "list"))
           }
@@ -49,7 +49,7 @@ export function Kalendar({
             : "Lista po stolovima"}
         </button>
       </div>
-      <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 shadow-sm">
+      <div className="rounded-xl border border-[var(--restaurant-border)] bg-[var(--restaurant-bg)] p-3 shadow-sm sm:p-4">
         <MiniCalendar
           value={filterDatum}
           onChange={setFilterDatum}
@@ -65,7 +65,7 @@ export function Kalendar({
 
             return {
               style: {
-                backgroundColor: hasReservation ? "#6366f1" : undefined,
+                backgroundColor: hasReservation ? "var(--restaurant-accent)" : undefined,
                 color: hasReservation ? "white" : undefined,
                 borderRadius: "8px",
               },
@@ -74,28 +74,30 @@ export function Kalendar({
         />
       </div>
 
-      <div className="flex gap-3 items-center">
+      <div className="flex flex-wrap items-center justify-center gap-3">
         {/* Sve rezervacije */}
         <button
           onClick={() => {
             setFilterDatum(null);
             setVisibleCount(3);
           }}
-          className="px-4 py-2 text-sm font-medium rounded-lg bg-gray-200 hover:bg-gray-300 transition"
+          className="rounded-lg bg-[var(--restaurant-bg-muted)] px-4 py-2 text-sm font-medium text-[var(--restaurant-text)] transition hover:bg-[var(--restaurant-border)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]"
         >
           {listOrTable === "tables" ? "Danas" : "Sve Rezervacije"}
         </button>
 
         {/* Toggle */}
         {listOrTable === "list" && (
-          <div className="flex rounded-lg overflow-hidden border border-gray-200">
+          <div className="flex overflow-hidden rounded-lg border border-[var(--restaurant-border)]">
             <button
               onClick={() => setOrder("desc")}
               className={`px-4 py-2 text-sm font-medium w-32.5 transition ${
                 order === "desc"
-                  ? "bg-indigo-500 text-white"
-                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                  ? "bg-[var(--restaurant-accent)] text-[var(--restaurant-accent-contrast)]"
+                  : "bg-[var(--restaurant-bg-muted)] text-[var(--restaurant-text)] hover:bg-[var(--restaurant-border)]"
               }`}
+              aria-pressed={order === "desc"}
+              type="button"
             >
               Najnovije
             </button>
@@ -104,9 +106,11 @@ export function Kalendar({
               onClick={() => setOrder("asc")}
               className={`px-4 py-2 text-sm font-medium w-32.5 transition ${
                 order === "asc"
-                  ? "bg-indigo-500 text-white"
-                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                  ? "bg-[var(--restaurant-accent)] text-[var(--restaurant-accent-contrast)]"
+                  : "bg-[var(--restaurant-bg-muted)] text-[var(--restaurant-text)] hover:bg-[var(--restaurant-border)]"
               }`}
+              aria-pressed={order === "asc"}
+              type="button"
             >
               Najstarije
             </button>

@@ -89,9 +89,9 @@ export default function StoNaSali({
         zIndex: isReserved ? 10 : 1,
         ...(isReserved
           ? {
-              backgroundColor: 'rgb(16, 185, 129)',
+              backgroundColor: 'var(--status-success-600)',
               color: '#ffffff',
-              boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.3)',
+              boxShadow: '0 0 0 2px color-mix(in srgb, var(--status-success-600) 30%, transparent)',
               ...(newJSON['prezentacija-sale-sto-reserved']?.css || {}),
             }
           : {

@@ -9,7 +9,7 @@ KASNIJE IMPLEMENTIRATI LIGHT I DARK MODE
 import Link from "next/link";
 
 
-import Image from "next/image";
+import SiteLogoImage from "@/app/_components/SiteLogoImage";
 import { MojJSON, Sajt } from "../../_lib/Interfaces";
 import { getServerSession } from "next-auth";
 import { options } from "../../api/auth/[...nextauth]/options";
@@ -47,7 +47,7 @@ export default async function Header({ slug,isEditing=false }: { slug: string,is
     >
       {header.hasLogo && isEditing ? (
         <button id="header-logo" style={json['header-logo'].css || {}}>
-          <HeaderLogoInsides site={site} json={json} />
+          <HeaderLogoInsides site={site} json={json} hasLogo={header.hasLogo} />
         </button>
       ) : (
         <Link
@@ -55,7 +55,7 @@ export default async function Header({ slug,isEditing=false }: { slug: string,is
           id="header-logo"
           style={json['header-logo'].css || {}}
         >
-          <HeaderLogoInsides site={site} json={json} />
+          <HeaderLogoInsides site={site} json={json} hasLogo={header.hasLogo} />
         </Link>
       )}
 
@@ -69,6 +69,7 @@ export default async function Header({ slug,isEditing=false }: { slug: string,is
             <button
               className="text-xs font-medium whitespace-nowrap"
               style={{
+                color: 'var(--restaurant-accent)',
                 ...json['header-navigation-link'].css,
                 ...(!session?.user ? { pointerEvents: 'none' } : {}),
               }}
@@ -89,6 +90,7 @@ export default async function Header({ slug,isEditing=false }: { slug: string,is
               }
               className="text-xs font-medium whitespace-nowrap"
               style={{
+                color: 'var(--restaurant-accent)',
                 ...json['header-navigation-link'].css,
                 ...(!session?.user ? { pointerEvents: 'none' } : {}),
               }}
@@ -101,8 +103,7 @@ export default async function Header({ slug,isEditing=false }: { slug: string,is
         {session?.user?.role === 'admin' && !isEditing && (
           <Link
             href={`/${slug}/admin`}
-            className="text-xs font-semibold text-blue-600 whitespace-nowrap"
-            style={json['header-navigation-link'].css || {}}
+            className="ml-1 shrink-0 rounded-full border border-[var(--restaurant-border)] px-3 py-2 text-sm font-semibold text-[var(--restaurant-accent)] transition hover:bg-[var(--restaurant-accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--restaurant-accent)]"
           >
             Admin
           </Link>
@@ -111,15 +112,26 @@ export default async function Header({ slug,isEditing=false }: { slug: string,is
     </header>
   );
 }
-function HeaderLogoInsides({json,site} :{json:Record<string, MojJSON>,site:Sajt}){
+function HeaderLogoInsides({
+  json,
+  site,
+  hasLogo,
+}: {
+  json: Record<string, MojJSON>;
+  site: Sajt;
+  hasLogo: boolean;
+}) {
   return( <>
   <div id="header-logo-logo" style={json['header-logo-logo'].css || {}}>
-    <Image
+    <SiteLogoImage
       src={site.logoUrl}
-      alt="logo"
+      alt=""
       width={40}
       height={40}
-      className="w-full h-full object-contain"
+      className="h-full w-full object-contain"
+      fallbackClassName="h-full w-full"
+      fallbackText={json['header-logo-naslov']?.text?.trim().charAt(0) || "R"}
+      showFallback={hasLogo}
     />
   </div>
 
