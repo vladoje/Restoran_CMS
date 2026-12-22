@@ -1,18 +1,17 @@
 import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 
 
-/*
-*
-*
-* 
+/* 
 * Dodati dodavanje i mijenjanje logo-a restorana kao i vidjeti sta je sa admin settings-om
-* Provjeriti sta je sa user profile-om i da li se moze sacuvati i sta se desi kada ga admin promijeni
+* user profile osposobiti backend dio 
 * 
+* 
+* smjesti goste neradnim danom ne radi
 * icon selector
 * newUserDashboard i admin verzija istog, trenutna je ocajna
 * */
 
-
+//https://nbrpipqxlnihbtkwdxoi.supabase.co/storage/v1/object/public/site_logos/
 
 
 export function getDefaultGlobalStyles() {
