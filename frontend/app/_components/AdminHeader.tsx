@@ -61,7 +61,7 @@ async function Header({ slug }: { slug: string }) {
   <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
         {/* LOGO */}
 
-        <Link href={`/${slug}`} className="flex items-center gap-2">
+        <Link href={`/${slug}/admin`} className="flex items-center gap-2">
           <Image
             src={site?.logoUrl || "https://picsum.photos/200"}
             alt="logo"
