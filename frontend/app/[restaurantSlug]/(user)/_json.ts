@@ -16,13 +16,71 @@ import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 
 export function getDefaultGlobalStyles() {
   return {
-    bg: 'white',
-    primary: 'gray-900',
-    secondary: 'gray-200',
-    surface: 'gray-50',
-    text: 'gray-600',
+    bg: 'stone-50',
+    primary: 'rose-600',
+    secondary: 'stone-200',
+    surface: 'stone-100',
+    text: 'stone-800',
   };
 }
+
+const legacyPaletteColors: Record<string, string> = {
+  '#ffffff': 'var(--restaurant-surface)',
+  '#fff': 'var(--restaurant-surface)',
+  'rgb(255,255,255)': 'var(--restaurant-surface)',
+  'rgb(255, 255, 255)': 'var(--restaurant-surface)',
+  'rgba(255,255,255,0.9)': 'rgba(255,253,249,0.92)',
+  'rgb(250, 250, 250)': 'var(--restaurant-bg)',
+  'rgb(249, 250, 251)': 'var(--restaurant-bg)',
+  '#f9fafb': 'var(--restaurant-bg)',
+  'rgb(248, 250, 252)': 'var(--restaurant-bg)',
+  'rgb(243, 244, 246)': 'var(--restaurant-bg-muted)',
+  '#f3f4f6': 'var(--restaurant-bg-muted)',
+  'rgb(241, 245, 249)': 'var(--restaurant-bg-muted)',
+  '#e5e7eb': 'var(--restaurant-border)',
+  'rgb(229, 231, 235)': 'var(--restaurant-border)',
+  'rgb(226,232,240)': 'var(--restaurant-border)',
+  'rgb(226, 232, 240)': 'var(--restaurant-border)',
+  '#d1d5db': 'var(--restaurant-border)',
+  'rgb(209, 213, 219)': 'var(--restaurant-border)',
+  '#9ca3af': 'var(--restaurant-text-muted)',
+  'rgb(156,163,175)': 'var(--restaurant-text-muted)',
+  'rgb(156, 163, 175)': 'var(--restaurant-text-muted)',
+  'rgb(148,163,184)': 'var(--restaurant-text-muted)',
+  'rgb(148, 163, 184)': 'var(--restaurant-text-muted)',
+  '#6b7280': 'var(--restaurant-text-muted)',
+  'rgb(107,114,128)': 'var(--restaurant-text-muted)',
+  'rgb(107, 114, 128)': 'var(--restaurant-text-muted)',
+  '#4b5563': 'var(--restaurant-text-muted)',
+  'rgb(75, 85, 99)': 'var(--restaurant-text-muted)',
+  'rgb(71,85,105)': 'var(--restaurant-text-muted)',
+  'rgb(71, 85, 105)': 'var(--restaurant-text-muted)',
+  '#374151': 'var(--restaurant-text)',
+  'rgb(55, 65, 81)': 'var(--restaurant-text)',
+  'rgb(51,65,85)': 'var(--restaurant-text)',
+  'rgb(51, 65, 85)': 'var(--restaurant-text)',
+  '#111827': 'var(--restaurant-text)',
+  'rgb(17,24,39)': 'var(--restaurant-text)',
+  'rgb(17, 24, 39)': 'var(--restaurant-text)',
+  'rgb(31, 41, 55)': 'var(--restaurant-text)',
+  'rgb(15,23,42)': 'var(--restaurant-text)',
+  'rgb(15, 23, 42)': 'var(--restaurant-text)',
+  'rgb(30,41,59)': 'var(--restaurant-text)',
+  '#000000': 'var(--restaurant-text)',
+  'black': 'var(--restaurant-text)',
+  '#2563eb': 'var(--restaurant-accent)',
+  'rgb(37,99,235)': 'var(--restaurant-accent)',
+  'rgb(37, 99, 235)': 'var(--restaurant-accent)',
+  'rgb(29,78,216)': 'var(--restaurant-accent)',
+  'rgb(29, 78, 216)': 'var(--restaurant-accent)',
+  'rgb(79,70,229)': 'var(--restaurant-accent)',
+  'rgb(79, 70, 229)': 'var(--restaurant-accent)',
+  'rgb(99,102,241)': 'var(--restaurant-accent)',
+  'rgb(99, 102, 241)': 'var(--restaurant-accent)',
+  'rgb(59,130,246,0.5)': 'rgba(123,41,55,0.35)',
+  'rgb(59, 130, 246, 0.5)': 'rgba(123,41,55,0.35)',
+};
+
 export function convertCSS(
   globalStyles: Record<string, string>,
   css?: Record<string, string>
@@ -30,21 +88,51 @@ export function convertCSS(
   if (!css) return;
 
   return Object.fromEntries(
-    Object.entries(css).map(([key, style]) => [
-      key,
-      style
+    Object.entries(css).map(([key, style]) => {
+      const convertedStyle = style
         .replace(/\{([a-zA-Z0-9_-]+)\}/g, (_, key) => {
           return globalStyles[key] || '';
         })
         .replace(/\s+/g, ' ')
-        .trim(),
-    ])
+        .trim();
+
+      const normalizedStyle = Object.entries(legacyPaletteColors)
+        .sort(([first], [second]) => second.length - first.length)
+        .reduce((currentStyle, [legacyColor, paletteToken]) => {
+          const escapedColor = legacyColor.replace(
+            /[.*+?^${}()|[\]\\]/g,
+            '\\$&',
+          );
+          return currentStyle.replace(
+            new RegExp(escapedColor, 'gi'),
+            paletteToken,
+          );
+        }, convertedStyle);
+
+      return [key, normalizedStyle];
+    }),
   );
 }
 export function convertJSON(json: Record<string, MojJSON>, globalStyles: Record<string, string>) {
   const newJSON: Record<string, MojJSON> = {};
   Object.entries(json).map(([ime, { css, text, icon }]) => {
-    newJSON[ime] = { css: convertCSS(globalStyles, css), text, icon };
+    const convertedCSS = convertCSS(globalStyles, css);
+
+    if (convertedCSS && (ime === 'login-container' || ime === 'register-container')) {
+      delete convertedCSS.background;
+      delete convertedCSS.backgroundImage;
+      convertedCSS.backgroundColor = 'var(--restaurant-bg)';
+    }
+
+    if (
+      convertedCSS &&
+      (ime === 'homepage-brzeAkcije-link' || ime === 'potvrdi') &&
+      convertedCSS.backgroundColor === 'var(--restaurant-text)'
+    ) {
+      convertedCSS.backgroundColor = 'var(--restaurant-accent)';
+    }
+
+    newJSON[ime] = { css: convertedCSS, text, icon };
   });
   return newJSON;
 }
@@ -65,11 +153,12 @@ export function _json(
         paddingLeft: '0.75rem',
         borderBottomWidth: '1px',
         borderBottomStyle: 'solid',
-        borderColor: '#e5e7eb',
+        borderColor: 'var(--restaurant-border)',
         position: 'sticky',
         top: '0px',
         zIndex: '50',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--restaurant-bg)',
+        color: 'var(--restaurant-text)',
       },
     },
     'header-logo': {
@@ -112,6 +201,7 @@ export function _json(
     },
     'header-navigation-link': {
       css: {
+        color: 'var(--restaurant-accent)',
         fontSize: '0.875rem',
         lineHeight: '1.25rem',
         fontWeight: 'bold',
@@ -131,7 +221,11 @@ export function _json(
       css: {
         marginTop: '4rem',
         borderTopWidth: '1px',
+        borderTopStyle: 'solid',
+        borderTopColor: 'var(--restaurant-footer)',
         width: '100%',
+        backgroundColor: 'var(--restaurant-footer)',
+        color: 'var(--restaurant-footer-text)',
       },
     },
     'footer-body': {
@@ -355,6 +449,8 @@ export function _json(
         paddingRight: '2rem',
         paddingBottom: '2rem',
         paddingLeft: '2rem',
+        borderColor: 'var(--restaurant-border)',
+        backgroundColor: 'var(--restaurant-bg-muted)',
       },
     },
     'homepage-brzeAkcije': {
@@ -367,12 +463,12 @@ export function _json(
         borderLeftWidth: '1px',
         borderRightWidth: '1px',
         borderStyle: 'solid',
-        borderColor: '#e5e7eb',
+        borderColor: 'var(--restaurant-border)',
         paddingTop: '1.5rem',
         paddingRight: '1.5rem',
         paddingBottom: '1.5rem',
         paddingLeft: '1.5rem',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--restaurant-surface)',
         boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06)',
         boxSizing: 'border-box',
       },
@@ -388,8 +484,8 @@ export function _json(
         paddingTop: '0.75rem',
         paddingBottom: '0.75rem',
 
-        backgroundColor: '#111827',
-        color: '#ffffff',
+        backgroundColor: 'var(--restaurant-accent)',
+        color: 'var(--restaurant-accent-contrast)',
 
         fontWeight: 'bold',
         textDecoration: 'none',
@@ -408,12 +504,12 @@ export function _json(
         borderLeftWidth: '1px',
         borderRightWidth: '1px',
         borderStyle: 'solid',
-        borderColor: '#e5e7eb',
+        borderColor: 'var(--restaurant-border)',
         paddingTop: '1rem',
         paddingRight: '1rem',
         paddingBottom: '1rem',
         paddingLeft: '1rem',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'var(--restaurant-surface)',
         boxSizing: 'border-box',
       },
     },
@@ -471,7 +567,7 @@ export function _json(
         borderLeftWidth: '1px',
         borderRightWidth: '1px',
         borderStyle: 'solid',
-        borderColor: '#fca5a5',
+        borderColor: 'var(--status-danger-200)',
         paddingLeft: '0.875rem',
         paddingRight: '0.875rem',
         paddingTop: '0.625rem',
@@ -479,8 +575,8 @@ export function _json(
         fontSize: '0.875rem',
         lineHeight: '1.25rem',
         fontWeight: 'bold',
-        color: '#dc2626',
-        backgroundColor: '#fef2f2',
+        color: 'var(--status-danger-700)',
+        backgroundColor: 'var(--status-danger-50)',
       },
     },
     "homepage-rezervacije-show-less": {
@@ -534,8 +630,8 @@ export function _json(
     width: '3.5rem',
     height: '3.5rem',
     borderRadius: '50%',
-    backgroundColor: '#fef2f2',
-    color: '#dc2626',
+    backgroundColor: 'var(--status-danger-50)',
+    color: 'var(--status-danger-600)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -619,9 +715,9 @@ export function _json(
     borderLeftWidth: '1px',
     borderRightWidth: '1px',
     borderStyle: 'solid',
-    borderColor: '#dc2626',
+    borderColor: 'var(--status-danger-600)',
     borderRadius: '0.625rem',
-    backgroundColor: '#dc2626',
+    backgroundColor: 'var(--status-danger-600)',
     color: '#ffffff',
     fontSize: '0.9rem',
     fontWeight: 'bold',
@@ -887,7 +983,7 @@ reservations:{
         borderLeftWidth: '0px',
         borderRightWidth: '0px',
         backgroundColor: 'rgba(0 ,0 ,0 , 0)',
-        color: 'rgb(239, 68, 68)',
+        color: 'var(--status-danger-600)',
         paddingTop: '0.375rem',
         paddingRight: '0.5rem',
         paddingBottom: '0.375rem',
@@ -1029,9 +1125,9 @@ reservations:{
         transitionProperty: 'all',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
         transitionDuration: '150ms',
-                      backgroundColor: 'rgb(16, 185, 129)',
+                      backgroundColor: 'var(--status-success-600)',
               color: '#ffffff',
-              boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.3)',
+              boxShadow: '0 0 0 2px color-mix(in srgb, var(--status-success-600) 30%, transparent)',
       },
     },
     'prezentacija-sale-sto-not-reserved': {
@@ -1060,10 +1156,7 @@ reservations:{
       css: {
         marginLeft: 'auto',
         marginRight: 'auto',
-        paddingLeft: '1.5rem',
-        paddingRight: '1.5rem',
-        paddingTop: '2.5rem',
-        maxWidth: '28rem',
+        maxWidth: '32rem',
       },
     },
     'profile-inputs': {
@@ -1097,7 +1190,8 @@ reservations:{
         transitionProperty: 'all',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
         transitionDuration: '150ms',
-        transform: 'translate(0, 0) rotate(0) skewX(0) skewY(0) scaleX(0.97) scaleY(0.97)',
+        backgroundColor: 'var(--restaurant-accent)',
+        color: 'var(--restaurant-accent-contrast)',
         display: 'flex',
         width: '100%',
       },
@@ -1119,7 +1213,7 @@ reservations:{
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: '9999px',
-        backgroundColor: 'rgb(107,114,128)',
+        backgroundColor: 'var(--restaurant-accent)',
         fontSize: '1.875rem',
         lineHeight: '2.25rem',
         fontWeight: 'bold',
@@ -1154,30 +1248,29 @@ reservations:{
         borderBottomWidth: '2px',
         borderLeftWidth: '2px',
         borderRightWidth: '2px',
-        borderColor: 'rgb(226,232,240)',
+        borderColor: 'var(--restaurant-border)',
         paddingLeft: '1.25rem',
         paddingRight: '1.25rem',
         paddingTop: '0.875rem',
         paddingBottom: '0.875rem',
         fontSize: '1rem',
         lineHeight: '1.5rem',
-        fontWeight: 'bold',
+        fontWeight: '500',
+        backgroundColor: 'var(--restaurant-surface)',
         outline: '2px solid rgba(0 ,0 ,0 , 0)',
         outlineOffset: '2px',
         transitionProperty: 'all',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
         transitionDuration: '150ms',
-        color: 'rgb(148,163,184)',
-        // cursor: 'not-allowed',
-        opacity: '0.6',
+        color: 'var(--restaurant-text)',
       },
     },
 
     'profile-actions': {
       css: {
-        marginTop: '2rem',
+        marginTop: '0',
         alignItems: 'center',
-        gap: '1rem',
+        gap: '0.5rem',
         display: 'flex',
         flexDirection: 'column',
       },
@@ -1189,7 +1282,7 @@ reservations:{
         fontSize: '0.75rem',
         lineHeight: '1rem',
         fontWeight: 'bold',
-        color: 'rgb(239,68,68)',
+        color: 'var(--restaurant-text-muted)',
         transitionProperty:
           'color, backgroundColor, border-color, text-decoration-color, fill, stroke',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
@@ -1203,7 +1296,7 @@ reservations:{
         fontSize: '0.75rem',
         lineHeight: '1rem',
         fontWeight: 'bold',
-        color: 'rgb(239,68,68)',
+        color: 'var(--status-danger-600)',
         transitionProperty:
           'color, backgroundColor, border-color, text-decoration-color, fill, stroke',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
@@ -1224,7 +1317,7 @@ reservations:{
           'color, backgroundColor, border-color, text-decoration-color, fill, stroke',
         transitionTimingFunction: 'cubic-bezier(0.4, 0, 0.2, 1)',
         transitionDuration: '150ms',
-        color: 'rgb(99,102,241)',
+        color: 'var(--restaurant-accent)',
         display: 'flex',
       },
     },
@@ -1310,106 +1403,105 @@ reservations:{
     },
     privacy: {
       css: {
+        width: '100%',
         marginLeft: 'auto',
         marginRight: 'auto',
-        paddingLeft: '1rem',
-        paddingRight: '1rem',
-        paddingTop: '3rem',
-        paddingBottom: '3rem',
-        color: 'rgb(30,41,59)',
+        paddingLeft: '0',
+        paddingRight: '0',
+        paddingTop: '0',
+        paddingBottom: '0',
+        color: 'var(--restaurant-text)',
         WebkitFontSmoothing: 'antialiased',
         MozOsxFontSmoothing: 'grayscale',
-        minHeigh: '100vh',
-
-        maxWidth: '42rem',
+        minHeight: '60vh',
+        maxWidth: '52rem',
+        boxSizing: 'border-box',
       },
     },
     'privacy-header': {
       css: {
-        marginBottom: '2.5rem',
-        alignItems: 'center',
-        textAlign: 'center',
+        marginBottom: '0',
+        alignItems: 'flex-start',
+        textAlign: 'left',
         display: 'flex',
-
         flexDirection: 'column',
+        gap: '0.5rem',
+        padding: '2rem',
+        backgroundColor: 'var(--restaurant-surface)',
+        border: '1px solid var(--restaurant-border)',
+        borderRadius: '1.5rem',
+        boxShadow: '0 12px 30px rgba(45, 33, 27, 0.06)',
       },
     },
     'privacy-header-naslov': {
       text: 'Politika Privatnosti',
       css: {
-        fontSize: '1.875rem',
-        lineHeight: '2.25rem',
-        fontWeight: 'bold',
-        letterSpacing: '-0.025em',
-        color: 'rgb(15,23,42)',
+        fontSize: 'clamp(2rem, 4vw, 2.5rem)',
+        lineHeight: '1.15',
+        fontWeight: '700',
+        letterSpacing: '-0.035em',
+        color: 'var(--restaurant-text)',
       },
     },
     'privacy-header-paragraf': {
       text: 'Za ugostiteljski objekat: ',
       css: {
-        fontSize: '1.875rem',
-        lineHeight: '2.25rem',
-        fontWeight: 'bold',
-        letterSpacing: '-0.025em',
-        color: 'rgb(15,23,42)',
+        marginTop: '0.25rem',
+        fontSize: '1rem',
+        lineHeight: '1.75',
+        fontWeight: '400',
+        letterSpacing: 'normal',
+        color: 'var(--restaurant-text-muted)',
       },
     },
     'privacy-body': {
       css: {
-        marginTop: 'calc(2.5rem * calc(1 - 0))',
-        marginBottom: 'calc(2.5rem * 0)',
-        borderRadius: '1rem',
-        borderTopWidth: '1px',
-        borderBottomWidth: '1px',
-        borderLeftWidth: '1px',
-        borderRightWidth: '1px',
-        borderColor: 'rgb(226,232,240)',
-        paddingTop: '1.5rem',
-        paddingRight: '1.5rem',
-        paddingBottom: '1.5rem',
-        paddingLeft: '1.5rem',
+        marginTop: '0',
+        marginBottom: '0',
+        display: 'grid',
+        gap: '1rem',
       },
     },
     'privacy-body-section': {
       css: {
-        marginTop: 'calc(0.75rem * calc(1 - 0))',
-        marginBottom: 'calc(0.75rem * 0)',
+        marginTop: '0',
+        marginBottom: '0',
       },
     },
     'privacy-body-section-header': {
       css: {
-        alignItems: 'center',
-        gap: '0.5rem',
-        fontWeight: 'bold',
-        color: 'rgb(15,23,42)',
+        alignItems: 'flex-start',
+        gap: '0.75rem',
+        fontWeight: '600',
+        color: 'var(--restaurant-text)',
         display: 'flex',
       },
     },
     'privacy-body-section-header-circle': {
       css: {
-        fontSize: '0.75rem',
-        lineHeight: '1rem',
-        color: 'rgb(37,99,235)',
+        fontSize: '1rem',
+        lineHeight: '1.5rem',
+        color: 'var(--restaurant-accent)',
       },
     },
     'privacy-body-section-header-naslov': {
       text: '1. Prikupljanje Podataka',
       css: {
-        fontSize: '0.875rem',
-        lineHeight: '1.25rem',
-        fontWeight: 'bold',
-        textTransform: 'uppercase',
-        letterSpacing: '0.05em',
+        fontSize: '1.125rem',
+        lineHeight: '1.5',
+        fontWeight: '600',
+        textTransform: 'none',
+        letterSpacing: 'normal',
       },
     },
     'privacy-body-section-header-naslov2': {
       text: '2. Upotreba i Sigurnost',
       css: {
-        fontSize: '0.875rem',
-        lineHeight: '1.25rem',
-        fontWeight: 'bold',
-        textTransform: 'uppercase',
-        letterSpacing: '0.05em',
+        fontSize: '1.125rem',
+        lineHeight: '1.5',
+        fontWeight: '600',
+        textTransform: 'none',
+        letterSpacing: 'normal',
       },
     },
     'privacy-body-section-body2': {
@@ -1418,39 +1510,40 @@ reservations:{
               telefon i email adresu, isključivo u svrhu realizacije Vaše
               usluge.`,
       css: {
-        paddingLeft: '1.25rem',
-        fontSize: '0.875rem',
-        lineHeight: '1.625',
-        color: 'rgb(71,85,105)',
+        paddingLeft: '0',
+        fontSize: '1rem',
+        lineHeight: '1.75',
+        color: 'var(--restaurant-text-muted)',
       },
     },
     'privacy-info': {
       css: {
-        marginTop: '2rem',
+        marginTop: '0',
         display: 'flex',
         alignItems: 'flex-start',
         gap: '0.75rem',
-        borderTopWidth: '1px',
-        borderColor: 'rgb(241,245,249)',
-        paddingTop: '1.5rem',
-        fontSize: '0.75rem',
-        lineHeight: '1rem',
-        color: 'rgb(100,116,139)',
+        border: '1px solid var(--restaurant-border)',
+        borderRadius: '1rem',
+        backgroundColor: 'var(--restaurant-bg-muted)',
+        padding: '1.25rem',
+        fontSize: '0.875rem',
+        lineHeight: '1.625',
+        color: 'var(--restaurant-text-muted)',
       },
     },
     'privacy-info-koverta': {
       css: {
         marginTop: '0.125rem',
         flexShrink: '0',
-        fontSize: '1rem',
-        lineHeight: '1.5rem',
-        color: 'rgb(148,163,184)',
+        fontSize: '1.25rem',
+        lineHeight: '1.75rem',
+        color: 'var(--restaurant-accent)',
       },
     },
     'privacy-info-div': {
       css: {
-        marginTop: 'calc(0.25rem * calc(1 - 0))',
-        marginBottom: 'calc(0.25rem * 0)',
+        marginTop: '0',
+        marginBottom: '0',
       },
     },
     'privacy-info-div-paragraf': {
@@ -1462,17 +1555,17 @@ reservations:{
     'privacy-info-div-paragraf-span': {
       text: `2026.`,
       css: {
-        fontWeight: 'bold',
-        color: 'rgb(30,41,59)',
+        fontWeight: '600',
+        color: 'var(--restaurant-text)',
       },
     },
     'privacy-info-div-paragraf2-anchor': {
       text: `${restoran?.email || ''}`,
       css: {
-        fontWeight: 'bold',
-        color: 'rgb(29,78,216)',
+        fontWeight: '600',
+        color: 'var(--restaurant-accent)',
         textDecorationLine: 'underline',
-        textUnderlineOffset: '2px',
+        textUnderlineOffset: '4px',
       },
     },
     'privacy-footer': {
@@ -1482,28 +1575,32 @@ reservations:{
       css: {
         marginLeft: 'auto',
         marginRight: 'auto',
-        marginTop: '2rem',
-        maxWidth: '28rem',
-        textAlign: 'center',
-        fontSize: '11px',
+        marginTop: '0',
+        maxWidth: 'none',
+        textAlign: 'left',
+        fontSize: '0.875rem',
         lineHeight: '1.625',
-        color: 'rgb(148,163,184)',
+        color: 'var(--restaurant-text-muted)',
+        borderLeft: '2px solid var(--restaurant-secondary)',
+        borderRadius: '0.75rem',
+        backgroundColor: 'var(--restaurant-bg-muted)',
+        padding: '1rem',
       },
     },
     'privacy-header-paragraf-restoran': {
       text: `${restoran?.name || ''}`,
       css: {
-        fontWeight: 'bold',
-        color: 'rgb(15,23,42)',
+        fontWeight: '600',
+        color: 'var(--restaurant-text)',
       },
     },
     'privacy-body-section-body': {
       text: 'Prilikom korištenja naših usluga, rezervacije stola ili narudžbe, \n              prikuplja minimalne neophodne podatke: ime, prezime, kontakt\n              telefon i email adresu, isključivo u svrhu realizacije Vaše\n              usluge.',
       css: {
-        paddingLeft: '1.25rem',
-        fontSize: '0.875rem',
-        lineHeight: '1.625',
-        color: 'rgb(71,85,105)',
+        paddingLeft: '0',
+        fontSize: '1rem',
+        lineHeight: '1.75',
+        color: 'var(--restaurant-text-muted)',
       },
     },
      "select-broj-gostiju-option":{css:{}},
@@ -1671,7 +1768,7 @@ reservations:{
         paddingRight: '1rem',
         paddingBottom: '3rem',
         paddingLeft: '1rem',
-        backgroundColor: 'rgb(250, 250, 250)',
+        backgroundColor: 'var(--restaurant-bg)',
       },
     },
 
@@ -1943,8 +2040,8 @@ reservations:{
         minHeight: '100vh',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundImage: 'linear-gradient(to bottom right, rgb(248,250,252), rgb(241,245,249))',
-        color: 'rgb(30,41,59)',
+        backgroundColor: 'var(--restaurant-bg)',
+        color: 'var(--restaurant-text)',
         paddingTop: '3rem',
         paddingRight: '1rem',
         paddingBottom: '3rem',

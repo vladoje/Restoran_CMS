@@ -43,17 +43,22 @@ function AdminSveRezervacije({
 
   if (!rezervacije || (rezervacije.length === 0 && !filterDatum)) {
     return (
-      <p className="text-gray-500 text-lg mt-10 ml-8">
-        {label === "Predstojece rezervacije"
-          ? " Nema rezervacija u narednih 30 dana."
-          : "Nema zastarjelih rezervacija"}
-      </p>
+      <section className="rounded-3xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 shadow-sm sm:p-6">
+        <h2 className="text-lg font-semibold text-[var(--restaurant-text)]">
+          {label}
+        </h2>
+        <p className="mt-3 rounded-2xl bg-[var(--restaurant-bg-muted)] px-4 py-6 text-sm text-[var(--restaurant-text-muted)]">
+          {label === "Predstojece rezervacije"
+            ? "Nema rezervacija u narednih 30 dana."
+            : "Nema zastarjelih rezervacija."}
+        </p>
+      </section>
     );
   }
 
   return (
-    <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-200 mb-4">
-      <h2 className="text-xl font-semibold mb-5 text-gray-800">
+    <section className="mb-4 rounded-3xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-4 shadow-sm sm:p-6">
+      <h2 className="mb-5 text-xl font-semibold text-[var(--restaurant-text)]">
         {filterDatum ? `Rezervacije za ${filterDatum}` : label}
       </h2>
 
@@ -86,7 +91,7 @@ function AdminSveRezervacije({
           filteredRezervacije={filteredRezervacije}
         />
       )}
-    </div>
+    </section>
   );
 }
 

@@ -1,73 +1,57 @@
 import { FaShieldHalved, FaLock, FaEnvelope } from "react-icons/fa6";
 function Page() {
-  const isDarkMode = true;
   return (
-    <div
-      className={`  ${!isDarkMode ? " bg-background text-text border-border" : "bg-background-dark text-text-dark border-border-dark"} pb-16`}
-    >
-      <main className="max-w-md mx-auto px-6 pt-10">
-        {/* HEADER SEKCIJA */}
-        <div className="flex flex-col items-center mb-10">
-          <div
-            className={`w-16 h-16 ${!isDarkMode ? "bg-secondary" : "bg-secondary-dark"} rounded-2xl flex items-center justify-center text-3xl mb-2`}
-          >
+    <div className="mx-auto w-full max-w-4xl px-4 py-8 pb-16 sm:px-6 sm:py-10">
+      <main>
+        <div className="mb-8 rounded-3xl bg-[var(--restaurant-footer)] px-6 py-7 text-center text-[var(--restaurant-footer-text)] shadow-sm sm:px-8">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--restaurant-accent)] text-2xl text-[var(--restaurant-accent-contrast)]">
             <FaShieldHalved />
           </div>
-          <h1 className="text-2xl font-black  tracking-tight">
+          <h1 className="text-2xl font-bold tracking-tight">
             Politika Privatnosti
           </h1>
-          <p className=" text-xs mt-2 uppercase tracking-widest font-bold">
+          <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-[var(--restaurant-footer-text)]/75">
             Vaša privatnost je prioritet
           </p>
         </div>
 
-        {/* SADRŽAJ */}
-        <div className="space-y-6 animate-fadeIn">
-          <section
-            className={`${!isDarkMode ? "bg-surface" : "bg-surface-dark"} p-6 rounded-3xl border  shadow-sm`}
-          >
-            <div className="flex items-center gap-3 mb-4 ">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <section className="rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 shadow-sm sm:p-6">
+            <div className="mb-4 flex items-center gap-3 text-[var(--restaurant-accent)]">
               <FaLock size={18} />
-              <h3 className="text-sm font-black uppercase tracking-wider">
+              <h2 className="text-sm font-bold uppercase tracking-wider">
                 1. Prikupljanje podataka
-              </h3>
+              </h2>
             </div>
-            <p className="text-sm   leading-relaxed">
+            <p className="text-sm leading-relaxed text-[var(--restaurant-text-muted)]">
               Prikupljamo vaše ime, prezime, email adresu isključivo u svrhu
               poboljšanja vašeg iskustva
             </p>
           </section>
 
-          <section
-            className={` ${!isDarkMode ? "bg-surface" : "bg-surface-dark"} p-6 rounded-3xl border  shadow-sm`}
-          >
-            <div className="flex items-center gap-3 mb-4 ">
+          <section className="rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 shadow-sm sm:p-6">
+            <div className="mb-4 flex items-center gap-3 text-[var(--restaurant-accent)]">
               <FaShieldHalved size={18} />
-              <h3 className="text-sm font-black uppercase tracking-wider">
+              <h2 className="text-sm font-bold uppercase tracking-wider">
                 2. Upotreba podataka
-              </h3>
+              </h2>
             </div>
-            <p className="text-sm   leading-relaxed">
+            <p className="text-sm leading-relaxed text-[var(--restaurant-text-muted)]">
               Vaši podaci se koriste isključivo unutar našeg sistema. Nikada ih
               ne dijelimo sa trećim stranama niti ih koristimo za neželjeni
               marketing (SPAM).
             </p>
           </section>
-          {/* KONTAKT BOX */}
-          <section
-            className={` p-5 rounded-2xl border ${!isDarkMode ? "bg-surface" : "bg-surface-dark"}`}
-          >
+          <section className="rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-bg-muted)] p-5 sm:col-span-2 sm:p-6">
             <div className="flex items-start gap-4">
-              <div className=" mt-1">
+              <div className="mt-1 text-[var(--restaurant-accent)]">
                 <FaEnvelope size={20} />
               </div>
-              <div
-                className={`${!isDarkMode ? "bg-surface" : "bg-surface-dark"}`}
-              >
-                <p className="text-xs  leading-relaxed italic font-medium">
+              <div>
+                <p className="text-sm leading-relaxed text-[var(--restaurant-text-muted)]">
                   Zadnja izmjena: 17.12.2025. <br />
                   Ukoliko imate pitanja, kontaktirajte nas na: <br />
-                  <span className="font-bold not-italic">
+                  <span className="font-semibold text-[var(--restaurant-text)]">
                     support@restorancms.ba
                   </span>
                 </p>
@@ -76,8 +60,7 @@ function Page() {
           </section>
         </div>
 
-        {/* MALI FOOTER ZA STRANICU */}
-        <p className="pt-12 text-center text-[10px]">
+        <p className="pt-8 text-center text-xs text-[var(--restaurant-text-muted)]">
           Korištenjem aplikacije pristajete na gore navedene uslove.
         </p>
       </main>

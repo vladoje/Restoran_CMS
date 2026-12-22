@@ -16,7 +16,7 @@ export default async function Layout({
   // console.log(restaurantSlug);
 
   return (
-    <div className="min-h-screen text-gray-800 flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-[var(--restaurant-bg)] text-[var(--restaurant-text)]">
       <AdminHeader slug={restaurantSlug} />
 
       <main className="flex-1">{children}</main>

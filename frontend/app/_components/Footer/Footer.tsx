@@ -1,6 +1,6 @@
 export const instant = false;
 import Link from 'next/link';
-import Image from 'next/image';
+import SiteLogoImage from '@/app/_components/SiteLogoImage';
 
 import { getServerSession } from 'next-auth';
 import { options } from '../../api/auth/[...nextauth]/options';
@@ -17,13 +17,31 @@ async function Footer({ slug, isEditing = false }: { slug: string; isEditing?: b
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
   return (
-    <footer id="footer" style={json['footer'].css || {}}>
+    <footer
+      id="footer"
+      style={{
+        backgroundColor: 'var(--restaurant-footer)',
+        color: 'var(--restaurant-footer-text)',
+        ...json['footer'].css,
+      }}
+    >
       <div style={json['footer-body'].css || {}}>
         {/* LOGO + TEXT */}
         <div id="footer-body-logo" style={json['footer-body-logo'].css || {}}>
           {footer.hasLogo && (
             <div id="footer-body-logo-image" style={json['footer-body-logo-image'].css || {}}>
-              <Image src={site.logoUrl} alt="logo" width={32} height={32} />
+              <SiteLogoImage
+                src={site.logoUrl}
+                alt=""
+                width={32}
+                height={32}
+                className="h-8 w-8 object-contain"
+                fallbackClassName="h-8 w-8 text-sm"
+                fallbackText={
+                  json['footer-body-logo-image-text']?.text?.trim().charAt(0) ||
+                  'R'
+                }
+              />
               <span
                 id="footer-body-logo-image-text"
                 style={json['footer-body-logo-image-text'].css || {}}

@@ -31,7 +31,19 @@ async function Page({
   );
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <header>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--restaurant-secondary)]">
+          Upravljanje
+        </p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight text-[var(--restaurant-text)]">
+          Rezervacije
+        </h1>
+        <p className="mt-2 text-sm text-[var(--restaurant-text-muted)]">
+          Pregledajte predstojeće i ranije rezervacije za svoj restoran.
+        </p>
+      </header>
+      <div className="space-y-6">
       <AdminSveRezervacije
         stolovi={stolovi}
         radnoVrijeme={radnoVrijeme}
@@ -43,6 +55,7 @@ async function Page({
         label="Stare rezervacije"
         sortedRezervacija={stareRezervacije}
       />
+      </div>
     </div>
   );
 }

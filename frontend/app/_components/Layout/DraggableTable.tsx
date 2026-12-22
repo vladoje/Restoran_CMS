@@ -37,7 +37,7 @@ export function PropTable({ table, scale, disab }: Props) {
       {...attributes}
       className={`absolute m-auto rounded-lg flex border items-center justify-center text-xs font-medium ${disab ? "cursor-move" : "cursor-not-allowed"}
         ${isDragging ? " opacity-80" : ""}
-       bg-white text-gray-700  hover:bg-gray-50
+       border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] text-[var(--restaurant-text)] hover:bg-[var(--restaurant-bg-muted)]
       `}
     >
       {table.tableNumber}
@@ -81,7 +81,7 @@ export function DraggableTable({ table, scale }: Props) {
       {...attributes}
       className={`absolute rounded-lg flex items-center justify-center text-xs font-medium cursor-move 
         ${isDragging ? " opacity-80" : ""}
-       bg-white text-gray-700 border hover:bg-gray-50
+       border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] text-[var(--restaurant-text)] hover:bg-[var(--restaurant-bg-muted)]
       `}
     >
       {table.tableNumber}

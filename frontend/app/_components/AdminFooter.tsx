@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import SiteLogoImage from "@/app/_components/SiteLogoImage";
 
 
 
@@ -22,11 +22,13 @@ async function Footer({ slug }: { slug: string }) {
         {/* LOGO + TEXT */}
         <div className="flex flex-col gap-3 max-w-sm">
           <div className="flex items-center gap-2">
-            <Image
-              src={site?.logoUrl || "https://picsum.photos/200"}
-              alt="logo"
+            <SiteLogoImage
+              src={site?.logoUrl}
+              alt=""
               width={32}
               height={32}
+              className="h-8 w-8 object-contain"
+              fallbackClassName="h-8 w-8 text-sm"
             />
             <span className="font-semibold text-lg">{footer.text}</span>
           </div>

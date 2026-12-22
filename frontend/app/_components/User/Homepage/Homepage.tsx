@@ -1,8 +1,9 @@
 export const instant = false;
-import { twj } from "tw-to-css";
 import { getServerSession } from "next-auth";
 import NewUserDashboard from "@/app/_components/NewUserDashboard";
-import createGlobalStylesObject from "@/app/_lib/CMS/createGlobalStylesObject";
+import createGlobalStylesObject, {
+  getGlobalColorValue,
+} from "@/app/_lib/CMS/createGlobalStylesObject";
 import { options } from "@/app/api/auth/[...nextauth]/options";
 import { _json, convertJSON, getDefaultGlobalStyles } from "@/app/[restaurantSlug]/(user)/_json";
 import BrzeAkcije from '@/app/_components/User/Homepage/BrzeAkcije';
@@ -11,6 +12,7 @@ import HomepageReservationList from '@/app/_components/User/Homepage/HomepageRes
 import { getNewAndOldAndSiteAndRestoranAndSalaAndTables } from "@/app/_lib/getRestoranSalaTablesMix";
 import { Rezervacija } from "@/app/_lib/Interfaces";
 import { connection } from "next/server";
+  import fs from "fs"
 async function Homepage({
   slug,
   preset,
@@ -24,17 +26,20 @@ async function Homepage({
   const session = await getServerSession(options);
   if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
 
-const {restoran,site,tables:allTables,activeReservations} = await getNewAndOldAndSiteAndRestoranAndSalaAndTables(session.user.id);
+const {restoran,site,tables:allTables,activeReservations} = await getNewAndOldAndSiteAndRestoranAndSalaAndTables(session.user.id, slug);
 
 
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
-
-  return (
+  //again make json.txt 
+fs.writeFileSync(`./json.txt`, JSON.stringify(json, null, 2), 'utf-8');
+return (
     <div
-      style={twj(
-        `bg-${globalStyles.bg} text-${globalStyles.text} max-w-6xl mx-auto px-4 py-8`
-      )}
+      className="mx-auto max-w-6xl px-4 py-8"
+      style={{
+        backgroundColor: getGlobalColorValue(globalStyles.bg),
+        color: getGlobalColorValue(globalStyles.text),
+      }}
     >
       <RestaurantHeader json={json} />
 

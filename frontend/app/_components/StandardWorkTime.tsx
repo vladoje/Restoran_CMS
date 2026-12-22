@@ -90,10 +90,10 @@ function StandardWorkTime({ openingHours }: { openingHours: OpeningHour[] }) {
     }
   }, [state]);
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-md overflow-hidden">
+    <div className="overflow-hidden rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] shadow-sm">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-5 bg-gray-50/50 border-b border-gray-100"
+        className="flex w-full items-center justify-between border-b border-[var(--restaurant-border)] bg-[var(--restaurant-bg-muted)]/50 p-5 text-left transition hover:bg-[var(--restaurant-bg-muted)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--restaurant-accent)]"
       >
         <div className="flex items-center gap-3 font-bold text-gray-700">
           <Settings2 className="w-5 h-5 text-indigo-600" />
@@ -172,8 +172,8 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className={`w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all 
-        ${pending ? "bg-gray-400 cursor-not-allowed" : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg"}`}
+      className={`flex w-full items-center justify-center gap-2 rounded-xl py-4 font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]
+        ${pending ? "cursor-not-allowed bg-gray-400 text-white" : "bg-[var(--restaurant-accent)] text-[var(--restaurant-accent-contrast)] shadow-sm hover:bg-[var(--restaurant-accent-hover)] active:scale-[0.99]"}`}
     >
       {pending ? (
         <span className="flex items-center gap-2">

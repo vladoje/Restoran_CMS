@@ -26,7 +26,7 @@ if (!session?.user) return <NewUserDashboard restaurantSlug={slug} />;
 
 const [reservation, everything] = await Promise.all([
   getReservation(Number(res)),
-  getEverything(session.user.id),
+  getEverything(session.user.id, slug),
 ]);
 
 if (!reservation || Object.keys(reservation).length === 0)

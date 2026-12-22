@@ -1,12 +1,11 @@
 "use client"
 import { Dispatch, SetStateAction } from "react";
 const colorPresets = [
-  "#000000",
-
-  "#ef4444",
-  "#3b82f6",
-  "#22c55e",
-  "#eab308",
+  "#2d211b",
+  "#7b2937",
+  "#a95864",
+  "#a47c48",
+  "#687252",
 ];
 
 import {

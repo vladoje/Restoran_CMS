@@ -87,7 +87,7 @@ export function FloorPlan({
         </div>
 
         <Modal.Window name="tableForm">
-          <div className="text-gray-900 bg-white">
+          <div className="rounded-2xl bg-[var(--restaurant-surface)] p-5 text-[var(--restaurant-text)]">
             <p>Sto broj {selectedSto?.tableNumber}</p>
             <br />
             <InputNumber
@@ -116,8 +116,7 @@ export function FloorPlan({
                 toast.success("Uspješno sačuvano");
                 close();
               }}
-              className="mt-2 w-full rounded-lg bg-gray-900 text-white py-2 text-sm font-medium 
-             hover:bg-gray-800 transition active:scale-[0.98]"
+              className="mt-2 w-full rounded-lg bg-[var(--restaurant-accent)] py-2 text-sm font-medium text-[var(--restaurant-accent-contrast)] transition hover:bg-[var(--restaurant-accent-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]"
             >
               Sačuvaj promjene
             </button>
@@ -133,8 +132,7 @@ export function FloorPlan({
                 toast.success("Uspjesno obrisan sto");
                 close();
               }}
-              className="mt-4 w-full rounded-lg bg-red-800 text-white py-2 text-sm font-medium 
-             hover:bg-red-600 transition active:scale-[0.98]"
+              className="mt-4 w-full rounded-lg bg-[var(--status-danger-700)] py-2 text-sm font-medium text-white transition hover:bg-[var(--status-danger-800)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--status-danger-700)]"
             >Obrisi sto</button>
           </div>
         </Modal.Window>
@@ -165,7 +163,7 @@ export function FloorPlan({
                 toast.error(res?.error || "");
               }
             }}
-            className="text-gray-900 bg-white"
+            className="rounded-2xl bg-[var(--restaurant-surface)] p-5 text-[var(--restaurant-text)]"
           >
             <InputNumber
               label="Podesite sirinu sale"
@@ -178,8 +176,7 @@ export function FloorPlan({
               setValue={setHeight2}
             />
             <button
-              className="mt-4 w-full rounded-lg bg-gray-900 text-white py-2 text-sm font-medium 
-             hover:bg-gray-800 transition active:scale-[0.98]"
+              className="mt-4 w-full rounded-lg bg-[var(--restaurant-accent)] py-2 text-sm font-medium text-[var(--restaurant-accent-contrast)] transition hover:bg-[var(--restaurant-accent-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]"
             >
               Sačuvaj promjene
             </button>

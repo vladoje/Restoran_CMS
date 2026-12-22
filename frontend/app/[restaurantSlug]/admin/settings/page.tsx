@@ -18,10 +18,18 @@ async function Page({
   ]);
   if (!session?.user) return <NewUserDashboard restaurantSlug={restaurantSlug} />;
   return (
-    <div className="mt-8">
-      <h1 className="text-3xl font-bold m-6">
-        Osnovni podaci o vasem restoranu
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <header>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--restaurant-secondary)]">
+        Podešavanja
+      </p>
+      <h1 className="mt-1 text-3xl font-bold tracking-tight text-[var(--restaurant-text)]">
+        Podaci o restoranu
       </h1>
+      <p className="mt-2 text-sm text-[var(--restaurant-text-muted)]">
+        Ažurirajte osnovne informacije koje se koriste na vašoj stranici.
+      </p>
+      </header>
       <SettingsInputs restoran={restoran} />
     </div>
   );

@@ -26,8 +26,8 @@ export default function SpecialDatesList({
   const visibleDates = sortedDates.slice(0, visibleCount);
 
   return (
-    <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-200 mb-12">
-      <h2 className="text-lg font-semibold mb-4 text-gray-800">
+    <div className="mb-6 rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] p-5 shadow-sm sm:p-6">
+      <h2 className="mb-4 text-lg font-semibold text-[var(--restaurant-text)]">
         Specijalni datumi
       </h2>
 
@@ -39,7 +39,7 @@ export default function SpecialDatesList({
           return (
             <li
               key={d.slobodanDanId}
-              className="py-4 flex justify-between items-center gap-4"
+              className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
             >
               {/* LEFT */}
               <div>
@@ -56,8 +56,8 @@ export default function SpecialDatesList({
               <div
                 className={`text-sm font-semibold px-3 py-1 rounded-lg ${
                   d.isOpen
-                    ? "bg-green-50 text-green-700"
-                    : "bg-red-50 text-red-600"
+                    ? "bg-green-50 text-green-700 ring-1 ring-green-200"
+                    : "bg-red-50 text-red-700 ring-1 ring-red-200"
                 }`}
               >
                 {d.isOpen

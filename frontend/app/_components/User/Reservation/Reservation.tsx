@@ -19,7 +19,7 @@ rezervacije,
     tables:allTables,
     openingHours,
     slobodniDani:specialDates
-  } =await getEverything(session.user.id);
+  } =await getEverything(session.user.id, slug);
   
 // console.log("all tables:",allTables);
 

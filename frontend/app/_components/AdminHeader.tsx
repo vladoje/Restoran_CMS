@@ -43,48 +43,53 @@ import Link from "next/link";
 import {  getSiteWithSlug } from "../_lib/getRestoran";
 
 
-import Image from "next/image";
+import SiteLogoImage from "@/app/_components/SiteLogoImage";
 
 
 async function Header({ slug }: { slug: string }) {
   const {site} =await getSiteWithSlug(slug);
 
-  const header = {
-    classname:
-      "bg-white text-black shadow-md p-4 h-16 flex items-center justify-between",
-    text: "TEST-RESTORAN",
-  };
-
   return (
-    // "sticky" drži header na vrhu dok skroluješ, "backdrop-blur" pravi onaj Apple-ov efekat stakla
-<header className="sticky top-0 z-50 h-16 w-full border-b bg-white">
-  <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6">
-        {/* LOGO */}
-
-        <Link href={`/${slug}/admin`} className="flex items-center gap-2">
-          <Image
-            src={site?.logoUrl || "https://picsum.photos/200"}
-            alt="logo"
-            width={32}
-            height={32}
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--restaurant-border)] bg-[var(--restaurant-surface)]/95 shadow-sm backdrop-blur">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <Link
+          href={`/${slug}/admin`}
+          className="flex w-fit shrink-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]"
+        >
+          <SiteLogoImage
+            src={site?.logoUrl}
+            alt=""
+            width={36}
+            height={36}
+            className="rounded-md object-cover"
+            fallbackClassName="h-9 w-9 text-sm"
           />
-          <span className="font-semibold text-lg">{header.text}</span>
+          <span className="leading-tight">
+            <span className="block text-sm font-bold tracking-wide text-[var(--restaurant-text)]">
+              RESTORAN CMS
+            </span>
+            <span className="block text-xs text-[var(--restaurant-text-muted)]">
+              Administracija
+            </span>
+          </span>
         </Link>
 
-        {/* NAV */}
-        <nav className="flex items-center gap-6">
+        <nav
+          aria-label="Administracija"
+          className="flex min-w-0 items-center gap-1 overflow-x-auto pb-1 lg:justify-end lg:pb-0"
+        >
           {links(slug).map((link, i) => (
             <Link
               key={i}
               href={link.url}
-              className="text-sm font-medium hover:opacity-70 transition"
+              className="shrink-0 rounded-full px-3 py-2 text-sm font-medium text-[var(--restaurant-text-muted)] transition hover:bg-[var(--restaurant-accent-soft)] hover:text-[var(--restaurant-accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--restaurant-accent)]"
             >
               {link.text}
             </Link>
           ))}
           <Link
             href={`/${slug}`}
-             className="text-sm font-medium hover:opacity-70 transition"
+            className="ml-1 shrink-0 rounded-full border border-[var(--restaurant-border)] px-3 py-2 text-sm font-semibold text-[var(--restaurant-accent)] transition hover:bg-[var(--restaurant-accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--restaurant-accent)]"
           >
             User stranica
           </Link>

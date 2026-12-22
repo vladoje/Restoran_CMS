@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Plus, UsersRound } from "lucide-react";
 import Modal from "../Modal";
 import PrezentacijaSale from "../PrezentacijaSale/PrezentacijaSale";
 import { Sala, Sto } from "@/app/_lib/Interfaces";
@@ -47,11 +48,12 @@ function TwoButtons({
 
   return (
     <Modal>
-      <div className="flex gap-4 my-6 ">
+      <div className="my-4 flex flex-col gap-3 sm:flex-row">
         {/* QUICK: odmah rezervacija */}
         <Modal.Open opens="smjesti">
-          <button className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl shadow-md transition-all duration-200 active:scale-95">
-            🔀 Smjesti goste
+          <button className="flex items-center justify-center gap-2 rounded-xl bg-[var(--restaurant-accent)] px-5 py-3 font-semibold text-[var(--restaurant-accent-contrast)] shadow-sm transition hover:bg-[var(--restaurant-accent-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]">
+            <UsersRound aria-hidden="true" size={18} />
+            Smjesti goste
           </button>
         </Modal.Open>
 
@@ -59,9 +61,10 @@ function TwoButtons({
 
         <Link
           href={`/${restoran.slug}/admin/rezervisi`}
-          className="flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 px-5 py-3 rounded-xl shadow-sm transition-all duration-200 active:scale-95"
+          className="flex items-center justify-center gap-2 rounded-xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] px-5 py-3 font-semibold text-[var(--restaurant-text)] shadow-sm transition hover:bg-[var(--restaurant-bg-muted)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--restaurant-accent)]"
         >
-          ➕ Nova rezervacija
+          <Plus aria-hidden="true" size={18} />
+          Nova rezervacija
         </Link>
       </div>
       <Modal.Window name="smjesti">

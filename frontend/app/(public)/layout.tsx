@@ -2,9 +2,9 @@ import Link from "next/link";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-[var(--restaurant-bg)] text-[var(--restaurant-text)]">
       {/* Navigation Bar */}
-      <nav className="bg-white border-b border-gray-200">
+      <nav className="border-b border-[var(--restaurant-border)] bg-[var(--restaurant-surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-8">
@@ -31,7 +31,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
       {children}
-      <footer className="bg-white border-t border-gray-200">
+      <footer className="border-t border-[var(--restaurant-border)] bg-[var(--restaurant-surface)]">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="text-center text-sm text-gray-500">
             © 2026 RestaurantSaaS. Sva prava zadržana.

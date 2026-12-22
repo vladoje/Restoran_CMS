@@ -9,7 +9,7 @@ export async function updateSpecialDates(
 ) {
   try {
     const supabase = await createClient(await cookies());
-    console.log(slobodniDani);
+    // console.log(slobodniDani);
     const postojeci = slobodniDani.filter((dan) => dan.slobodanDanId !== -1);
     const novi = slobodniDani.filter((dan) => dan.slobodanDanId === -1);
     if (!Number.isInteger(restoranId)) {

@@ -26,12 +26,29 @@ restoran:Restoran;
  const json = useClientJSON().json;
 
   return (
-    <div id='privacy' style={json['privacy']?.css || {}}>
+    <div
+      id="privacy"
+      className="mx-auto flex w-full flex-col bg-[var(--restaurant-bg)]"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1.5rem',
+        ...json['privacy']?.css,
+      }}
+    >
       {/* HEADER */}
       <PrivacyHeader restaurantName={restoran.name} json={json} isEditing={isEditing} />
 
       {/* SADRŽAJ DOKUMENTA */}
-      <div id='privacy-body' style={json['privacy-body']?.css || {}}>
+      <div
+        id="privacy-body"
+        className="grid"
+        style={{
+          display: 'grid',
+          gap: '1rem',
+          ...json['privacy-body']?.css,
+        }}
+      >
         {/* Sekcija 1 */}
         <PrivacySection
           title={json['privacy-body-section-header-naslov']?.text}
@@ -61,7 +78,13 @@ restoran:Restoran;
       </div>
 
       {/* FOOTER */}
-      <p id="privacy-footer" style={json['privacy-footer']?.css || {}}>{json['privacy-footer']?.text}</p>
+      <p
+        id="privacy-footer"
+        className="rounded-xl border-l-2 border-[var(--restaurant-secondary)] bg-[var(--restaurant-bg-muted)] px-4 py-4 text-sm leading-6 text-[var(--restaurant-text-muted)]"
+        style={json['privacy-footer']?.css || {}}
+      >
+        {json['privacy-footer']?.text}
+      </p>
     </div>
   );
 }

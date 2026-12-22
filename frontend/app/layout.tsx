@@ -29,20 +29,68 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const theme = createTheme({
-    primaryColor: "indigo",
+    primaryColor: "brand",
 
     colors: {
       brand: [
-        "#eef2ff",
-        "#e0e7ff",
-        "#c7d2fe",
-        "#a5b4fc",
-        "#818cf8",
-        "#6366f1",
-        "#4f46e5",
-        "#4338ca",
-        "#3730a3",
-        "#312e81",
+        "#f8eeee",
+        "#f1e0e1",
+        "#e6c6c9",
+        "#d7a4aa",
+        "#c27e88",
+        "#a95864",
+        "#7b2937",
+        "#63202c",
+        "#4f1d27",
+        "#401820",
+      ],
+      green: [
+        "var(--status-success-50)",
+        "var(--status-success-100)",
+        "var(--status-success-200)",
+        "var(--status-success-300)",
+        "var(--status-success-400)",
+        "var(--status-success-500)",
+        "var(--status-success-600)",
+        "var(--status-success-700)",
+        "var(--status-success-800)",
+        "var(--status-success-900)",
+      ],
+      success: [
+        "var(--status-success-50)",
+        "var(--status-success-100)",
+        "var(--status-success-200)",
+        "var(--status-success-300)",
+        "var(--status-success-400)",
+        "var(--status-success-500)",
+        "var(--status-success-600)",
+        "var(--status-success-700)",
+        "var(--status-success-800)",
+        "var(--status-success-900)",
+      ],
+      red: [
+        "var(--status-danger-50)",
+        "var(--status-danger-100)",
+        "var(--status-danger-200)",
+        "var(--status-danger-300)",
+        "var(--status-danger-400)",
+        "var(--status-danger-500)",
+        "var(--status-danger-600)",
+        "var(--status-danger-700)",
+        "var(--status-danger-800)",
+        "var(--status-danger-900)",
+      ],
+      danger: [
+        "var(--status-danger-50)",
+        "var(--status-danger-100)",
+        "var(--status-danger-200)",
+        "var(--status-danger-300)",
+        "var(--status-danger-400)",
+        "var(--status-danger-500)",
+        "var(--status-danger-600)",
+        "var(--status-danger-700)",
+        "var(--status-danger-800)",
+        "var(--status-danger-900)",
       ],
     },
 
@@ -86,7 +134,22 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <div>
-          <Toaster />
+          <Toaster
+            toastOptions={{
+              success: {
+                iconTheme: {
+                  primary: "var(--status-success-600)",
+                  secondary: "var(--status-success-50)",
+                },
+              },
+              error: {
+                iconTheme: {
+                  primary: "var(--status-danger-600)",
+                  secondary: "var(--status-danger-50)",
+                },
+              },
+            }}
+          />
         </div>
         <MantineProvider theme={theme}>
           <DatesProvider settings={{ locale: "sr" }}>
