@@ -7,8 +7,11 @@ import { Foooter, Headerr, MojJSON, Restoran } from '@/app/_lib/Interfaces';
 * 
 * 
 * smjesti goste neradnim danom ne radi
-* icon selector
 * newUserDashboard i admin verzija istog, trenutna je ocajna
+* 
+* prebaciti BE na express
+* funkcija koja povlaci rezervacije i sajt povlaci i json izgled sajta za svaku rezervaciju. Odabrati samo odredjena polja 
+* header i footer ne trebaju json iz baze
 * */
 
 //https://nbrpipqxlnihbtkwdxoi.supabase.co/storage/v1/object/public/site_logos/

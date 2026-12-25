@@ -1,0 +1,2068 @@
+{
+  "input": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "width": "100%",
+      "outline": "2px solid rgba(0 ,0 ,0 , 0)",
+      "fontSize": "1rem",
+      "fontWeight": "500",
+      "lineHeight": "1.5rem",
+      "paddingTop": "0.875rem",
+      "borderColor": "var(--restaurant-border)",
+      "paddingLeft": "1.25rem",
+      "borderRadius": "1rem",
+      "paddingRight": "1.25rem",
+      "outlineOffset": "2px",
+      "paddingBottom": "0.875rem",
+      "borderTopWidth": "2px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "2px",
+      "borderRightWidth": "2px",
+      "borderBottomWidth": "2px",
+      "transitionDuration": "150ms",
+      "transitionProperty": "all",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "footer": {
+    "css": {
+      "color": "var(--restaurant-footer-text)",
+      "width": "100%",
+      "marginTop": "4rem",
+      "borderTopColor": "var(--restaurant-footer)",
+      "borderTopStyle": "solid",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-footer)"
+    }
+  },
+  "header": {
+    "css": {
+      "top": "0px",
+      "color": "var(--restaurant-text)",
+      "width": "100%",
+      "zIndex": "50",
+      "maxWidth": "100%",
+      "position": "sticky",
+      "boxSizing": "border-box",
+      "paddingTop": "0.75rem",
+      "borderColor": "var(--restaurant-border)",
+      "paddingLeft": "0.75rem",
+      "paddingRight": "0.75rem",
+      "paddingBottom": "0.75rem",
+      "backgroundColor": "var(--restaurant-bg)",
+      "borderBottomStyle": "solid",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "window": {
+    "css": {
+      "gap": "1.5rem",
+      "display": "flex",
+      "flexDirection": "column"
+    }
+  },
+  "potvrdi": {
+    "css": {
+      "color": "var(--restaurant-surface)",
+      "width": "100%",
+      "marginTop": "0.5rem",
+      "paddingTop": "0.75rem",
+      "borderRadius": "0.75rem",
+      "paddingBottom": "0.75rem",
+      "backgroundColor": "var(--restaurant-accent)"
+    },
+    "text": "Potvrdite rezervaciju"
+  },
+  "privacy": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "width": "100%",
+      "maxWidth": "52rem",
+      "boxSizing": "border-box",
+      "minHeight": "60vh",
+      "marginLeft": "auto",
+      "paddingTop": "0",
+      "marginRight": "auto",
+      "paddingLeft": "0",
+      "paddingRight": "0",
+      "paddingBottom": "0",
+      "MozOsxFontSmoothing": "grayscale",
+      "WebkitFontSmoothing": "antialiased"
+    }
+  },
+  "profile": {
+    "css": {
+      "maxWidth": "32rem",
+      "marginLeft": "auto",
+      "marginRight": "auto"
+    }
+  },
+  "homepage": {
+    "css": {}
+  },
+  "bez-stola": {
+    "text": "Niste izabrali sto"
+  },
+  "login-card": {
+    "css": {
+      "gap": "1.5rem",
+      "display": "flex",
+      "boxShadow": "0 20px 25px -5px rgba(226,232,240,0.8), 0 8px 10px -6px rgba(226,232,240,0.8)",
+      "paddingTop": "2rem",
+      "borderColor": "rgba(226,232,240,0.6)",
+      "borderStyle": "solid",
+      "paddingLeft": "2rem",
+      "borderRadius": "1.5rem",
+      "paddingRight": "2rem",
+      "flexDirection": "column",
+      "paddingBottom": "2rem",
+      "backdropFilter": "blur(12px)",
+      "borderTopWidth": "1px",
+      "backgroundColor": "rgba(255,253,249,0.92)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "footer-body": {
+    "css": {
+      "gap": "2rem",
+      "display": "flex",
+      "maxWidth": "80rem",
+      "marginLeft": "auto",
+      "paddingTop": "2.5rem",
+      "marginRight": "auto",
+      "paddingLeft": "1.5rem",
+      "paddingRight": "1.5rem",
+      "flexDirection": "column",
+      "paddingBottom": "2.5rem"
+    }
+  },
+  "header-logo": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "maxWidth": "50%",
+      "minWidth": "0",
+      "alignItems": "center",
+      "flexShrink": "1",
+      "textDecoration": "none"
+    }
+  },
+  "input-label": {
+    "css": {
+      "display": "block",
+      "fontSize": "0.75rem",
+      "fontWeight": "bold",
+      "lineHeight": "1rem",
+      "marginLeft": "0.25rem",
+      "marginBottom": "0.5rem",
+      "letterSpacing": "0.025em",
+      "textTransform": "uppercase"
+    }
+  },
+  "login-title": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "2.25rem",
+      "marginTop": "0",
+      "textAlign": "center",
+      "fontWeight": "bold",
+      "lineHeight": "2.5rem",
+      "marginLeft": "0",
+      "marginRight": "0",
+      "marginBottom": "0",
+      "letterSpacing": "-0.025em"
+    },
+    "text": "Dobrodošli nazad"
+  },
+  "poruka-text": {
+    "css": {
+      "width": "100%",
+      "resize": "none",
+      "paddingTop": "0.5rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "0.5rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "0.5rem",
+      "paddingBottom": "0.5rem",
+      "borderTopWidth": "1px",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Specijalni zahtjevi..."
+  },
+  "res-detalji": {
+    "css": {
+      "gap": "1.25rem",
+      "display": "flex",
+      "boxShadow": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)",
+      "paddingTop": "1rem",
+      "paddingLeft": "1rem",
+      "borderRadius": "1rem",
+      "paddingRight": "1rem",
+      "flexDirection": "column",
+      "paddingBottom": "1rem",
+      "backgroundColor": "var(--restaurant-surface)"
+    }
+  },
+  "user-avatar": {
+    "css": {
+      "display": "flex",
+      "alignItems": "center",
+      "marginBottom": "2.5rem",
+      "flexDirection": "column"
+    }
+  },
+  "close-button": {
+    "css": {
+      "flex": "1 1 0%",
+      "color": "var(--restaurant-text)",
+      "fontSize": "0.875rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem",
+      "paddingTop": "0.75rem",
+      "borderColor": "var(--restaurant-border)",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "0.75rem",
+      "borderTopWidth": "2px",
+      "backgroundColor": "var(--restaurant-bg-muted)",
+      "borderLeftWidth": "2px",
+      "borderRightWidth": "2px",
+      "borderBottomWidth": "2px"
+    },
+    "text": "Odustani"
+  },
+  "izabrani-sto": {
+    "css": {
+      "fontSize": "0.875rem",
+      "paddingTop": "0.75rem",
+      "paddingLeft": "0.75rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "0.75rem",
+      "paddingBottom": "0.75rem",
+      "backgroundColor": "var(--restaurant-bg-muted)"
+    },
+    "text": "Sto {tableNumber} (kapacitet {capacity})"
+  },
+  "login-footer": {
+    "css": {
+      "color": "rgb(100,116,139)",
+      "fontSize": "0.875rem",
+      "textAlign": "center",
+      "lineHeight": "1.25rem"
+    },
+    "text": "Još nemate nalog?"
+  },
+  "login-header": {
+    "css": {
+      "display": "flex",
+      "alignItems": "center",
+      "flexDirection": "column"
+    }
+  },
+  "login-inputs": {
+    "css": {
+      "gap": "1rem",
+      "display": "flex",
+      "flexDirection": "column"
+    }
+  },
+  "login-submit": {
+    "css": {
+      "color": "var(--restaurant-surface)",
+      "width": "100%",
+      "cursor": "pointer",
+      "boxShadow": "0 10px 15px -3px rgba(79,70,229,0.2)",
+      "fontWeight": "bold",
+      "paddingTop": "0.875rem",
+      "transition": "all 150ms",
+      "borderColor": "rgba(0 ,0 ,0 , 0)",
+      "borderStyle": "none",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "1rem",
+      "letterSpacing": "0.025em",
+      "paddingBottom": "0.875rem",
+      "borderTopWidth": "0",
+      "backgroundColor": "var(--restaurant-accent)",
+      "borderLeftWidth": "0",
+      "borderRightWidth": "0",
+      "borderBottomWidth": "0"
+    },
+    "text": "Uloguj se"
+  },
+  "poruka-label": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.875rem",
+      "marginBottom": "0.5rem"
+    },
+    "text": "Poruka restoranu"
+  },
+  "privacy-body": {
+    "css": {
+      "gap": "1rem",
+      "display": "grid",
+      "marginTop": "0",
+      "marginBottom": "0"
+    }
+  },
+  "privacy-info": {
+    "css": {
+      "gap": "0.75rem",
+      "color": "var(--restaurant-text-muted)",
+      "border": "1px solid var(--restaurant-border)",
+      "display": "flex",
+      "padding": "1.25rem",
+      "fontSize": "0.875rem",
+      "marginTop": "0",
+      "alignItems": "flex-start",
+      "lineHeight": "1.625",
+      "borderRadius": "1rem",
+      "backgroundColor": "var(--restaurant-bg-muted)"
+    }
+  },
+  "reservations": {
+    "css": {}
+  },
+  "login-buttons": {
+    "css": {
+      "gap": "0.75rem",
+      "display": "flex",
+      "paddingTop": "0.5rem",
+      "flexDirection": "column"
+    }
+  },
+  "login-content": {
+    "css": {
+      "gap": "2rem",
+      "width": "100%",
+      "display": "flex",
+      "maxWidth": "28rem",
+      "flexDirection": "column"
+    }
+  },
+  "login-loading": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "center"
+    },
+    "text": "Provjera podataka..."
+  },
+  "login-options": {
+    "css": {
+      "display": "flex",
+      "fontSize": "0.875rem",
+      "alignItems": "center",
+      "lineHeight": "1.25rem",
+      "paddingTop": "0",
+      "paddingLeft": "0.125rem",
+      "paddingRight": "0.125rem",
+      "paddingBottom": "0",
+      "justifyContent": "space-between"
+    }
+  },
+  "login-spinner": {
+    "css": {
+      "width": "1.25rem",
+      "height": "1.25rem",
+      "animation": "login-spin 1s linear infinite",
+      "borderColor": "var(--restaurant-surface)",
+      "borderStyle": "solid",
+      "borderRadius": "9999px",
+      "borderTopColor": "rgba(0 ,0 ,0 , 0)",
+      "borderTopWidth": "3px",
+      "borderLeftWidth": "3px",
+      "borderRightWidth": "3px",
+      "borderBottomWidth": "3px"
+    }
+  },
+  "register-card": {
+    "css": {
+      "gap": "1.5rem",
+      "display": "flex",
+      "boxShadow": "0 20px 25px -5px rgba(226,232,240,0.8), 0 8px 10px -6px rgba(226,232,240,0.8)",
+      "paddingTop": "2rem",
+      "borderColor": "rgba(226,232,240,0.6)",
+      "borderStyle": "solid",
+      "paddingLeft": "2rem",
+      "borderRadius": "1.5rem",
+      "paddingRight": "2rem",
+      "flexDirection": "column",
+      "paddingBottom": "2rem",
+      "backdropFilter": "blur(12px)",
+      "borderTopWidth": "1px",
+      "backgroundColor": "rgba(255,253,249,0.92)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "reserve-table": {
+    "css": {
+      "maxWidth": "80rem",
+      "minHeight": "100vh",
+      "marginLeft": "auto",
+      "paddingTop": "1.5rem",
+      "marginRight": "auto",
+      "paddingLeft": "1rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "1.5rem"
+    }
+  },
+  "vrijeme-label": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.875rem",
+      "marginBottom": "0.5rem"
+    },
+    "text": "Vrijeme"
+  },
+  "login-subtitle": {
+    "css": {
+      "color": "rgb(100,116,139)",
+      "fontSize": "0.875rem",
+      "fontStyle": "italic",
+      "marginTop": "0.5rem",
+      "textAlign": "center",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem"
+    },
+    "text": "Ulogujte se na vaš nalog"
+  },
+  "naslov-detalji": {
+    "css": {
+      "fontSize": "1.125rem",
+      "fontWeight": "bold"
+    },
+    "text": "Detalji rezervacije"
+  },
+  "privacy-footer": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "padding": "1rem",
+      "fontSize": "0.875rem",
+      "maxWidth": "none",
+      "marginTop": "0",
+      "textAlign": "left",
+      "borderLeft": "2px solid var(--restaurant-secondary)",
+      "lineHeight": "1.625",
+      "marginLeft": "auto",
+      "marginRight": "auto",
+      "borderRadius": "0.75rem",
+      "backgroundColor": "var(--restaurant-bg-muted)"
+    },
+    "text": "  Ova politika privatnosti je pravno obavezujuća između Vas kao korisnika\n        i ugostiteljskog objekta TEST. Platforma restoranCMS pruža\n        isključivo tehničku infrastrukturu."
+  },
+  "privacy-header": {
+    "css": {
+      "gap": "0.5rem",
+      "border": "1px solid var(--restaurant-border)",
+      "display": "flex",
+      "padding": "2rem",
+      "boxShadow": "0 12px 30px rgba(45, 33, 27, 0.06)",
+      "textAlign": "left",
+      "alignItems": "flex-start",
+      "borderRadius": "1.5rem",
+      "marginBottom": "0",
+      "flexDirection": "column",
+      "backgroundColor": "var(--restaurant-surface)"
+    }
+  },
+  "profile-inputs": {
+    "css": {
+      "marginTop": "calc(1rem * calc(1 - 0))",
+      "marginBottom": "calc(1rem * 0)"
+    }
+  },
+  "register-title": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "2.25rem",
+      "marginTop": "0",
+      "textAlign": "center",
+      "fontWeight": "bold",
+      "lineHeight": "2.5rem",
+      "marginLeft": "0",
+      "marginRight": "0",
+      "marginBottom": "0",
+      "letterSpacing": "-0.025em"
+    },
+    "text": "Dobrodošli"
+  },
+  "window-buttons": {
+    "css": {
+      "gap": "0.75rem",
+      "display": "flex",
+      "justifyContent": "flex-end"
+    }
+  },
+  "footer-reserved": {
+    "css": {
+      "width": "fit-content",
+      "opacity": "0.6",
+      "fontSize": "0.75rem",
+      "textAlign": "center",
+      "lineHeight": "1rem",
+      "paddingTop": "1rem",
+      "paddingLeft": "1rem",
+      "paddingBottom": "1rem"
+    },
+    "text": "© 2026 . Sva prava zadržana."
+  },
+  "homepage-header": {
+    "css": {
+      "paddingTop": "2rem",
+      "borderColor": "var(--restaurant-border)",
+      "paddingLeft": "2rem",
+      "borderRadius": "0.5rem",
+      "marginBottom": "2rem",
+      "paddingRight": "2rem",
+      "paddingBottom": "2rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-bg-muted)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "login-container": {
+    "css": {
+      "display": "flex",
+      "minHeight": "100vh",
+      "alignItems": "center",
+      "paddingTop": "3rem",
+      "paddingLeft": "1rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "3rem",
+      "justifyContent": "center",
+      "backgroundColor": "var(--restaurant-bg)"
+    }
+  },
+  "profile-actions": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "marginTop": "0",
+      "alignItems": "center",
+      "flexDirection": "column"
+    }
+  },
+  "register-footer": {
+    "css": {
+      "color": "rgb(100,116,139)",
+      "fontSize": "0.875rem",
+      "textAlign": "center",
+      "lineHeight": "1.25rem"
+    },
+    "text": "Već imate nalog?"
+  },
+  "register-header": {
+    "css": {
+      "display": "flex",
+      "alignItems": "center",
+      "flexDirection": "column"
+    }
+  },
+  "register-inputs": {
+    "css": {
+      "gap": "1rem",
+      "display": "flex",
+      "flexDirection": "column"
+    }
+  },
+  "register-submit": {
+    "css": {
+      "color": "var(--restaurant-surface)",
+      "width": "100%",
+      "cursor": "pointer",
+      "boxShadow": "0 10px 15px -3px rgba(79,70,229,0.2)",
+      "fontWeight": "bold",
+      "paddingTop": "0.875rem",
+      "transition": "all 150ms",
+      "borderColor": "rgba(0 ,0 ,0 , 0)",
+      "borderStyle": "none",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "1rem",
+      "letterSpacing": "0.025em",
+      "paddingBottom": "0.875rem",
+      "borderTopWidth": "0",
+      "backgroundColor": "var(--restaurant-accent)",
+      "borderLeftWidth": "0",
+      "borderRightWidth": "0",
+      "borderBottomWidth": "0"
+    },
+    "text": "Napravi nalog"
+  },
+  "footer-body-logo": {
+    "css": {
+      "gap": "0.75rem",
+      "display": "flex",
+      "maxWidth": "24rem",
+      "flexDirection": "column"
+    }
+  },
+  "header-logo-logo": {
+    "css": {
+      "width": "3rem",
+      "height": "3rem",
+      "position": "relative",
+      "flexShrink": "0"
+    }
+  },
+  "privacy-info-div": {
+    "css": {
+      "marginTop": "0",
+      "marginBottom": "0"
+    }
+  },
+  "register-buttons": {
+    "css": {
+      "gap": "0.75rem",
+      "display": "flex",
+      "paddingTop": "0.5rem",
+      "flexDirection": "column"
+    }
+  },
+  "register-content": {
+    "css": {
+      "gap": "2rem",
+      "width": "100%",
+      "display": "flex",
+      "maxWidth": "28rem",
+      "flexDirection": "column"
+    }
+  },
+  "register-loading": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "center"
+    },
+    "text": "Pravljenje naloga..."
+  },
+  "register-options": {
+    "css": {
+      "display": "flex",
+      "fontSize": "0.875rem",
+      "alignItems": "center",
+      "lineHeight": "1.25rem",
+      "paddingTop": "0",
+      "paddingLeft": "0.125rem",
+      "paddingRight": "0.125rem",
+      "paddingBottom": "0",
+      "justifyContent": "space-between"
+    }
+  },
+  "register-spinner": {
+    "css": {
+      "width": "1.25rem",
+      "height": "1.25rem",
+      "borderColor": "var(--restaurant-surface)",
+      "borderStyle": "solid",
+      "borderRadius": "9999px",
+      "borderTopColor": "rgba(0 ,0 ,0 , 0)",
+      "borderTopWidth": "3px",
+      "borderLeftWidth": "3px",
+      "borderRightWidth": "3px",
+      "borderBottomWidth": "3px"
+    }
+  },
+  "footer-body-links": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "alignItems": "flex-start",
+      "flexDirection": "column"
+    }
+  },
+  "header-navigation": {
+    "css": {
+      "minWidth": "0"
+    }
+  },
+  "login-google-logo": {
+    "css": {
+      "width": "1.25rem",
+      "height": "1.25rem"
+    }
+  },
+  "register-subtitle": {
+    "css": {
+      "color": "rgb(100,116,139)",
+      "fontSize": "0.875rem",
+      "fontStyle": "italic",
+      "marginTop": "0.5rem",
+      "textAlign": "center",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem"
+    },
+    "text": "Napravite vaš nalog"
+  },
+  "reservations-nema": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.875rem",
+      "marginTop": "1.5rem",
+      "textAlign": "center",
+      "fontWeight": "bold",
+      "paddingTop": "2.5rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "dashed",
+      "paddingLeft": "1.5rem",
+      "borderRadius": "1rem",
+      "paddingRight": "1.5rem",
+      "paddingBottom": "2.5rem",
+      "borderTopWidth": "1.5px",
+      "backgroundColor": "var(--restaurant-bg)",
+      "borderLeftWidth": "1.5px",
+      "borderRightWidth": "1.5px",
+      "borderBottomWidth": "1.5px"
+    },
+    "text": "Nema rezervacija"
+  },
+  "restoran-zatvoren": {
+    "css": {
+      "display": "flex",
+      "textAlign": "center",
+      "alignItems": "center",
+      "paddingTop": "2.5rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "borderRadius": "0.75rem",
+      "flexDirection": "column",
+      "paddingBottom": "2.5rem",
+      "borderTopWidth": "1px",
+      "justifyContent": "center",
+      "backgroundColor": "var(--restaurant-bg)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "broj-gostiju-label": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.875rem",
+      "marginBottom": "0.5rem"
+    },
+    "text": "Broj gostiju"
+  },
+  "header-logo-naslov": {
+    "css": {
+      "fontSize": "1.125rem",
+      "minWidth": "0",
+      "overflow": "hidden",
+      "fontWeight": "bold",
+      "lineHeight": "1.75rem",
+      "whiteSpace": "nowrap",
+      "textOverflow": "ellipsis"
+    },
+    "text": ""
+  },
+  "register-container": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "display": "flex",
+      "minHeight": "100vh",
+      "alignItems": "center",
+      "paddingTop": "3rem",
+      "paddingLeft": "1rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "3rem",
+      "justifyContent": "center",
+      "backgroundColor": "var(--restaurant-bg)"
+    }
+  },
+  "reserve-table-grid": {
+    "css": {
+      "gap": "1.5rem",
+      "display": "grid",
+      "gridTemplateColumns": "repeat(1, minmax(0, 1fr))"
+    }
+  },
+  "footer-body-contact": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "flexDirection": "column"
+    }
+  },
+  "homepage-brzeAkcije": {
+    "css": {
+      "width": "100%",
+      "boxShadow": "0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.06)",
+      "boxSizing": "border-box",
+      "paddingTop": "1.5rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "1.5rem",
+      "borderRadius": "0.75rem",
+      "marginBottom": "2rem",
+      "paddingRight": "1.5rem",
+      "paddingBottom": "1.5rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "login-google-button": {
+    "css": {
+      "gap": "0.75rem",
+      "color": "var(--restaurant-text)",
+      "width": "100%",
+      "cursor": "pointer",
+      "display": "flex",
+      "boxShadow": "0 1px 2px 0 rgba(0,0,0,0.05)",
+      "alignItems": "center",
+      "fontWeight": "bold",
+      "paddingTop": "0.875rem",
+      "transition": "all 150ms",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "1rem",
+      "letterSpacing": "0.025em",
+      "paddingBottom": "0.875rem",
+      "borderTopWidth": "1px",
+      "justifyContent": "center",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Nastavi putem Google-a"
+  },
+  "login-register-link": {
+    "css": {
+      "color": "var(--restaurant-accent)",
+      "fontWeight": "bold",
+      "transition": "color 150ms",
+      "textDecoration": "none"
+    },
+    "text": "Napravite nalog"
+  },
+  "login-remember-text": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontWeight": "bold",
+      "transition": "color 150ms"
+    },
+    "text": "Zapamti me"
+  },
+  "profile-save-button": {
+    "css": {
+      "gap": "0.75rem",
+      "color": "var(--restaurant-accent-contrast)",
+      "width": "100%",
+      "display": "flex",
+      "marginTop": "1rem",
+      "alignItems": "center",
+      "fontWeight": "bold",
+      "paddingTop": "1rem",
+      "borderRadius": "1rem",
+      "paddingBottom": "1rem",
+      "justifyContent": "center",
+      "backgroundColor": "var(--restaurant-accent)",
+      "transitionDuration": "150ms",
+      "transitionProperty": "all",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "text": "Sacuvaj promjene",
+    "icon": "FaSave"
+  },
+  "register-login-link": {
+    "css": {
+      "color": "var(--restaurant-accent)",
+      "fontWeight": "bold",
+      "transition": "color 150ms",
+      "textDecoration": "none"
+    },
+    "text": "Ulogujte se"
+  },
+  "reservations-active": {
+    "css": {
+      "gap": "0.875rem",
+      "display": "flex",
+      "marginBottom": "2.5rem",
+      "flexDirection": "column"
+    }
+  },
+  "select-broj-gostiju": {
+    "css": {
+      "width": "100%",
+      "outline": "2px solid rgba(0 ,0 ,0 , 0)",
+      "boxShadow": "0 0 0 0px rgba(255, 255, 255, 1), 0 0 0 calc(2px + 0px) rgba(59, 130, 246, 0.5), 0 0 0 0px rgba(0, 0, 0, 0)",
+      "paddingTop": "0.75rem",
+      "paddingLeft": "0.75rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "0.75rem",
+      "outlineOffset": "2px",
+      "paddingBottom": "0.75rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "homepage-header-text": {
+    "css": {
+      "marginBottom": "1rem"
+    },
+    "text": "Uživajte u vrhunskom gastronomskom iskustvu i odličnoj usluzi."
+  },
+  "homepage-rezervacije": {
+    "css": {
+      "width": "100%",
+      "boxSizing": "border-box",
+      "paddingTop": "1rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "1rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "login-remember-label": {
+    "css": {
+      "gap": "0.5rem",
+      "cursor": "pointer",
+      "display": "flex",
+      "alignItems": "center"
+    }
+  },
+  "privacy-body-section": {
+    "css": {
+      "marginTop": "0",
+      "marginBottom": "0"
+    }
+  },
+  "privacy-info-koverta": {
+    "css": {
+      "color": "var(--restaurant-accent)",
+      "fontSize": "1.25rem",
+      "marginTop": "0.125rem",
+      "flexShrink": "0",
+      "lineHeight": "1.75rem"
+    }
+  },
+  "register-google-logo": {
+    "css": {
+      "width": "1.25rem",
+      "height": "1.25rem"
+    }
+  },
+  "reservationList-nema": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.875rem",
+      "marginTop": "1.5rem",
+      "textAlign": "center",
+      "fontWeight": "bold",
+      "paddingTop": "2.5rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "dashed",
+      "paddingLeft": "1.5rem",
+      "borderRadius": "1rem",
+      "paddingRight": "1.5rem",
+      "paddingBottom": "2.5rem",
+      "borderTopWidth": "1.5px",
+      "backgroundColor": "var(--restaurant-bg)",
+      "borderLeftWidth": "1.5px",
+      "borderRightWidth": "1.5px",
+      "borderBottomWidth": "1.5px"
+    },
+    "text": "Nema rezervacija"
+  },
+  "window-button-obrisi": {
+    "text": "Obriši"
+  },
+  "window-button-odjavi": {
+    "css": {
+      "flex": "1 1 0%",
+      "color": "var(--restaurant-surface)",
+      "fontSize": "0.875rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem",
+      "paddingTop": "0.75rem",
+      "borderColor": "rgba(0 ,0 ,0 , 0)",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "0.75rem",
+      "borderTopWidth": "2px",
+      "backgroundColor": "rgb(185, 28, 28)",
+      "borderLeftWidth": "2px",
+      "borderRightWidth": "2px",
+      "borderBottomWidth": "2px"
+    },
+    "text": "Odjavi se"
+  },
+  "window-naslov-obrisi": {
+    "text": "Da li ste sigurni da želite trajno obrisati svoj profil?"
+  },
+  "window-naslov-odjavi": {
+    "css": {
+      "fontSize": "1.25rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.75rem"
+    },
+    "text": "Da li ste sigurni da želite da se odjavite?"
+  },
+  "footer-body-logo-text": {
+    "css": {
+      "opacity": "0.7",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem"
+    },
+    "text": ""
+  },
+  "login-forgot-password": {
+    "css": {
+      "color": "var(--restaurant-accent)",
+      "cursor": "pointer",
+      "fontWeight": "bold",
+      "paddingTop": "0",
+      "transition": "color 150ms",
+      "borderColor": "rgba(0 ,0 ,0 , 0)",
+      "borderStyle": "none",
+      "paddingLeft": "0",
+      "paddingRight": "0",
+      "paddingBottom": "0",
+      "borderTopWidth": "0",
+      "backgroundColor": "rgba(0 ,0 ,0 , 0)",
+      "borderLeftWidth": "0",
+      "borderRightWidth": "0",
+      "borderBottomWidth": "0"
+    },
+    "text": "Zaboravili ste šifru?"
+  },
+  "privacy-header-naslov": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "clamp(2rem, 4vw, 2.5rem)",
+      "fontWeight": "700",
+      "lineHeight": "1.15",
+      "letterSpacing": "-0.035em"
+    },
+    "text": "Politika Privatnosti"
+  },
+  "reservations-inactive": {
+    "css": {
+      "gap": "0.75rem",
+      "display": "flex",
+      "marginTop": "2rem",
+      "flexDirection": "column"
+    }
+  },
+  "footer-body-links-link": {
+    "css": {
+      "opacity": "1",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem",
+      "transitionDuration": "150ms",
+      "transitionProperty": "color, backgroundColor, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "footer-body-logo-image": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "alignItems": "center"
+    }
+  },
+  "header-navigation-link": {
+    "css": {
+      "color": "var(--restaurant-accent)",
+      "opacity": "0.7",
+      "fontSize": "0.875rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem",
+      "paddingTop": "0.375rem",
+      "whiteSpace": "nowrap",
+      "paddingLeft": "0.5rem",
+      "paddingRight": "0.5rem",
+      "paddingBottom": "0.375rem",
+      "textDecoration": "none",
+      "transitionDuration": "150ms",
+      "transitionProperty": "color, background-color, border-color, opacity",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "homepage-header-naslov": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "1.875rem",
+      "lineHeight": "2.25rem",
+      "marginBottom": "0.5rem"
+    },
+    "text": "TEST"
+  },
+  "prezentacija-sale-sala": {
+    "css": {
+      "overflow": "hidden",
+      "position": "relative",
+      "boxSizing": "border-box",
+      "caretColor": "rgba(0 ,0 ,0 , 0)",
+      "flexShrink": "0",
+      "marginLeft": "auto",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "marginRight": "auto",
+      "borderRadius": "0.75rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-bg)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "profile-input-username": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "alignItems": "center"
+    },
+    "text": "Korisničko ime",
+    "icon": "FaUser"
+  },
+  "register-google-button": {
+    "css": {
+      "gap": "0.75rem",
+      "color": "var(--restaurant-text)",
+      "width": "100%",
+      "cursor": "pointer",
+      "display": "flex",
+      "boxShadow": "0 1px 2px 0 rgba(0,0,0,0.05)",
+      "alignItems": "center",
+      "fontWeight": "bold",
+      "paddingTop": "0.875rem",
+      "transition": "all 150ms",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "1rem",
+      "letterSpacing": "0.025em",
+      "paddingBottom": "0.875rem",
+      "borderTopWidth": "1px",
+      "justifyContent": "center",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Nastavi putem Google-a"
+  },
+  "register-remember-text": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontWeight": "bold",
+      "transition": "color 150ms"
+    },
+    "text": "Zapamti me"
+  },
+  "user-avatar-prvo-slovo": {
+    "css": {
+      "color": "var(--restaurant-surface)",
+      "width": "6rem",
+      "height": "6rem",
+      "display": "flex",
+      "fontSize": "1.875rem",
+      "alignItems": "center",
+      "fontWeight": "bold",
+      "lineHeight": "2.25rem",
+      "borderRadius": "9999px",
+      "marginBottom": "1rem",
+      "justifyContent": "center",
+      "backgroundColor": "var(--restaurant-accent)"
+    }
+  },
+  "window-paragraf-obrisi": {
+    "text": "Ova akcija se ne može poništiti."
+  },
+  "window-paragraf-odjavi": {
+    "css": {
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem"
+    },
+    "text": "Nakon odjave, moraćete ponovo da se ulogujete da biste pristupili svom nalogu."
+  },
+  "login-remember-checkbox": {
+    "css": {
+      "width": "1rem",
+      "cursor": "pointer",
+      "height": "1rem",
+      "accentColor": "var(--restaurant-accent)",
+      "borderColor": "rgb(203,213,225)",
+      "borderStyle": "solid",
+      "borderRadius": "0.25rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "privacy-header-paragraf": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "1rem",
+      "marginTop": "0.25rem",
+      "fontWeight": "400",
+      "lineHeight": "1.75",
+      "letterSpacing": "normal"
+    },
+    "text": "Za ugostiteljski objekat: "
+  },
+  "register-remember-label": {
+    "css": {
+      "gap": "0.5rem",
+      "cursor": "pointer",
+      "display": "flex",
+      "alignItems": "center"
+    }
+  },
+  "reservationList-res-sto": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.8125rem",
+      "fontWeight": "bold"
+    }
+  },
+  "footer-body-links-naslov": {
+    "css": {
+      "fontSize": "0.875rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem",
+      "marginBottom": "0.5rem"
+    },
+    "text": "Navigacija"
+  },
+  "homepage-brzeAkcije-link": {
+    "css": {
+      "color": "var(--restaurant-accent-contrast)",
+      "display": "inline-block",
+      "fontWeight": "bold",
+      "paddingTop": "0.75rem",
+      "paddingLeft": "1.5rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "1.5rem",
+      "paddingBottom": "0.75rem",
+      "textDecoration": "none",
+      "backgroundColor": "var(--restaurant-accent)",
+      "transitionDuration": "150ms",
+      "transitionProperty": "background-color, color, transform",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "text": "rezerviši"
+  },
+  "homepage-brzeAkcije-text": {
+    "css": {
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem",
+      "marginBottom": "1rem"
+    },
+    "text": "rezervišite sto brzo i jednostavno."
+  },
+  "homepage-rezervacije-sto": {
+    "css": {
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem"
+    }
+  },
+  "register-submit-disabled": {
+    "css": {
+      "cursor": "not-allowed",
+      "opacity": "0.5",
+      "boxShadow": "none"
+    }
+  },
+  "reservationList-res-card": {
+    "css": {
+      "gap": "0.75rem",
+      "display": "flex",
+      "alignItems": "flex-start",
+      "paddingTop": "0.75rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "0.75rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "0.75rem",
+      "paddingBottom": "0.75rem",
+      "borderTopWidth": "1px",
+      "justifyContent": "space-between",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "reservationList-res-gost": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "0.875rem",
+      "fontWeight": "bold"
+    }
+  },
+  "reservationList-res-sala": {
+    "css": {
+      "flexShrink": "0"
+    }
+  },
+  "restoran-zatvoren-label1": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.875rem",
+      "fontWeight": "bold"
+    },
+    "text": "Nije dostupno za rezervacije"
+  },
+  "restoran-zatvoren-label2": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.75rem",
+      "marginTop": "0.25rem"
+    },
+    "text": "Restoran je zatvoren ovaj dan"
+  },
+  "homepage-rezervacije-gost": {},
+  "homepage-rezervacije-nema": {
+    "css": {
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem"
+    },
+    "text": "Nema rezervacija"
+  },
+  "privacy-body-section-body": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "1rem",
+      "lineHeight": "1.75",
+      "paddingLeft": "0"
+    },
+    "text": "Prilikom korištenja naših usluga, rezervacije stola ili narudžbe, \n              prikuplja minimalne neophodne podatke: ime, prezime, kontakt\n              telefon i email adresu, isključivo u svrhu realizacije Vaše\n              usluge."
+  },
+  "privacy-info-div-paragraf": {
+    "text": "Zadnja izmjena dokumenta: "
+  },
+  "reservationList-res-datum": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontWeight": "bold"
+    }
+  },
+  "reservationList-res-start": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontWeight": "bold"
+    }
+  },
+  "reservationList-res-tacka": {
+    "css": {
+      "color": "var(--restaurant-border)"
+    },
+    "text": "•"
+  },
+  "reserve-table-odaberi-sto": {
+    "css": {
+      "overflow": "hidden",
+      "paddingTop": "1rem",
+      "paddingLeft": "1rem",
+      "borderRadius": "1rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "1rem"
+    }
+  },
+  "footer-body-contact-adresa": {
+    "css": {
+      "opacity": "0.8",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem"
+    },
+    "text": "Adresa"
+  },
+  "footer-body-contact-naslov": {
+    "css": {
+      "fontSize": "0.875rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem",
+      "marginBottom": "0.5rem"
+    },
+    "text": "Kontakt"
+  },
+  "homepage-brzeAkcije-naslov": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "1.25rem",
+      "lineHeight": "1.75rem",
+      "marginBottom": "1rem"
+    },
+    "text": "Nova rezervacija"
+  },
+  "homepage-rezervacije-datum": {
+    "css": {
+      "color": "var(--restaurant-text)"
+    }
+  },
+  "homepage-rezervacije-modal": {
+    "css": {
+      "gap": "1rem",
+      "width": "min(100% - 2rem, 26rem)",
+      "display": "flex",
+      "boxShadow": "0 20px 60px rgba(0, 0, 0, 0.18)",
+      "boxSizing": "border-box",
+      "textAlign": "center",
+      "alignItems": "center",
+      "paddingTop": "2rem",
+      "paddingLeft": "2rem",
+      "borderRadius": "1rem",
+      "paddingRight": "2rem",
+      "flexDirection": "column",
+      "paddingBottom": "2rem",
+      "backgroundColor": "var(--restaurant-surface)"
+    }
+  },
+  "homepage-rezervacije-start": {
+    "css": {
+      "color": "var(--restaurant-text)"
+    }
+  },
+  "homepage-rezervacije-tacka": {
+    "css": {
+      "color": "var(--restaurant-text-muted)"
+    },
+    "text": "•"
+  },
+  "privacy-body-section-body2": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "1rem",
+      "lineHeight": "1.75",
+      "paddingLeft": "0"
+    },
+    "text": "Prilikom korištenja naših usluga, rezervacije stola ili narudžbe, TEST\n              prikuplja minimalne neophodne podatke: ime, prezime, kontakt\n              telefon i email adresu, isključivo u svrhu realizacije Vaše\n              usluge."
+  },
+  "privacy-info-div-paragraf2": {
+    "text": " Za sva pitanja u vezi sa Vašim podacima, možete direktno kontaktirati objekat na: "
+  },
+  "register-remember-checkbox": {
+    "css": {
+      "width": "1rem",
+      "cursor": "pointer",
+      "height": "1rem",
+      "accentColor": "var(--restaurant-accent)",
+      "borderColor": "rgb(203,213,225)",
+      "borderStyle": "solid",
+      "borderRadius": "0.25rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    }
+  },
+  "reservationList-brzeAkcije": {
+    "css": {
+      "gap": "0.5rem",
+      "display": "flex",
+      "flexWrap": "wrap",
+      "marginTop": "0.25rem",
+      "alignItems": "center"
+    }
+  },
+  "reservationList-res-otkazi": {
+    "css": {
+      "color": "var(--status-danger-600)",
+      "fontSize": "0.8125rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.375rem",
+      "paddingLeft": "0.5rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "0.5rem",
+      "paddingBottom": "0.375rem",
+      "borderTopWidth": "0px",
+      "backgroundColor": "rgba(0 ,0 ,0 , 0)",
+      "borderLeftWidth": "0px",
+      "borderRightWidth": "0px",
+      "borderBottomWidth": "0px"
+    },
+    "text": "Otkaži"
+  },
+  "reservations-active-naslov": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "1rem",
+      "fontWeight": "bold",
+      "letterSpacing": "-0.01em"
+    },
+    "text": "Aktivni termini"
+  },
+  "reservations-active-ukupno": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.75rem",
+      "fontWeight": "bold",
+      "marginLeft": "0.5rem",
+      "paddingTop": "0.2rem",
+      "paddingLeft": "0.6rem",
+      "borderRadius": "9999px",
+      "paddingRight": "0.6rem",
+      "paddingBottom": "0.2rem",
+      "backgroundColor": "var(--restaurant-bg-muted)"
+    }
+  },
+  "select-broj-gostiju-option": {
+    "css": {}
+  },
+  "footer-body-contact-telefon": {
+    "css": {
+      "opacity": "0.8",
+      "fontSize": "0.875rem",
+      "lineHeight": "1.25rem"
+    },
+    "text": "Telefon"
+  },
+  "footer-body-logo-image-text": {
+    "css": {
+      "fontSize": "1.125rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.75rem"
+    },
+    "text": ""
+  },
+  "homepage-header-information": {
+    "css": {
+      "gap": "1.5rem",
+      "display": "flex",
+      "fontSize": "0.875rem",
+      "marginTop": "1rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem"
+    }
+  },
+  "homepage-rezervacije-naslov": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "1.5rem",
+      "lineHeight": "2rem",
+      "marginBottom": "1.5rem"
+    },
+    "text": "Vaše rezervacije"
+  },
+  "homepage-rezervacije-otkazi": {
+    "css": {
+      "color": "var(--status-danger-700)",
+      "fontSize": "0.875rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem",
+      "paddingTop": "0.625rem",
+      "borderColor": "var(--status-danger-200)",
+      "borderStyle": "solid",
+      "paddingLeft": "0.875rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "0.875rem",
+      "paddingBottom": "0.625rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--status-danger-50)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Otkazi"
+  },
+  "privacy-body-section-header": {
+    "css": {
+      "gap": "0.75rem",
+      "color": "var(--restaurant-text)",
+      "display": "flex",
+      "alignItems": "flex-start",
+      "fontWeight": "600"
+    }
+  },
+  "reservationList-res-izmjeni": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "0.8125rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.375rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "0.75rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "0.75rem",
+      "paddingBottom": "0.375rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Izmeni"
+  },
+  "user-avatar-naslov-username": {
+    "css": {
+      "fontSize": "1.5rem",
+      "fontWeight": "bold",
+      "lineHeight": "2rem"
+    },
+    "text": ""
+  },
+  "homepage-rezervacije-izmjeni": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "0.875rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.25rem",
+      "paddingTop": "0.625rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "0.875rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "0.875rem",
+      "paddingBottom": "0.625rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Izmeni"
+  },
+  "reservationList-showMore-div": {
+    "css": {
+      "display": "flex",
+      "marginTop": "0.5rem",
+      "paddingTop": "1.25rem",
+      "justifyContent": "center"
+    }
+  },
+  "reservations-inactive-naslov": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.875rem",
+      "fontWeight": "bold",
+      "letterSpacing": "0.05em",
+      "textTransform": "uppercase"
+    },
+    "text": "Prošli termini"
+  },
+  "reservations-inactive-ukupno": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.75rem",
+      "fontWeight": "bold",
+      "marginLeft": "0.375rem"
+    }
+  },
+  "profile-actions-obrisi-button": {
+    "css": {
+      "color": "var(--status-danger-600)",
+      "fontSize": "0.75rem",
+      "fontWeight": "bold",
+      "lineHeight": "1rem",
+      "transitionDuration": "150ms",
+      "transitionProperty": "color, backgroundColor, border-color, text-decoration-color, fill, stroke",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "text": " Obrisi profil"
+  },
+  "profile-actions-odjavi-button": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.75rem",
+      "fontWeight": "bold",
+      "lineHeight": "1rem",
+      "transitionDuration": "150ms",
+      "transitionProperty": "color, backgroundColor, border-color, text-decoration-color, fill, stroke",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "text": " Odjavi se sa profila"
+  },
+  "homepage-rezervacije-show-less": {
+    "text": "Prikazi manje"
+  },
+  "homepage-rezervacije-show-more": {
+    "css": {
+      "color": "var(--restaurant-accent)",
+      "cursor": "pointer",
+      "fontSize": "0.875rem",
+      "marginTop": "0.5rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.5rem",
+      "transition": "color 0.2s ease",
+      "borderColor": "rgba(0 ,0 ,0 , 0)",
+      "borderStyle": "none",
+      "paddingLeft": "0.75rem",
+      "borderRadius": "0.375rem",
+      "paddingRight": "0.75rem",
+      "paddingBottom": "0.5rem",
+      "borderTopWidth": "0",
+      "backgroundColor": "rgba(0 ,0 ,0 , 0)",
+      "borderLeftWidth": "0",
+      "borderRightWidth": "0",
+      "borderBottomWidth": "0"
+    },
+    "text": "Prikazi vise"
+  },
+  "prezentacija-sale-sto-reserved": {
+    "css": {
+      "color": "var(--restaurant-surface)",
+      "cursor": "pointer",
+      "fontSize": "0.75rem",
+      "boxShadow": "0 0 0 2px color-mix(in srgb, var(--status-success-600) 30%, transparent)",
+      "transform": "translate(0, 0) rotate(0) skewX(0) skewY(0) scaleX(1.05) scaleY(1.05)",
+      "alignItems": "center",
+      "fontWeight": "bold",
+      "lineHeight": "1rem",
+      "borderRadius": "0.5rem",
+      "justifyContent": "center",
+      "backgroundColor": "var(--status-success-600)",
+      "transitionDuration": "150ms",
+      "transitionProperty": "all",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "text": "Sto {tableNumber} ({capacity} mjesta)"
+  },
+  "privacy-info-div-paragraf-span": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontWeight": "600"
+    },
+    "text": "2026."
+  },
+  "reservationList-res-status-new": {
+    "css": {
+      "color": "rgb(5, 150, 105)",
+      "fontSize": "0.75rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.125rem",
+      "whiteSpace": "nowrap",
+      "paddingLeft": "0.5rem",
+      "borderRadius": "0.375rem",
+      "paddingRight": "0.5rem",
+      "paddingBottom": "0.125rem",
+      "backgroundColor": "rgb(236, 253, 245)"
+    },
+    "text": "Aktivna"
+  },
+  "homepage-rezervacije-modal-icon": {
+    "css": {
+      "color": "var(--status-danger-600)",
+      "width": "3.5rem",
+      "height": "3.5rem",
+      "display": "flex",
+      "fontSize": "1.75rem",
+      "alignItems": "center",
+      "flexShrink": "0",
+      "fontWeight": "bold",
+      "borderRadius": "50%",
+      "justifyContent": "center",
+      "backgroundColor": "var(--status-danger-50)"
+    }
+  },
+  "homepage-rezervacije-modal-opis": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.95rem",
+      "maxWidth": "22rem",
+      "marginTop": "0",
+      "lineHeight": "1.5rem",
+      "marginLeft": "0",
+      "marginRight": "0",
+      "marginBottom": "0"
+    },
+    "text": "Da li ste sigurni da želite otkazati ovu rezervaciju? Ova radnja se ne može poništiti."
+  },
+  "register-google-button-disabled": {
+    "css": {
+      "cursor": "not-allowed",
+      "opacity": "0.5"
+    }
+  },
+  "reservationList-res-datum-start": {
+    "css": {
+      "gap": "0.35rem 0.5rem",
+      "display": "flex",
+      "flexWrap": "wrap",
+      "fontSize": "0.875rem",
+      "alignItems": "center",
+      "lineHeight": "1.25rem"
+    }
+  },
+  "reservationList-res-status-past": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "fontSize": "0.75rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.125rem",
+      "whiteSpace": "nowrap",
+      "paddingLeft": "0.5rem",
+      "borderRadius": "0.375rem",
+      "paddingRight": "0.5rem",
+      "letterSpacing": "0.025em",
+      "paddingBottom": "0.125rem",
+      "backgroundColor": "var(--restaurant-bg-muted)"
+    },
+    "text": "Završeno"
+  },
+  "homepage-rezervacije-modal-nazad": {
+    "css": {
+      "flex": "1",
+      "color": "var(--restaurant-text)",
+      "cursor": "pointer",
+      "fontSize": "0.9rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.75rem",
+      "transition": "background-color 0.2s ease",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.625rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "0.75rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Nazad"
+  },
+  "homepage-rezervacije-rezervacija": {
+    "css": {
+      "boxSizing": "border-box",
+      "marginTop": "0.5rem",
+      "paddingTop": "0.875rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "0.875rem",
+      "borderRadius": "0.75rem",
+      "paddingRight": "0.875rem",
+      "paddingBottom": "0.875rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px",
+      "transitionDuration": "150ms",
+      "transitionProperty": "color, background-color, border-color, box-shadow",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "privacy-header-paragraf-restoran": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontWeight": "600"
+    },
+    "text": "TEST"
+  },
+  "reserve-table-odaberi-sto-naslov": {
+    "css": {
+      "fontSize": "1.125rem",
+      "fontWeight": "bold",
+      "lineHeight": "1.75rem",
+      "marginBottom": "1rem"
+    },
+    "text": "Odaberi sto"
+  },
+  "homepage-header-information-phone": {
+    "text": "Telefon: test"
+  },
+  "homepage-rezervacije-modal-naslov": {
+    "css": {
+      "color": "var(--restaurant-text)",
+      "fontSize": "1.375rem",
+      "marginTop": "0",
+      "fontWeight": "bold",
+      "lineHeight": "1.8rem",
+      "marginLeft": "0",
+      "marginRight": "0",
+      "marginBottom": "0"
+    },
+    "text": "Otkazivanje rezervacije"
+  },
+  "privacy-info-div-paragraf2-anchor": {
+    "css": {
+      "color": "var(--restaurant-accent)",
+      "fontWeight": "600",
+      "textDecorationLine": "underline",
+      "textUnderlineOffset": "4px"
+    },
+    "text": ""
+  },
+  "homepage-rezervacije-modal-dugmici": {
+    "css": {
+      "gap": "0.75rem",
+      "width": "100%",
+      "display": "flex",
+      "marginTop": "0.5rem"
+    }
+  },
+  "homepage-rezervacije-modal-potvrdi": {
+    "css": {
+      "flex": "1",
+      "color": "var(--restaurant-surface)",
+      "cursor": "pointer",
+      "fontSize": "0.9rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.75rem",
+      "transition": "background-color 0.2s ease",
+      "borderColor": "var(--status-danger-600)",
+      "borderStyle": "solid",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.625rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "0.75rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--status-danger-600)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Da, otkaži"
+  },
+  "prezentacija-sale-sto-not-reserved": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "cursor": "pointer",
+      "opacity": "0.6",
+      "fontSize": "0.75rem",
+      "transform": "translate(0, 0) rotate(0) skewX(0) skewY(0) scaleX(1.05) scaleY(1.05)",
+      "alignItems": "center",
+      "fontWeight": "bold",
+      "lineHeight": "1rem",
+      "borderRadius": "0.5rem",
+      "borderTopWidth": "1px",
+      "justifyContent": "center",
+      "backgroundColor": "var(--restaurant-border)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px",
+      "transitionDuration": "150ms",
+      "transitionProperty": "all",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+  "privacy-body-section-header-circle": {
+    "css": {
+      "color": "var(--restaurant-accent)",
+      "fontSize": "1rem",
+      "lineHeight": "1.5rem"
+    }
+  },
+  "privacy-body-section-header-naslov": {
+    "css": {
+      "fontSize": "1.125rem",
+      "fontWeight": "600",
+      "lineHeight": "1.5",
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "text": "1. Prikupljanje Podataka"
+  },
+  "homepage-header-information-address": {
+    "text": "Adresa: testttt"
+  },
+  "privacy-body-section-header-naslov2": {
+    "css": {
+      "fontSize": "1.125rem",
+      "fontWeight": "600",
+      "lineHeight": "1.5",
+      "letterSpacing": "normal",
+      "textTransform": "none"
+    },
+    "text": "2. Upotreba i Sigurnost"
+  },
+  "profile-actions-privacy-policy-link": {
+    "css": {
+      "gap": "0.5rem",
+      "color": "var(--restaurant-accent)",
+      "display": "flex",
+      "fontSize": "10px",
+      "alignItems": "center",
+      "fontWeight": "bold",
+      "letterSpacing": "0.1em",
+      "textTransform": "uppercase",
+      "transitionDuration": "150ms",
+      "transitionProperty": "color, backgroundColor, border-color, text-decoration-color, fill, stroke",
+      "transitionTimingFunction": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    "text": "Politika Privatnosti",
+    "icon": "FaShieldHalved"
+  },
+  "reservationList-showMore-button-jos": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "cursor": "pointer",
+      "fontSize": "0.8125rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.5rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "0.5rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Prikaži još prošlih rezervacija"
+  },
+  "reservationList-showMore-button-manje": {
+    "css": {
+      "color": "var(--restaurant-text-muted)",
+      "cursor": "pointer",
+      "fontSize": "0.8125rem",
+      "fontWeight": "bold",
+      "paddingTop": "0.5rem",
+      "borderColor": "var(--restaurant-border)",
+      "borderStyle": "solid",
+      "paddingLeft": "1rem",
+      "borderRadius": "0.5rem",
+      "paddingRight": "1rem",
+      "paddingBottom": "0.5rem",
+      "borderTopWidth": "1px",
+      "backgroundColor": "var(--restaurant-surface)",
+      "borderLeftWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px"
+    },
+    "text": "Prikaži manje"
+  },
+  "reservationList-res-information-poravnanje": {
+    "css": {
+      "gap": "0.25rem",
+      "display": "flex",
+      "minWidth": "0",
+      "alignItems": "flex-start",
+      "flexDirection": "column"
+    }
+  },
+  "reservationList-showMore-button-jos-active": {
+    "text": "Prikaži još aktivnih rezervacija"
+  }
+}

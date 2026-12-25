@@ -34,7 +34,7 @@ export default function RestaurantHeader({ json }: {json:Record<string, MojJSON>
         </div>
         <div
           aria-hidden="true"
-          className="flex aspect-[16/7] w-full shrink-0 items-center justify-center rounded-2xl border border-[var(--restaurant-border)] bg-[var(--restaurant-surface)] text-[var(--restaurant-secondary)] sm:aspect-square sm:h-32 sm:w-32"
+          className="flex aspect-16/7 w-full shrink-0 items-center justify-center rounded-2xl border border-(--restaurant-border) bg-(--restaurant-surface) text-(--restaurant-secondary) sm:aspect-square sm:h-32 sm:w-32"
         >
           <UtensilsCrossed className="h-7 w-7" strokeWidth={1.5} />
         </div>

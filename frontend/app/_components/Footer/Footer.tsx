@@ -1,5 +1,6 @@
 export const instant = false;
 import Link from 'next/link';
+import { connection } from 'next/server';
 import SiteLogoImage from '@/app/_components/SiteLogoImage';
 
 import { getServerSession } from 'next-auth';
@@ -9,6 +10,8 @@ import createGlobalStylesObject from '../../_lib/CMS/createGlobalStylesObject';
 import { getUserFooter } from '../../_lib/getUserHeaderFooter';
 
 async function Footer({ slug, isEditing = false }: { slug: string; isEditing?: boolean }) {
+  await connection();
+
   const [{restoran,site,footer,links},session] = await Promise.all([
     getUserFooter(slug),
      getServerSession(options)

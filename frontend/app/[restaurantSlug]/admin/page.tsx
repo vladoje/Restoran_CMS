@@ -31,7 +31,7 @@ async function Page({
   });
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      <section className="overflow-hidden rounded-3xl bg-[var(--restaurant-footer)] px-6 py-7 text-[var(--restaurant-footer-text)] shadow-sm sm:px-8 sm:py-9">
+      <section className="overflow-hidden rounded-3xl bg-(--restaurant-footer) px-6 py-7 text-[var(--restaurant-footer-text)] shadow-sm sm:px-8 sm:py-9">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--restaurant-secondary)]">
             Pregled poslovanja

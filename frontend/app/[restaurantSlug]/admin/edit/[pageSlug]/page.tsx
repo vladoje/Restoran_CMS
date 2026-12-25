@@ -23,6 +23,8 @@ import EditHomepage from '@/app/_components/User/Homepage/EditHomepage';
 import EditHeader from '@/app/_components/Header/EditHeader';
 import { ClientJSONProvider } from '@/app/_context/CMSContext/ClientJSONProvider';
 import { SelectedElementOutline } from '@/app/_components/AdminEditPages/SelectedElementOutline';
+import { getLogoUrl } from '@/app/_lib/addLogo';
+
 
 export interface CMSEditProps {
   params: Promise<{
@@ -81,6 +83,12 @@ export async function Main({
     pastReservations,
   } = await getEditPageData(slug, session.user.id, { withReservations });
 
+  let logoUrl
+  if(site.logoUrl){
+
+     logoUrl= await getLogoUrl(site.logoUrl);
+  }
+
   const globalStyles = createGlobalStylesObject(site) || getDefaultGlobalStyles();
   const json = convertJSON(site.jsonCSS || _json(restoran), globalStyles);
   return (
@@ -103,7 +111,7 @@ export async function Main({
                 <EditHeader
                   links={links}
                   header={header}
-                  site={site}
+                  logoUrl={logoUrl}
                   slug={slug}
                   isEditing={true}
                 />
